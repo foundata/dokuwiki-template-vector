@@ -24,41 +24,17 @@ if (!defined("DOKU_INC")){
 }
 
 
-/**
- * Stores the template wide action
- *
- * Different DokuWiki actions requiring some template logic. Therefore the
- * template has to know, what we are doing right now - and that is what this
- * var is for.
- *
- * Please have a look at the "detail.php" file in the same folder, it is also
- * influencing the var's value.
- *
- * @var string
- * @author ARSAVA <dokuwiki@dev.arsava.com>
- */
+// Detail pages enter through DokuWiki's media controller. On wiki pages,
+// the core action takes precedence over the template's print and citation views.
 $vector_action = "article";
-//note: I used $_REQUEST before (cause DokuWiki controls and fills it. Normally,
-//      using $_REQUEST is a possible security threat. For details, see
-//      <http://www.suspekt.org/2008/10/01/php-53-and-delayed-cross-site-request-forgerieshijacking/>
-//      and <https://forum.dokuwiki.org/post/16524>), but it did not work as
-//      expected by me (maybe it is a reference and setting $vector_action
-//      also changed the contents of $_REQUEST?!). That is why I switched back,
-//      checking $_GET and $_POST like I did it before.
-if (!empty($_GET["vecdo"])){
-    $vector_action = (string)$_GET["vecdo"];
-}elseif (!empty($_POST["vecdo"])){
-    $vector_action = (string)$_POST["vecdo"];
+if (defined("DOKU_MEDIADETAIL")) {
+    $vector_action = "detail";
+} elseif ($ACT === "show" && auth_quickaclcheck($ID) >= AUTH_READ) {
+    $view = $INPUT->str("vecdo");
+    if (in_array($view, ["print", "cite"], true)) {
+        $vector_action = $view;
+    }
 }
-if (!empty($vector_action) &&
-    $vector_action !== "article" &&
-    $vector_action !== "print" &&
-    $vector_action !== "detail" &&
-    $vector_action !== "cite"){
-    //ignore unknown values
-    $vector_action = "article";
-}
-
 
 /**
  * Stores the template wide context

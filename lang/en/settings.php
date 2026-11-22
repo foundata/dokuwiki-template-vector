@@ -60,7 +60,7 @@ $lang["vector_toolbox_default"]  = "If yes, use default tools?";
 $lang["vector_toolbox_location"] = "If not default, use following wiki page as tools location:";
 
 //qr code box
-$lang["vector_qrcodebox"] = "Show box with QR Code of current wiki page URL (for easy URL transfer to mobile browser)?";
+$lang["vector_qrcodebox"] = "Send the current wiki page URL to api.qrserver.com to display a QR code?";
 
 //custom copyright notice
 $lang["vector_copyright"]           = "Show copyright notice?";

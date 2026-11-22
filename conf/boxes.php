@@ -40,46 +40,25 @@ if (empty($conf["useacl"]) || //are there any users?
     $loginname !== "" || //user is logged in?
     !tpl_getConf("vector_closedwiki")){
 
-    //Languages/translations provided by Andreas Gohr's translation plugin,
-    //see <https://www.dokuwiki.org/plugin:translation>. Create plugin object if
-    //needed.
-    if (file_exists(DOKU_PLUGIN."translation/syntax.php") &&
-        !plugin_isdisabled("translation")){
-        $transplugin = &plugin_load("syntax", "translation");
-    } else {
-        $transplugin = false;
-    }
+    $transplugin = plugin_load('helper', 'translation');
 
     //navigation
     if (tpl_getConf("vector_navigation")){
         //headline
         $_vector_boxes["p-navigation"]["headline"] = $lang["vector_navigation"];
 
-        //detect wiki page to load as content
-        if (!empty($transplugin) &&
-            is_object($transplugin) &&
-            tpl_getConf("vector_navigation_translate")){
-            //translated navigation?
-            $transplugin_langcur = $transplugin->hlp->getLangPart(cleanID(getId())); //current language part
-            $transplugin_langs   = explode(" ", trim($transplugin->getConf("translations"))); //available languages
-            if (empty($transplugin_langs) ||
-                empty($transplugin_langcur) ||
-                !is_array($transplugin_langs) ||
-                !in_array($transplugin_langcur, $transplugin_langs)) {
-                //current page is no translation or something is wrong, load default navigation
-                $nav_location = tpl_getConf("vector_navigation_location");
-            } else {
-                //load language specific navigation
-                $nav_location = tpl_getConf("vector_navigation_location")."_".$transplugin_langcur;
+        $nav_location = tpl_getConf("vector_navigation_location");
+        if (!empty($transplugin) && tpl_getConf("vector_navigation_translate")) {
+            $language = $transplugin->getLangPart($ID);
+            if ($language !== '') {
+                $nav_location .= '_' . $language;
             }
-        }else{
-            //default navigation, no translation
-            $nav_location = tpl_getConf("vector_navigation_location");
         }
+        $nav_location = cleanID($nav_location);
 
         //content
         if (empty($conf["useacl"]) ||
-            auth_quickaclcheck(cleanID($nav_location)) >= AUTH_READ){ //current user got access?
+            auth_quickaclcheck($nav_location) >= AUTH_READ){ //current user got access?
             //get the rendered content of the defined wiki article to use as custom navigation
             $interim = tpl_include_page($nav_location, false);
             if ($interim === "" ||
@@ -150,15 +129,16 @@ if (empty($conf["useacl"]) || //are there any users?
                                                               ."      </ul>";
         }else{
             //we have to use a custom exportbox
+            $exportbox_location = cleanID(tpl_getConf("vector_exportbox_location"));
             if (empty($conf["useacl"]) ||
-                auth_quickaclcheck(cleanID(tpl_getConf("vector_exportbox_location"))) >= AUTH_READ){ //current user got access?
+                auth_quickaclcheck($exportbox_location) >= AUTH_READ){ //current user got access?
                 //get the rendered content of the defined wiki article to use as
                 //custom exportbox
-                $interim = tpl_include_page(tpl_getConf("vector_exportbox_location"), false);
+                $interim = tpl_include_page($exportbox_location, false);
                 if ($interim === "" ||
                     $interim === false){
                     //add creation/edit link if the defined page got no content
-                    $_vector_boxes["p-coll-print_export"]["xhtml"] =  "<li>[&#160;".html_wikilink(tpl_getConf("vector_exportbox_location"), hsc($lang["vector_fillplaceholder"]." (".tpl_getConf("vector_exportbox_location").")"), null)."&#160;]<br /></li>";
+                    $_vector_boxes["p-coll-print_export"]["xhtml"] =  "<li>[&#160;".html_wikilink($exportbox_location, hsc($lang["vector_fillplaceholder"]." (".$exportbox_location.")"), null)."&#160;]<br /></li>";
                 }else{
                     //add the rendered page content
                     $_vector_boxes["p-coll-print_export"]["xhtml"] =  $interim;
@@ -166,7 +146,7 @@ if (empty($conf["useacl"]) || //are there any users?
             }else{
                 //we are not allowed to show the content of the defined wiki
                 //article to use as custom sitenotice.
-                //$_vector_boxes["p-tb"]["xhtml"] = hsc($lang["vector_accessdenied"])." (".tpl_getConf("vector_exportbox_location").")";
+                //$_vector_boxes["p-tb"]["xhtml"] = hsc($lang["vector_accessdenied"])." (".$exportbox_location.")";
             }
         }
     }
@@ -202,15 +182,16 @@ if (empty($conf["useacl"]) || //are there any users?
                                                ."      </ul>";
         }else{
             //we have to use a custom toolbox
+            $toolbox_location = cleanID(tpl_getConf("vector_toolbox_location"));
             if (empty($conf["useacl"]) ||
-                auth_quickaclcheck(cleanID(tpl_getConf("vector_toolbox_location"))) >= AUTH_READ){ //current user got access?
+                auth_quickaclcheck($toolbox_location) >= AUTH_READ){ //current user got access?
                 //get the rendered content of the defined wiki article to use as
                 //custom toolbox
-                $interim = tpl_include_page(tpl_getConf("vector_toolbox_location"), false);
+                $interim = tpl_include_page($toolbox_location, false);
                 if ($interim === "" ||
                     $interim === false){
                     //add creation/edit link if the defined page got no content
-                    $_vector_boxes["p-tb"]["xhtml"] =  "<li>[&#160;".html_wikilink(tpl_getConf("vector_toolbox_location"), hsc($lang["vector_fillplaceholder"]." (".tpl_getConf("vector_toolbox_location").")"), null)."&#160;]<br /></li>";
+                    $_vector_boxes["p-tb"]["xhtml"] =  "<li>[&#160;".html_wikilink($toolbox_location, hsc($lang["vector_fillplaceholder"]." (".$toolbox_location.")"), null)."&#160;]<br /></li>";
                 }else{
                     //add the rendered page content
                     $_vector_boxes["p-tb"]["xhtml"] =  $interim;
@@ -218,7 +199,7 @@ if (empty($conf["useacl"]) || //are there any users?
             }else{
                 //we are not allowed to show the content of the defined wiki
                 //article to use as custom sitenotice.
-                //$_vector_boxes["p-tb"]["xhtml"] = hsc($lang["vector_accessdenied"])." (".tpl_getConf("vector_toolbox_location").")";
+                //$_vector_boxes["p-tb"]["xhtml"] = hsc($lang["vector_accessdenied"])." (".$toolbox_location.")";
             }
         }
     }
@@ -248,7 +229,7 @@ if (empty($conf["useacl"]) || //are there any users?
 if (!empty($transplugin) &&
     is_object($transplugin)){
     $_vector_boxes["p-lang"]["headline"] = $lang["vector_translations"];
-    $_vector_boxes["p-lang"]["xhtml"]    = $transplugin->_showTranslations();
+    $_vector_boxes["p-lang"]["xhtml"]    = $transplugin->showTranslations();
 }
 
 

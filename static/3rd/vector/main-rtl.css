@@ -1033,7 +1033,7 @@ div#content a.external[href $=".mp3"], div#content a.external[href $=".MP3"],
 div#content a.external[href $=".wav"], div#content a.external[href $=".WAV"],
 div#content a.external[href $=".wma"], div#content a.external[href $=".WMA"],
 .link-audio {
-	background: url("images/audio-icon.png") center left no-repeat;
+	background: url(static/3rd/vector/audio-icon.png) center left no-repeat;
 	padding: 0 0 0 13px;
 }
 div#content a.external[href $=".ogm"], div#content a.external[href $=".OGM"],
@@ -1041,14 +1041,14 @@ div#content a.external[href $=".avi"], div#content a.external[href $=".AVI"],
 div#content a.external[href $=".mpeg"], div#content a.external[href $=".MPEG"],
 div#content a.external[href $=".mpg"], div#content a.external[href $=".MPG"],
 .link-video {
-	background: url("images/video-icon.png") center left no-repeat;
+	background: url(static/3rd/vector/video-icon.png) center left no-repeat;
 	padding: 0 0 0 13px;
 }
 div#content a.external[href $=".pdf"], div#content a.external[href $=".PDF"],
 div#content a.external[href *=".pdf#"], div#content a.external[href *=".PDF#"],
 div#content a.external[href *=".pdf?"], div#content a.external[href *=".PDF?"],
 .link-document {
-	background: url("images/document-icon.png") center left no-repeat;
+	background: url(static/3rd/vector/document-icon.png) center left no-repeat;
 	padding: 0 0 0 13px;
 }
 /* Interwiki Styling  (Disabled) */

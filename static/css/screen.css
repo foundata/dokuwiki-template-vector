@@ -573,7 +573,7 @@ div.dokuwiki ol ol ol { list-style-type: lower-alpha; }
 div.dokuwiki ol ol ol ol { list-style-type: lower-greek; }
 
 div.dokuwiki li.open {
-  list-style-image: url(static/3rd/dokuwiki/images/open.gif);
+  list-style-image: url(static/3rd/dokuwiki/open.gif);
 }
 
 div.dokuwiki li.closed {

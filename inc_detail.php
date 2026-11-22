@@ -30,6 +30,7 @@ if (!defined("DOKU_INC")){
 
         <?php if($ERROR){ print $ERROR; }else{ ?>
 
+            <?php if ($REV) echo p_locale_xhtml('showrev'); ?>
             <h1><?php echo hsc(tpl_img_getTag('IPTC.Headline',$IMG))?></h1>
 
             <div class="content">
@@ -38,60 +39,33 @@ if (!defined("DOKU_INC")){
                 <div class="img_detail">
                     <h2><?php print nl2br(hsc(tpl_img_getTag('simple.title'))); ?></h2>
 
+                    <?php
+                    tpl_img_meta();
+                    if (class_exists(\dokuwiki\Search\MetadataSearch::class)) {
+                        $references = (new \dokuwiki\Search\MetadataSearch())->mediause($IMG);
+                    } else {
+                        // Librarian provides the permission-filtered lookup as a function.
+                        $references = ft_mediause($IMG);
+                    }
+                    ?>
                     <dl>
-                        <?php
-                            $config_files = getConfigFiles('mediameta');
-                            foreach ($config_files as $config_file) {
-                                if(@file_exists($config_file)) {
-                                    include($config_file);
-                                }
-                            }
-
-                            foreach($fields as $key => $tag){
-                                $t = array();
-                                if (!empty($tag[0])) {
-                                    $t = array($tag[0]);
-                                }
-                                if(is_array($tag[3])) {
-                                    $t = array_merge($t,$tag[3]);
-                                }
-                                $value = tpl_img_getTag($t);
-                                if ($value) {
-                                    echo '<dt>'.$lang[$tag[1]].':</dt><dd>';
-                                    if ($tag[2] == 'date') {
-                                        echo dformat($value);
-                                    } else {
-                                        echo hsc($value);
-                                    }
-                                    echo '</dd>';
-                                }
-                            }
-
-                            $t_array = media_inuse(tpl_img_getTag('IPTC.File.Name',$IMG));
-                            if (isset($t_array[0])) {
-                                echo '<dt>'.$lang['reference'].':</dt>';
-                                foreach ($t_array as $t) {
-                                    echo '<dd>'.html_wikilink($t,$t).'</dd>';
-                                }
-                            }
-                        ?>
+                        <dt><?php echo hsc($lang['reference']); ?>:</dt>
+                        <?php if ($references) { ?>
+                            <?php foreach ($references as $page) { ?>
+                                <dd><?php echo html_wikilink($page); ?></dd>
+                            <?php } ?>
+                        <?php } else { ?>
+                            <dd><?php echo hsc($lang['nothingfound']); ?></dd>
+                        <?php } ?>
                     </dl>
-                    <?php //Comment in for Debug// dbg(tpl_img_getTag('Simple.Raw'));?>
+                    <p><?php echo hsc($lang['media_acl_warning']); ?></p>
                 </div>
                 <div class="clearer"></div>
             </div><!-- /.content -->
 
-            <p class="back">
-                <?php
-                    $imgNS = getNS($IMG);
-                    $authNS = auth_quickaclcheck("$imgNS:*");
-                    if (($authNS >= AUTH_UPLOAD) && function_exists('media_managerURL')) {
-                        $mmURL = media_managerURL(array('ns' => $imgNS, 'image' => $IMG));
-                        echo '<a href="'.$mmURL.'">'.$lang['img_manager'].'</a><br />';
-                    }
-                ?>
-                &larr; <?php echo $lang['img_backto']?> <?php tpl_pagelink($ID)?>
-            </p>
+            <nav class="back" aria-label="<?php echo hsc($lang['page_tools']); ?>">
+                <ul><?php echo (new \dokuwiki\Menu\DetailMenu())->getListItems('action ', false); ?></ul>
+            </nav>
 
         <?php } ?>
     </div>

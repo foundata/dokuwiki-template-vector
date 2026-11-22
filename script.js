@@ -1,62 +1,53 @@
-/**
- * Copy all the navigational links into a single mobile menu
- */
-jQuery(function () {
-    var $mobilemenu = jQuery('<div>')
-        .addClass('mobile-menu');
+document.addEventListener('DOMContentLoaded', function () {
+    const header = document.getElementById('vector-mobile-header');
+    if (!header) return;
 
+    const toggle = header.querySelector('button');
+    const jump = header.querySelector('a');
+    const navigation = document.getElementById('vector-navigation');
+    const logo = document.getElementById('p-logo');
+    const panel = document.getElementById('panel');
+    const mobile = window.matchMedia('screen and (max-width: 750px)');
 
-    var $logo = jQuery('#p-logo')
-        .clone()
-        .removeAttr('id')
-        .addClass('mobile-logo')
-    ;
+    function setOpen(open) {
+        navigation.hidden = !open;
+        toggle.setAttribute('aria-expanded', String(open));
+    }
 
-    var $search = jQuery('#p-search form')
-        .clone()
-        .removeAttr('id')
-        .addClass('mobile-search');
-    $search.find('#simpleSearch').removeAttr('id');
-    $search.find('button').text('🔍');
+    function updateLayout() {
+        if (mobile.matches) {
+            header.prepend(logo);
+            if (navigation.contains(document.activeElement)) toggle.focus();
+            setOpen(false);
+        } else {
+            panel.prepend(logo);
+            navigation.hidden = false;
+            toggle.setAttribute('aria-expanded', 'false');
+        }
+    }
 
-    $mobilemenu.append($search);
-
-    jQuery([
-        'p-navigation',
-        'left-navigation',
-        'right-navigation',
-        'p-coll-print_export',
-        'p-tb',
-        'p-personal'
-    ]).each(function (i, name) {
-        var ul = jQuery('<ul>');
-        $mobilemenu.append(ul);
-
-        var filter = '#' + name + ' li';
-        ul.addClass('mobile-' + name);
-        ul.append(
-            jQuery(filter)
-                .not('.selected')
-                .clone()
-                .removeAttr('id')
-        );
+    toggle.addEventListener('click', function () {
+        const open = navigation.hidden;
+        setOpen(open);
+        if (open) navigation.focus();
     });
+    navigation.addEventListener('keydown', function (event) {
+        if (mobile.matches && event.key === 'Escape' && !event.defaultPrevented) {
+            setOpen(false);
+            toggle.focus();
+        }
+    });
+    function closeWhenOutside(event) {
+        if (mobile.matches && !navigation.hidden && !navigation.contains(event.target) && !toggle.contains(event.target)) {
+            setOpen(false);
+        }
+    }
+    document.addEventListener('click', closeWhenOutside);
+    document.addEventListener('focusin', closeWhenOutside);
 
-    var $hamburger = jQuery('<div>')
-        .addClass('mobile-hamburger')
-        .click(function () {
-            $mobilemenu.toggleClass('open');
-            $hamburger.toggleClass('open')
-        });
-
-
-    jQuery('body')
-        .append([
-            $mobilemenu,
-            $hamburger
-        ])
-        .prepend(
-            $logo
-        )
-    ;
+    jump.hidden = true;
+    toggle.hidden = false;
+    navigation.classList.add('mobile-menu');
+    mobile.addEventListener('change', updateLayout);
+    updateLayout();
 });

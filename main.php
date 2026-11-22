@@ -485,6 +485,11 @@ if (file_exists(DOKU_TPLINC."lang/".$conf["lang"]."/style.css")){
                     break;
               } echo hsc($lang["direction"]); ?> skin-vector">
 <div id="page-container">
+<div id="vector-mobile-header" class="noprint">
+  <a href="#vector-navigation"><?php echo hsc($lang['vector_navigation']); ?></a>
+  <button type="button" class="mobile-hamburger" hidden aria-expanded="false" aria-controls="vector-navigation"
+          aria-label="<?php echo hsc($lang['vector_navigation']); ?>"><span aria-hidden="true"></span></button>
+</div>
 <div id="page-base" class="noprint"></div>
 <div id="head-base" class="noprint"></div>
 
@@ -614,6 +619,7 @@ if (file_exists(DOKU_TPLINC."lang/".$conf["lang"]."/style.css")){
 <!-- end div id=content -->
 
 
+<nav id="vector-navigation" tabindex="-1" aria-label="<?php echo hsc($lang['vector_navigation']); ?>">
 <!-- start div id=head -->
 <div id="head" class="noprint">
   <?php
@@ -676,11 +682,12 @@ if (file_exists(DOKU_TPLINC."lang/".$conf["lang"]."/style.css")){
       <h5>
         <label for="qsearch__in"><?php echo hsc($lang["vector_search"]); ?></label>
       </h5>
-      <form action="<?php echo wl(); ?>" accept-charset="utf-8" id="dw__search" name="dw__search">
+      <form action="<?php echo wl(); ?>" method="get" role="search" accept-charset="utf-8" id="dw__search" name="dw__search">
         <input type="hidden" name="do" value="search" />
+        <input type="hidden" name="id" value="<?php echo hsc($ID); ?>" />
         <div id="simpleSearch">
-          <input id="qsearch__in" name="id" type="text" accesskey="f" value="" />
-          <button id="searchButton" type="submit" name="button" title="<?php echo hsc($lang["vector_btn_search_title"]); ?>">&nbsp;</button>
+          <input id="qsearch__in" name="q" type="text" accesskey="f" value="<?php echo $ACT === 'search' ? hsc($QUERY) : ''; ?>" />
+          <button id="searchButton" type="submit" name="button" aria-label="<?php echo hsc($lang['vector_search']); ?>" title="<?php echo hsc($lang["vector_btn_search_title"]); ?>">&nbsp;</button>
         </div>
         <div id="qsearch__out" class="ajax_qsearch JSpopup"></div>
       </form>
@@ -712,7 +719,7 @@ if (file_exists(DOKU_TPLINC."lang/".$conf["lang"]."/style.css")){
           //default
           echo "style=\"background-image:url(".DOKU_TPL."static/3rd/dokuwiki/logo.png);\"";
       }
-      echo " accesskey=\"h\" title=\"[ALT+H]\"></a>\n";
+      echo ' accesskey="h" aria-label="' . hsc($conf['title']) . '" title="[ALT+H]"></a>' . "\n";
       ?>
   </div>
   <!-- end logo -->
@@ -727,6 +734,7 @@ if (file_exists(DOKU_TPLINC."lang/".$conf["lang"]."/style.css")){
 
 </div>
 <!-- end panel/sidebar -->
+</nav>
 </div>
 <!-- end page-container -->
 

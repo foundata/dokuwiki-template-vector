@@ -12,6 +12,15 @@
 
   II. Installation and update
 
+    This version targets DokuWiki 2025-05-14b (Librarian) and
+    2026-07-14c (Mort). The bundled .htaccess files use Apache 2.4
+    authorization directives. Keep your site-specific files in user/
+    when upgrading.
+
+    The QR code box is enabled by default. Visitors' browsers send the
+    current page URL to api.qrserver.com over HTTPS to load the image.
+    To hide the box, disable vector_qrcodebox in Configuration Manager.
+
     The installation works as described [1] on DokuWiki.org. Extract the
     downloaded archive into your DokuWiki's "lib/tpl/" folder. Then select the
     template in the Config Manager by adjusting the template option.
@@ -122,7 +131,7 @@
       need more information.
 
     [1] <http://tools.dynamicdrive.com/favicon/>
-    [2] <http://j.mp/sx3NMT>
+    [2] <https://developer.apple.com/library/archive/documentation/AppleApplications/Reference/SafariWebContent/ConfiguringWebApplications/ConfiguringWebApplications.html>
 
 
 
@@ -149,7 +158,7 @@
     as well. However, please try to respect the DokuWiki coding style [3] as
     this template follows its rules.
 
-    [1] <https://github.com/arsava/dokuwiki-template-vector/issues>
+    [1] <https://github.com/foundata/dokuwiki-template-vector/issues>
     [2] ARSAVA <dokuwiki@dev.arsava.com>
     [3] <https://www.dokuwiki.org/devel:coding_style>
 

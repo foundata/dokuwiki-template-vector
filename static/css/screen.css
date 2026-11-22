@@ -333,14 +333,6 @@ div.dokuwiki div.editBar {      /* new, since 2012-09-10 */
   margin: 2px 0;
   text-align: left;
 }
-div.dokuwiki div#size__ctl {
-  float: right;
-  width: 60px;
-  height: 2.7em;
-}
-div.dokuwiki #size__ctl img {
-  cursor: pointer;
-}
 div.dokuwiki div#wiki__editbar div.editButtons, /* old, until 2012-01-25 */
 div.dokuwiki div.editBar div.editButtons {      /* new, since 2012-09-10 */
   float: left;

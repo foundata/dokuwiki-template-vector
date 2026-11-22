@@ -465,15 +465,15 @@ if (file_exists(DOKU_TPLINC."lang/".$conf["lang"]."/style.css")){
                   case ($vector_action === "cite"):
                   case ($ACT === "media"): //var comes from DokuWiki
                   case ($ACT === "search"): //var comes from DokuWiki
-                    echo "mediawiki ltr ns-1 ns-special ";
+                    echo "mediawiki ns-1 ns-special ";
                     break;
                   //special: wiki
                   case (preg_match("/^wiki$|^wiki:.*?$/i", getNS(getID()))):
-                    case "mediawiki ltr capitalize-all-nouns ns-4 ns-subject ";
+                    echo "mediawiki capitalize-all-nouns ns-4 ns-subject ";
                     break;
                   //discussion
                   case ($vector_context === "discuss"):
-                    echo "mediawiki ltr capitalize-all-nouns ns-1 ns-talk ";
+                    echo "mediawiki capitalize-all-nouns ns-1 ns-talk ";
                     break;
                   //"normal" content
                   case ($ACT === "edit"): //var comes from DokuWiki
@@ -481,9 +481,9 @@ if (file_exists(DOKU_TPLINC."lang/".$conf["lang"]."/style.css")){
                   case ($ACT === "revisions"): //var comes from DokuWiki
                   case ($vector_action === "print"):
                   default:
-                    echo "mediawiki ltr capitalize-all-nouns ns-0 ns-subject ";
+                    echo "mediawiki capitalize-all-nouns ns-0 ns-subject ";
                     break;
-              } ?>skin-vector">
+              } echo hsc($lang["direction"]); ?> skin-vector">
 <div id="page-container">
 <div id="page-base" class="noprint"></div>
 <div id="head-base" class="noprint"></div>
@@ -556,7 +556,7 @@ if (file_exists(DOKU_TPLINC."lang/".$conf["lang"]."/style.css")){
 
   <!-- start div id bodyContent -->
   <div id="bodyContent" class="dokuwiki">
-    <!-- start rendered wiki content -->
+    <main id="dokuwiki__content" class="<?php echo hsc(tpl_classes()); ?>">
     <?php
     //flush the buffer for faster page rendering, heaviest content follows
     if (function_exists("tpl_flush")) {
@@ -580,7 +580,7 @@ if (file_exists(DOKU_TPLINC."lang/".$conf["lang"]."/style.css")){
             break;
     }
     ?>
-    <!-- end rendered wiki content -->
+    </main>
     <div class="clearer"></div>
   </div>
   <!-- end div id bodyContent -->

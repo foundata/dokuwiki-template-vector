@@ -102,65 +102,31 @@ if (empty($conf["useacl"]) || //are there any users?
     $loginname !== "" || //user is logged in?
     !tpl_getConf("vector_closedwiki")){
 
-    //edit/create/show source tab
-    //ATTENTION: "ca-edit" is used as css id selector!
-    $_vector_tabs_right["ca-edit"]["href"]      = wl(cleanID(getId()), array("do" => "edit", "rev" => (int)$rev), false, "&");
-    $_vector_tabs_right["ca-edit"]["accesskey"] = "E";
-    if (!empty($INFO["writable"])){ //$INFO comes from DokuWiki core
-        if (!empty($INFO["draft"])){
-            $_vector_tabs_right["ca-edit"]["href"] = wl(cleanID(getId()), array("do" => "draft", "rev" => (int)$rev), false, "&");
-            $_vector_tabs_right["ca-edit"]["text"] = $lang["btn_draft"]; //language comes from DokuWiki core
-        }else{
-            if(!empty($INFO["exists"])){
-                $_vector_tabs_right["ca-edit"]["text"] = $lang["vector_edit"];
-            }else{
-                $_vector_tabs_right["ca-edit"]["text"] = $lang["vector_create"];
-            }
-        }
-    }elseif (actionOK("source")){ //check if action is disabled
-        $_vector_tabs_right["ca-edit"]["text"]      = $lang["btn_source"]; //language comes from DokuWiki core
-        $_vector_tabs_right["ca-edit"]["accesskey"] = "E";
-    }
-    if ($ACT === "edit"){ //$ACT comes from DokuWiki core
-        $_vector_tabs_right["ca-edit"]["class"] = "selected";
-    }
+    // Keep the existing tab IDs so user/tabs.php can still override them.
+    $tabIds = [
+        'edit' => 'ca-edit', 'create' => 'ca-edit', 'source' => 'ca-edit',
+        'draft' => 'ca-edit', 'show' => 'ca-edit', 'revs' => 'ca-history',
+        'subscribe' => 'ca-watch',
+    ];
+    $pageItems = (new \dokuwiki\Menu\PageMenu())->getItems();
+    foreach ($pageItems as $index => $item) {
+        $type = $item->getType();
+        if (in_array($type, ['backlink', 'top', 'export_pdf', 'export_odt'], true)) continue;
 
-
-    //old versions/revisions tab
-    if (!empty($INFO["exists"]) &&
-        actionOK("revisions")){ //check if action is disabled
-        //ATTENTION: "ca-history" is used as css id selector!
-        $_vector_tabs_right["ca-history"]["text"]      = $lang["btn_revs"]; //language comes from DokuWiki core
-        $_vector_tabs_right["ca-history"]["href"]      = wl(cleanID(getId()), array("do" => "revisions"), false, "&");
-        $_vector_tabs_right["ca-history"]["accesskey"] = "O";
-        if ($ACT === "revisions"){ //$ACT comes from DokuWiki core
-            $_vector_tabs_right["ca-history"]["class"] = "selected";
-        }
-    }
-
-
-    //(un)subscribe tab
-    //ATTENTION: "ca-watch" is used as css id selector!
-    if (!empty($conf["useacl"]) &&
-        !empty($conf["subscribers"]) &&
-        !empty($loginname)){ //$loginname was defined within main.php
-        //2010-11-07 "Anteater" and newer ones
-        if (empty($lang["btn_unsubscribe"])) {
-            if (actionOK("subscribe")){ //check if action is disabled
-                $_vector_tabs_right["ca-watch"]["href"] = wl(cleanID(getId()), array("do" => "subscribe"), false, "&");
-                $_vector_tabs_right["ca-watch"]["text"] = $lang["btn_subscribe"]; //language comes from DokuWiki core
-            }
-        //2009-12-25 "Lemming" and older ones. See the following for information:
-        //<http://www.freelists.org/post/dokuwiki/Question-about-tpl-buttonsubscribe>
-        } else {
-            if (empty($INFO["subscribed"]) && //$INFO comes from DokuWiki core
-                actionOK("subscribe")){ //check if action is disabled
-                $_vector_tabs_right["ca-watch"]["href"] = wl(cleanID(getId()), array("do" => "subscribe"), false, "&");
-                $_vector_tabs_right["ca-watch"]["text"] = $lang["btn_subscribe"]; //language comes from DokuWiki core
-            }elseif (actionOK("unsubscribe")){ //check if action is disabled
-                $_vector_tabs_right["ca-watch"]["href"] = wl(cleanID(getId()), array("do" => "unsubscribe"), false, "&");
-                $_vector_tabs_right["ca-watch"]["text"] = $lang["btn_unsubscribe"]; //language comes from DokuWiki core
-            }
+        $id = $tabIds[$type] ?? 'ca-tool-' . $index;
+        // Keep plugin-specific attributes alongside the configurable tab fields.
+        $attributes = array_diff_key($item->getLinkAttributes(false), array_flip([
+            'href', 'accesskey', 'rel',
+        ]));
+        $_vector_tabs_right[$id] = [
+            'text' => $item->getLabel(),
+            'href' => $item->getLink(),
+            'accesskey' => $item->getAccesskey(),
+            'nofollow' => $item->isNofollow(),
+            'attributes' => $attributes,
+        ];
+        if ($ACT === ($item->getParams()['do'] ?? null) || ($type === 'show' && $ACT === 'edit')) {
+            $_vector_tabs_right[$id]['class'] = 'selected';
         }
     }
 

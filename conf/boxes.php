@@ -108,22 +108,26 @@ if (empty($conf["useacl"]) || //are there any users?
         if (tpl_getConf("vector_exportbox_default")){
             //define default, predefined exportbox
             $_vector_boxes["p-coll-print_export"]["xhtml"] =  "      <ul>\n";
-            //ODT plugin
-            //see <https://www.dokuwiki.org/plugin:odt> for info
-            if (file_exists(DOKU_PLUGIN."odt/syntax.php") &&
-                !plugin_isdisabled("odt")){
-                $_vector_boxes["p-coll-print_export"]["xhtml"]  .= "        <li id=\"coll-download-as-odt\"><a href=\"".wl(cleanID(getId()), array("do" => "export_odt"))."\" rel=\"nofollow\">".hsc($lang["vector_exportbxdef_downloadodt"])."</a></li>\n";
+            $exports = ['export_odt' => 'coll-download-as-odt', 'export_pdf' => 'coll-download-as-rl'];
+            $exportLinks = [];
+            foreach ($pageItems as $item) {
+                $type = $item->getType();
+                if (isset($exports[$type])) {
+                    $exportLinks[$type] = $item->asHtmlLink(false, false);
+                }
             }
-            //dw2pdf plugin
-            //see <https://www.dokuwiki.org/plugin:dw2pdf> for info
-            if (file_exists(DOKU_PLUGIN."dw2pdf/action.php") &&
-                !plugin_isdisabled("dw2pdf")){
-                $_vector_boxes["p-coll-print_export"]["xhtml"]  .= "        <li id=\"coll-download-as-rl\"><a href=\"".wl(cleanID(getId()), array("do" => "export_pdf"))."\" rel=\"nofollow\">".hsc($lang["vector_exportbxdef_downloadpdf"])."</a></li>\n";
-            //html2pdf plugin
-            //see <https://www.dokuwiki.org/plugin:html2pdf> for info
-            } else if (file_exists(DOKU_PLUGIN."html2pdf/action.php") &&
-                       !plugin_isdisabled("html2pdf")){
-                $_vector_boxes["p-coll-print_export"]["xhtml"]  .= "        <li id=\"coll-download-as-rl\"><a href=\"".wl(cleanID(getId()), array("do" => "export_pdf"))."\" rel=\"nofollow\">".hsc($lang["vector_exportbxdef_downloadpdf"])."</a></li>\n";
+            // Older export plugins predate the core menu event.
+            $plugins = plugin_list();
+            if (!isset($exportLinks['export_odt']) && in_array('odt', $plugins, true)) {
+                $exportLinks['export_odt'] = '<a rel="nofollow" href="' . wl($ID, ['do' => 'export_odt']) . '">' .
+                    hsc($lang['vector_exportbxdef_downloadodt']) . '</a>';
+            }
+            if (!isset($exportLinks['export_pdf']) && in_array('html2pdf', $plugins, true)) {
+                $exportLinks['export_pdf'] = '<a rel="nofollow" href="' . wl($ID, ['do' => 'export_pdf']) . '">' .
+                    hsc($lang['vector_exportbxdef_downloadpdf']) . '</a>';
+            }
+            foreach ($exportLinks as $type => $link) {
+                $_vector_boxes["p-coll-print_export"]["xhtml"] .= '<li id="' . $exports[$type] . '">' . $link . '</li>';
             }
             $_vector_boxes["p-coll-print_export"]["xhtml"] .=  "        <li id=\"t-print\"><a href=\"".wl(cleanID(getId()), array("rev" =>(int)$rev, "vecdo" => "print"))."\" rel=\"nofollow\">".hsc($lang["vector_exportbxdef_print"])."</a></li>\n"
                                                               ."      </ul>";
@@ -160,22 +164,16 @@ if (empty($conf["useacl"]) || //are there any users?
         if (tpl_getConf("vector_toolbox_default")){
             //define default, predefined toolbox
             $_vector_boxes["p-tb"]["xhtml"] = "      <ul>\n";
-            if (actionOK("backlink")){ //check if action is disabled
-                $_vector_boxes["p-tb"]["xhtml"] .= "        <li id=\"t-whatlinkshere\"><a href=\"".wl(cleanID(getId()), array("do" => "backlink"))."\">".hsc($lang["vector_toolbxdef_whatlinkshere"])."</a></li>\n"; //we might use tpl_actionlink("backlink", "", "", hsc($lang["vector_toolbxdef_whatlinkshere"]), true), but it would be the only toolbox link where this is possible... therefore I don't use it to be consistent
-            }
-            if (actionOK("recent")){ //check if action is disabled
-                $_vector_boxes["p-tb"]["xhtml"] .= "        <li id=\"t-recentchanges\"><a href=\"".wl("", array("do" => "recent"))."\" rel=\"nofollow\">".hsc($lang["btn_recent"])."</a></li>\n"; //language comes from DokuWiki core
-            }
-            if (actionOK("media")){ //check if action is disabled
-                if (function_exists("media_managerURL")) {
-                    //use new media manager (available on releases newer than 2011-05-25a "Rincewind" / since 2011-11-10 "Angua" RC1)
-                    $_vector_boxes["p-tb"]["xhtml"] .= "        <li id=\"t-upload\"><a href=\"".wl("", array("do" => "media"))."\" rel=\"nofollow\">".hsc($lang["btn_media"])."</a></li>\n"; //language comes from DokuWiki core
-                } else {
-                    $_vector_boxes["p-tb"]["xhtml"] .= "        <li id=\"t-upload\"><a href=\"".DOKU_BASE."lib/exe/mediamanager.php?ns=".getNS(getID())."\" rel=\"nofollow\">".hsc($lang["vector_toolbxdef_upload"])."</a></li>\n";
+            foreach ($pageItems as $item) {
+                if ($item->getType() === 'backlink') {
+                    $_vector_boxes["p-tb"]["xhtml"] .= '<li id="t-whatlinkshere">' . $item->asHtmlLink(false, false) . '</li>';
                 }
             }
-            if (actionOK("index")){ //check if action is disabled
-                $_vector_boxes["p-tb"]["xhtml"] .= "        <li id=\"t-special\"><a href=\"".wl("", array("do" => "index"))."\" rel=\"nofollow\">".hsc($lang["vector_toolbxdef_siteindex"])."</a></li>\n";
+            $siteIds = ['recent' => 't-recentchanges', 'media' => 't-upload', 'index' => 't-special'];
+            foreach ((new \dokuwiki\Menu\SiteMenu())->getItems() as $item) {
+                $type = $item->getType();
+                $id = $siteIds[$type] ?? 'tool-' . $type;
+                $_vector_boxes["p-tb"]["xhtml"] .= '<li id="' . hsc($id) . '">' . $item->asHtmlLink(false, false) . '</li>';
             }
             $_vector_boxes["p-tb"]["xhtml"] .=  "        <li id=\"t-permanent\"><a href=\"".wl(cleanID(getId()), array("rev" =>(int)$rev))."\" rel=\"nofollow\">".hsc($lang["vector_toolboxdef_permanent"])."</a></li>\n"
                                                ."        <li id=\"t-cite\"><a href=\"".wl(cleanID(getId()), array("rev" =>(int)$rev, "vecdo" => "cite"))."\" rel=\"nofollow\">".hsc($lang["vector_toolboxdef_cite"])."</a></li>\n"

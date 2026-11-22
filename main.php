@@ -430,7 +430,7 @@ if (file_exists(DOKU_TPLINC."user/apple-touch-icon.png")){
 
 //load userdefined js?
 if (tpl_getConf("vector_loaduserjs") && file_exists(DOKU_TPLINC."user/user.js")){
-    echo "<script type=\"text/javascript\" charset=\"utf-8\" src=\"".DOKU_TPL."user/user.js\"></script>\n";
+    echo "<script type=\"text/javascript\" charset=\"utf-8\" defer src=\"".DOKU_TPL."user/user.js\"></script>\n";
 }
 
 //show printable version?
@@ -440,9 +440,14 @@ if ($vector_action === "print"){
   //      thing! BTW: good text about this: http://is.gd/5MyG5
   echo  "<link rel=\"stylesheet\" media=\"all\" type=\"text/css\" href=\"".DOKU_TPL."static/3rd/dokuwiki/print.css\" />\n"
        ."<link rel=\"stylesheet\" media=\"all\" type=\"text/css\" href=\"".DOKU_TPL."static/css/print.css\" />\n";
-  if (file_exists(DOKU_TPL."user/print.css")){
-      echo "<link rel=\"stylesheet\" media=\"all\" type=\"text/css\" href=\"".DOKU_TPL."user/print.css\" />\n";
+  if (is_file(tpl_incdir()."user/print.css")){
+      echo "<link rel=\"stylesheet\" media=\"all\" type=\"text/css\" href=\"".tpl_basedir()."user/print.css\" />\n";
   }
+}
+
+// Load the site's RTL override only on right-to-left pages.
+if ($lang['direction'] === 'rtl' && is_file(tpl_incdir() . 'user/rtl.css')) {
+    echo '<link rel="stylesheet" media="screen" href="' . hsc(tpl_basedir() . 'user/rtl.css') . '" />';
 }
 
 //load language specific css hacks?

@@ -61,8 +61,13 @@ if (file_exists(DOKU_TPLINC."user/apple-touch-icon.png")){
 }
 
 //load userdefined js?
-if (tpl_getConf("vector_loaduserjs")){
-    echo "<script type=\"text/javascript\" charset=\"utf-8\" src=\"".DOKU_TPL."user/user.js\"></script>\n";
+if (tpl_getConf("vector_loaduserjs") && is_file(tpl_incdir()."user/user.js")){
+    echo "<script type=\"text/javascript\" charset=\"utf-8\" defer src=\"".DOKU_TPL."user/user.js\"></script>\n";
+}
+
+// Load the site's RTL override only on right-to-left pages.
+if ($lang['direction'] === 'rtl' && is_file(tpl_incdir() . 'user/rtl.css')) {
+    echo '<link rel="stylesheet" media="screen" href="' . hsc(tpl_basedir() . 'user/rtl.css') . '" />';
 }
 
 //load language specific css hacks?

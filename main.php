@@ -197,10 +197,9 @@ function _vector_renderTabs($arr)
         }else if (!empty($element["wiki"])){
             $interim = "<a href=\"".hsc(wl(cleanID($element["wiki"])))."\"><span>".hsc($element["text"])."</span></a>";
         }
-        //store it
-        $elements[] = "\n        <li id=\"".hsc($li_id)."\"".(!empty($element["class"])
-                                                             ? " class=\"".hsc($element["class"])."\""
-                                                             : "").">".$interim."</li>";
+        $class = trim(($element['menuType'] ?? '') . ' ' . ($element['class'] ?? ''));
+        $li = buildAttributes(['id' => $li_id, 'class' => $class], true);
+        $elements[] = "\n        <li $li>$interim</li>";
     }
 
     //show everything created
@@ -640,8 +639,10 @@ if (file_exists(DOKU_TPLINC."lang/".$conf["lang"]."/style.css")){
           }
       }
       foreach ((new \dokuwiki\Menu\UserMenu())->getItems() as $item) {
-          $id = $item->getType() === 'profile' ? 'preferences' : $item->getType();
-          echo '<li id="pt-' . hsc($id) . '">' . $item->asHtmlLink(false, false) . '</li>';
+          $type = $item->getType();
+          $id = $type === 'profile' ? 'preferences' : $type;
+          echo '<li id="pt-' . hsc($id) . '" class="' . hsc($type) . '">' .
+              $item->asHtmlLink(false, false) . '</li>';
       }
       echo  "    </ul>\n"
            ."  </div>\n";

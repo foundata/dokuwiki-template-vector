@@ -131,7 +131,8 @@ if (empty($conf["useacl"]) || //are there any users?
                     hsc($lang['vector_exportbxdef_downloadpdf']) . '</a>';
             }
             foreach ($exportLinks as $type => $link) {
-                $_vector_boxes["p-coll-print_export"]["xhtml"] .= '<li id="' . $exports[$type] . '">' . $link . '</li>';
+                $_vector_boxes["p-coll-print_export"]["xhtml"] .= '<li id="' . $exports[$type] .
+                    '" class="' . hsc($type) . '">' . $link . '</li>';
             }
             $_vector_boxes["p-coll-print_export"]["xhtml"] .=  "        <li id=\"t-print\"><a href=\"".wl(cleanID(getId()), array("rev" =>(int)$rev, "vecdo" => "print"))."\" rel=\"nofollow\">".hsc($lang["vector_exportbxdef_print"])."</a></li>\n"
                                                               ."      </ul>";
@@ -170,14 +171,15 @@ if (empty($conf["useacl"]) || //are there any users?
             $_vector_boxes["p-tb"]["xhtml"] = "      <ul>\n";
             foreach ($pageItems as $item) {
                 if ($item->getType() === 'backlink') {
-                    $_vector_boxes["p-tb"]["xhtml"] .= '<li id="t-whatlinkshere">' . $item->asHtmlLink(false, false) . '</li>';
+                    $_vector_boxes["p-tb"]["xhtml"] .= '<li id="t-whatlinkshere" class="backlink">' . $item->asHtmlLink(false, false) . '</li>';
                 }
             }
             $siteIds = ['recent' => 't-recentchanges', 'media' => 't-upload', 'index' => 't-special'];
             foreach ((new \dokuwiki\Menu\SiteMenu())->getItems() as $item) {
                 $type = $item->getType();
                 $id = $siteIds[$type] ?? 'tool-' . $type;
-                $_vector_boxes["p-tb"]["xhtml"] .= '<li id="' . hsc($id) . '">' . $item->asHtmlLink(false, false) . '</li>';
+                $_vector_boxes["p-tb"]["xhtml"] .= '<li id="' . hsc($id) . '" class="' . hsc($type) . '">' .
+                    $item->asHtmlLink(false, false) . '</li>';
             }
             $_vector_boxes["p-tb"]["xhtml"] .=  "        <li id=\"t-permanent\"><a href=\"".wl(cleanID(getId()), array("rev" =>(int)$rev))."\" rel=\"nofollow\">".hsc($lang["vector_toolboxdef_permanent"])."</a></li>\n"
                                                ."        <li id=\"t-cite\"><a href=\"".wl(cleanID(getId()), array("rev" =>(int)$rev, "vecdo" => "cite"))."\" rel=\"nofollow\">".hsc($lang["vector_toolboxdef_cite"])."</a></li>\n"

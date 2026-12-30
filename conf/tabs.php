@@ -114,16 +114,22 @@ if (empty($conf["useacl"]) || //are there any users?
         if (in_array($type, ['backlink', 'top', 'export_pdf', 'export_odt'], true)) continue;
 
         $id = $tabIds[$type] ?? 'ca-tool-' . $index;
-        // Keep plugin-specific attributes alongside the configurable tab fields.
-        $attributes = array_diff_key($item->getLinkAttributes(false), array_flip([
-            'href', 'accesskey', 'rel',
-        ]));
+        // As in DokuWiki's getListItems(), the type belongs on the list item.
+        // Plugins bind clicks there, so adding it to the link too can fire them twice.
+        $attributes = $item->getLinkAttributes(false);
+        // Librarian and Mort omit the revision when Edit becomes Show source.
+        if ($type === 'source' && !empty($REV) && $item instanceof \dokuwiki\Menu\Item\Edit) {
+            $attributes['href'] = wl($ID, $item->getParams() + ['rev' => $REV], false, '&');
+        }
+        $nofollow = ($attributes['rel'] ?? '') === 'nofollow';
+        if ($nofollow) unset($attributes['rel']);
         $_vector_tabs_right[$id] = [
+            'menuType' => $type,
             'text' => $item->getLabel(),
-            'href' => $item->getLink(),
-            'accesskey' => $item->getAccesskey(),
-            'nofollow' => $item->isNofollow(),
-            'attributes' => $attributes,
+            'href' => $attributes['href'],
+            'accesskey' => $attributes['accesskey'] ?? '',
+            'nofollow' => $nofollow,
+            'attributes' => array_diff_key($attributes, ['href' => true, 'accesskey' => true]),
         ];
         if ($ACT === ($item->getParams()['do'] ?? null) || ($type === 'show' && $ACT === 'edit')) {
             $_vector_tabs_right[$id]['class'] = 'selected';

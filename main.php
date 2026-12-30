@@ -688,15 +688,29 @@ if (file_exists(DOKU_TPLINC."lang/".$conf["lang"]."/style.css")){
       <h5>
         <label for="qsearch__in"><?php echo hsc($lang["vector_search"]); ?></label>
       </h5>
-      <form action="<?php echo wl(); ?>" method="get" role="search" accept-charset="utf-8" id="dw__search" name="dw__search">
-        <input type="hidden" name="do" value="search" />
-        <input type="hidden" name="id" value="<?php echo hsc($ID); ?>" />
-        <div id="simpleSearch">
-          <input id="qsearch__in" name="q" type="text" accesskey="f" value="<?php echo $ACT === 'search' ? hsc($QUERY) : ''; ?>" />
-          <button id="searchButton" type="submit" name="button" aria-label="<?php echo hsc($lang['vector_search']); ?>" title="<?php echo hsc($lang["vector_btn_search_title"]); ?>">&nbsp;</button>
-        </div>
-        <div id="qsearch__out" class="ajax_qsearch JSpopup"></div>
-      </form>
+      <?php
+      // Keep the skin's search controls while allowing plugins to extend the form.
+      $searchForm = new \dokuwiki\Form\Form([
+          'action' => wl(), 'method' => 'get', 'role' => 'search',
+          'id' => 'dw__search', 'name' => 'dw__search', 'class' => 'search',
+      ], true);
+      $searchForm->setHiddenField('do', 'search');
+      $searchForm->setHiddenField('id', $ID);
+      $searchForm->addTagOpen('div')->attr('id', 'simpleSearch');
+      $searchForm->addTextInput('q')
+          ->id('qsearch__in')
+          ->attrs(['accesskey' => 'f', 'aria-label' => $lang['vector_search']])
+          ->val($ACT === 'search' ? $QUERY : '')
+          ->useInput(false);
+      $searchForm->addButtonHTML('button', '&nbsp;')->attrs([
+          'id' => 'searchButton', 'type' => 'submit',
+          'aria-label' => $lang['vector_search'], 'title' => $lang['vector_btn_search_title'],
+      ]);
+      $searchForm->addTagClose('div');
+      $searchForm->addTagOpen('div')->id('qsearch__out')->addClass('ajax_qsearch JSpopup');
+      $searchForm->addTagClose('div');
+      echo $searchForm->toHTML('QuickSearch');
+      ?>
     </div>
 <?php } ?>
   </div>

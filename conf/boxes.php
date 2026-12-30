@@ -64,7 +64,7 @@ if (empty($conf["useacl"]) || //are there any users?
             if ($interim === "" ||
                 $interim === false){
                 //creation/edit link if the defined page got no content
-                $_vector_boxes["p-navigation"]["xhtml"] = "[&#160;".html_wikilink($nav_location, hsc($lang["vector_fillplaceholder"]." (".$nav_location.")"))."&#160;]<br />";
+                $_vector_boxes["p-navigation"]["xhtml"] = "[&#160;".html_wikilink(':' . $nav_location, $lang['vector_fillplaceholder'] . " ($nav_location)")."&#160;]<br />";
             }else{
                 //the rendered page content
                 $_vector_boxes["p-navigation"]["xhtml"] = $interim;
@@ -147,7 +147,7 @@ if (empty($conf["useacl"]) || //are there any users?
                 if ($interim === "" ||
                     $interim === false){
                     //add creation/edit link if the defined page got no content
-                    $_vector_boxes["p-coll-print_export"]["xhtml"] =  "<li>[&#160;".html_wikilink($exportbox_location, hsc($lang["vector_fillplaceholder"]." (".$exportbox_location.")"), null)."&#160;]<br /></li>";
+                    $_vector_boxes["p-coll-print_export"]["xhtml"] =  "<li>[&#160;".html_wikilink(':' . $exportbox_location, $lang['vector_fillplaceholder'] . " ($exportbox_location)")."&#160;]<br /></li>";
                 }else{
                     //add the rendered page content
                     $_vector_boxes["p-coll-print_export"]["xhtml"] =  $interim;
@@ -195,7 +195,7 @@ if (empty($conf["useacl"]) || //are there any users?
                 if ($interim === "" ||
                     $interim === false){
                     //add creation/edit link if the defined page got no content
-                    $_vector_boxes["p-tb"]["xhtml"] =  "<li>[&#160;".html_wikilink($toolbox_location, hsc($lang["vector_fillplaceholder"]." (".$toolbox_location.")"), null)."&#160;]<br /></li>";
+                    $_vector_boxes["p-tb"]["xhtml"] =  "<li>[&#160;".html_wikilink(':' . $toolbox_location, $lang['vector_fillplaceholder'] . " ($toolbox_location)")."&#160;]<br /></li>";
                 }else{
                     //add the rendered page content
                     $_vector_boxes["p-tb"]["xhtml"] =  $interim;

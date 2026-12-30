@@ -528,7 +528,7 @@ if (file_exists(DOKU_TPLINC."lang/".$conf["lang"]."/style.css")){
               $interim === false){
               //show creation/edit link if the defined page got no content
               echo "[&#160;";
-              tpl_pagelink($sitenotice_location, hsc($lang["vector_fillplaceholder"]." (".hsc($sitenotice_location).")"));
+              tpl_pagelink(':' . $sitenotice_location, $lang['vector_fillplaceholder'] . " ($sitenotice_location)");
               echo "&#160;]<br />";
           }else{
               //show the rendered page content
@@ -778,7 +778,7 @@ if (file_exists(DOKU_TPLINC."lang/".$conf["lang"]."/style.css")){
                     $interim === false){
                     //show creation/edit link if the defined page got no content
                     echo "[&#160;";
-                    tpl_pagelink($copyright_location, hsc($lang["vector_fillplaceholder"]." (".hsc($copyright_location).")"));
+                    tpl_pagelink(':' . $copyright_location, $lang['vector_fillplaceholder'] . " ($copyright_location)");
                     echo "&#160;]<br />";
                 }else{
                     //show the rendered page content

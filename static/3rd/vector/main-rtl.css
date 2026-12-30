@@ -1001,7 +1001,7 @@ div#content a[href ^="gopher://"] {
 	background: url(static/3rd/vector/external-link-rtl-icon.png) center left no-repeat;
 	padding: 0 0 0 13px;
 }
-div#content a[href ^="https://"],
+div#content a.external[href ^="https://"],
 .link-https {
 	background: url(static/3rd/vector/lock-icon.png) center left no-repeat;
 	padding: 0 0 0 13px;

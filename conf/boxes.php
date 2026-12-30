@@ -116,14 +116,18 @@ if (empty($conf["useacl"]) || //are there any users?
                     $exportLinks[$type] = $item->asHtmlLink(false, false);
                 }
             }
-            // Older export plugins predate the core menu event.
+            // ODT and dw2pdf control their own visibility. Only legacy html2pdf needs a fallback.
             $plugins = plugin_list();
-            if (!isset($exportLinks['export_odt']) && in_array('odt', $plugins, true)) {
-                $exportLinks['export_odt'] = '<a rel="nofollow" href="' . wl($ID, ['do' => 'export_odt']) . '">' .
-                    hsc($lang['vector_exportbxdef_downloadodt']) . '</a>';
-            }
-            if (!isset($exportLinks['export_pdf']) && in_array('html2pdf', $plugins, true)) {
-                $exportLinks['export_pdf'] = '<a rel="nofollow" href="' . wl($ID, ['do' => 'export_pdf']) . '">' .
+            if (!isset($exportLinks['export_pdf']) && !empty($INFO['exists']) && actionOK('export_pdf') &&
+                in_array('html2pdf', $plugins, true) && !in_array('dw2pdf', $plugins, true)) {
+                $pdfParams = ['do' => 'export_pdf'];
+                if (!empty($DATE_AT)) {
+                    $pdfParams['at'] = $DATE_AT;
+                } elseif (!empty($REV)) {
+                    $pdfParams['rev'] = $REV;
+                }
+                $exportLinks['export_pdf'] = '<a rel="nofollow" href="' .
+                    wl($ID, $pdfParams) . '">' .
                     hsc($lang['vector_exportbxdef_downloadpdf']) . '</a>';
             }
             foreach ($exportLinks as $type => $link) {

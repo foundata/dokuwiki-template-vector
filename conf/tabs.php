@@ -108,7 +108,7 @@ if (empty($conf["useacl"]) || //are there any users?
         'draft' => 'ca-edit', 'show' => 'ca-edit', 'revs' => 'ca-history',
         'subscribe' => 'ca-watch',
     ];
-    $pageItems = (new \dokuwiki\Menu\PageMenu())->getItems();
+    $pageItems = require DOKU_TPLINC . 'inc_pagemenu.php';
     foreach ($pageItems as $index => $item) {
         $type = $item->getType();
         if (in_array($type, ['backlink', 'top', 'export_pdf', 'export_odt'], true)) continue;

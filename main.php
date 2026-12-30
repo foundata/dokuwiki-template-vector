@@ -69,16 +69,21 @@ if (!empty($conf["useacl"])){
 }
 
 
-//get needed language array
-include DOKU_TPLINC."lang/en/lang.php";
-//overwrite English language values with available translations
-if (!empty($conf["lang"]) &&
-    $conf["lang"] !== "en" &&
-    file_exists(DOKU_TPLINC."/lang/".$conf["lang"]."/lang.php")){
-    //get language file (partially translated language files are no problem
-    //cause non translated stuff is still existing as English array value)
-    include DOKU_TPLINC."/lang/".$conf["lang"]."/lang.php";
+// Keep template keys in $lang for user overrides, following tpl_getLang()'s lookup order.
+global $config_cascade;
+foreach (array_unique(['en', $conf['lang']]) as $templateLocale) {
+    $templateLangFile = tpl_incdir() . 'lang/' . $templateLocale . '/lang.php';
+    if (is_file($templateLangFile)) {
+        include $templateLangFile;
+    }
+    foreach ($config_cascade['lang']['template'] as $templateLangDir) {
+        $templateLangFile = $templateLangDir . $conf['template'] . '/' . $templateLocale . '/lang.php';
+        if (is_file($templateLangFile)) {
+            include $templateLangFile;
+        }
+    }
 }
+unset($templateLocale, $templateLangDir, $templateLangFile);
 
 
 //detect revision

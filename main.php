@@ -635,12 +635,12 @@ if (file_exists(DOKU_TPLINC."lang/".$conf["lang"]."/style.css")){
       if ($loginname !== "") {
           //username and userpage
           echo "      <li id=\"pt-userpage\">".(tpl_getConf("vector_userpage")
-                                                ? html_wikilink(tpl_getConf("vector_userpage_ns").$loginname, hsc($loginname))
+                                                ? html_wikilink(tpl_getConf("vector_userpage_ns").$loginname, $loginname)
                                                 : hsc($loginname))."</li>";
           //personal discussion
           if (tpl_getConf("vector_discuss") &&
               tpl_getConf("vector_userpage")){
-              echo "      <li id=\"pt-mytalk\">".html_wikilink(tpl_getConf("vector_discuss_ns").ltrim(tpl_getConf("vector_userpage_ns"), ":").$loginname, hsc($lang["vector_mytalk"]))."</li>";
+              echo "      <li id=\"pt-mytalk\">".html_wikilink(tpl_getConf("vector_discuss_ns").ltrim(tpl_getConf("vector_userpage_ns"), ":").$loginname, $lang["vector_mytalk"])."</li>";
           }
       }
       foreach ((new \dokuwiki\Menu\UserMenu())->getItems() as $item) {

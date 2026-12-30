@@ -823,6 +823,11 @@ div#panel .body .dokuwiki ul li {
   font-size: 1em !important;
   padding: 0.25em 0 !important;
 }
+/* Indexmenu draws the expanded and collapsed markers outside the list item. */
+div#panel .body .dokuwiki ul.idx > li {
+  overflow: visible;
+  overflow-wrap: anywhere;
+}
 div#panel .body .dokuwiki li ul {
   font-size: 95% !important;
   margin: 0.25em 0 0 1em !important;

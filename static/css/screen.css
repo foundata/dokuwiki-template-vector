@@ -361,6 +361,19 @@ div.dokuwiki form#dw__editform div.license {
   font-size: 90%;
 }
 
+/* The file picker wraps an invisible file input. Show focus on the wrapper. */
+.qq-uploader .qq-upload-button {
+  padding: .25em .6em;
+  border: 1px solid __link__;
+  background-color: __background_alt__;
+  color: __text__;
+}
+.qq-uploader .qq-upload-button-focus,
+.qq-uploader .qq-upload-button:focus-within {
+  outline: 2px solid __link__;
+  outline-offset: 2px;
+}
+
 /* buttons */
 div.dokuwiki input.button,
 div.dokuwiki button.button {
@@ -397,7 +410,7 @@ html>body div.dokuwiki button.button {
 /* links */
 div.dokuwiki a:link,
 div.dokuwiki a:visited {
-  color: #436976;
+  color: __link__;
   text-decoration: none;
 }
 div.dokuwiki a:hover,

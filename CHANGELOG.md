@@ -13,6 +13,11 @@ Releases use the DokuWiki date format (`YYYY-MM-DD`).
 
 ## [Unreleased]
 
+- Nothing worth mentioning right now.
+
+
+## [2026-12-31]
+
 ### Changed
 
 - The optional donation button now requires your own URL in `vector_donate_url`.
@@ -38,3 +43,6 @@ Releases use the DokuWiki date format (`YYYY-MM-DD`).
 - The Translation plugin shows the current language again, so visitors can
   open the language dropdown in the sidebar.
 - Template assets load on Apache 2.4 without `mod_access_compat`.
+
+[unreleased]: https://github.com/foundata/dokuwiki-template-vector/compare/2026-12-31...HEAD
+[2026-12-31]: https://github.com/foundata/dokuwiki-template-vector/releases/tag/2026-12-31

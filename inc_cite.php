@@ -11,7 +11,7 @@
  *          the author(s) of this file in doubt.
  *
  * @license GPLv2 (http://www.gnu.org/licenses/gpl2.html)
- * @author ARSAVA <dokuwiki@dev.arsava.com>
+ * @author foundata <office@foundata.com>
  * @link https://www.dokuwiki.org/template:vector
  * @link https://www.dokuwiki.org/devel:templates
  */

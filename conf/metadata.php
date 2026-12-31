@@ -10,8 +10,8 @@
  * - To change/translate the descriptions showed in the admin/configuration
  *   menu of DokuWiki, have a look at the file
  *   /lib/tpl/vector/lang/<your lang>/settings.php. If it does not exists,
- *   copy and translate the English one. Don't forget to mail your translation
- *   to ARSAVA <dokuwiki@dev.arsava.com>. Thanks! :-D
+ *   copy and translate the English one. Submit translations on GitHub
+ *   or email office@foundata.com.
  * - To change the tab configuration, have a look at the "tabs.php" in the
  *   same directory as this file.
  *
@@ -21,7 +21,7 @@
  *          the author(s) of this file in doubt.
  *
  * @license GPLv2 (http://www.gnu.org/licenses/gpl2.html)
- * @author ARSAVA <dokuwiki@dev.arsava.com>
+ * @author foundata <office@foundata.com>
  * @link https://www.dokuwiki.org/template:vector
  * @link https://www.dokuwiki.org/devel:configuration
  */

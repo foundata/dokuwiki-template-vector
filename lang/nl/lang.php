@@ -11,8 +11,7 @@
  * If they are not existing, copy and translate the English ones (hint: looking
  * at <http://[your lang].wikipedia.org> might be helpful).
  *
- * Don't forget to mail your translation to ARSAVA <dokuwiki@dev.arsava.com>.
- * Thanks! :-D
+ * Submit translations on GitHub or email office@foundata.com.
  *
  *
  * LICENSE: This file is open source software (OSS) and may be copied under

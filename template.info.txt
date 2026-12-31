@@ -1,6 +1,6 @@
 base     vector
-author   ARSAVA
-email    dokuwiki@dev.arsava.com
+author   foundata
+email    office@foundata.com
 date     2026-11-22
 name     vector template
 desc     vector brings you the year 2010 MediaWiki/Wikipedia look and feel for DokuWiki.

@@ -1,0 +1,27 @@
+# Changelog
+
+<!--
+SPDX-FileCopyrightText: foundata GmbH <https://foundata.com>
+SPDX-License-Identifier: GPL-2.0-only
+-->
+
+Notable, user-facing changes to this project are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+Releases use the DokuWiki date format (`YYYY-MM-DD`).
+
+
+## [Unreleased]
+
+### Changed
+
+- On small screens, plugin actions and search suggestions work in the navigation
+  menu.
+
+### Fixed
+
+- Signing out works on DokuWiki Librarian and Mort.
+- Disabling exports no longer hides unrelated page actions. Source links keep
+  the selected revision.
+- Translated sidebars and image references respect page permissions.
+- Template assets load on Apache 2.4 without `mod_access_compat`.

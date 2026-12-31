@@ -23,6 +23,7 @@ Releases use the DokuWiki date format (`YYYY-MM-DD`).
 
 - Signing out works on DokuWiki Librarian and Mort.
 - Page actions wrap instead of covering other tabs on narrow desktops.
+- On phones, images fit the article and wide tables scroll independently.
 - The printable view hides the mobile menu and logo.
 - Disabling exports no longer hides unrelated page actions. Source links keep
   the selected revision.

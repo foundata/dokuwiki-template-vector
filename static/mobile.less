@@ -71,6 +71,21 @@
         margin-inline: 0;
     }
 
+    #bodyContent {
+        img.media, img.mediacenter, img.medialeft, img.mediaright {
+            max-width: 100%;
+            height: auto;
+        }
+
+        img.medialeft, img.mediaright {
+            max-width: calc(~"100% - 1.5em");
+        }
+
+        div.table {
+            overflow-x: auto;
+        }
+    }
+
     #vector-mobile-header {
         display: flex;
         align-items: center;

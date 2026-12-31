@@ -848,8 +848,8 @@ div#panel #t-qrcode a:visited {
   cursor: default;
   text-decoration: none;
 }
-/* translation plugin by Anreas Gohr */
-div#panel .body .dokuwiki .plugin_translation span {
+/* The sidebar supplies the title. The current language opens the dropdown. */
+div#panel .body .dokuwiki .plugin_translation > span.title {
   display: none;
 }
 div#panel .body .dokuwiki .plugin_translation {

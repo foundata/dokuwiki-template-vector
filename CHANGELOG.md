@@ -25,4 +25,6 @@ Releases use the DokuWiki date format (`YYYY-MM-DD`).
 - Disabling exports no longer hides unrelated page actions. Source links keep
   the selected revision.
 - Translated sidebars and image references respect page permissions.
+- The Translation plugin shows the current language again, so visitors can
+  open the language dropdown in the sidebar.
 - Template assets load on Apache 2.4 without `mod_access_compat`.

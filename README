@@ -103,6 +103,11 @@
       still have questions after playing with the examples, see "IV. Support"
       on how to get help.
 
+    - Donation button
+      To display the button, set "vector_donate_url" to your site's
+      donation URL and enable "vector_donate" in Configuration Manager.
+      The button stays hidden when the URL is empty.
+
     - Own footer buttons
       To apply own buttons/graphics in the footer (-> these small 80x15 pics),
       create a "vector/user/buttons.php" file. You can rename the

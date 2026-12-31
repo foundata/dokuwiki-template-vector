@@ -15,6 +15,7 @@ Releases use the DokuWiki date format (`YYYY-MM-DD`).
 
 ### Changed
 
+- The optional donation button now requires your own URL in `vector_donate_url`.
 - On small screens, plugin actions and search suggestions work in the navigation
   menu.
 

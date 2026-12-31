@@ -69,7 +69,7 @@ $lang["vector_copyright_translate"] = "If not default and <a href=\"https://www.
 
 //donation link/button
 $lang["vector_donate"]          = "Show donation link/button?";
-$lang["vector_donate_url"]      = "Use following URL for donations:";
+$lang["vector_donate_url"]      = "Donation URL (leave blank to hide the button)";
 
 //TOC
 $lang["vector_toc_position"] = "Table of contents (TOC) position";

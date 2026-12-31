@@ -69,7 +69,7 @@ $lang["vector_copyright_translate"] = "Falls nicht den Standard-Copyright-Hinwei
 
 //donation link/button
 $lang["vector_donate"]     = "'Spenden'-Link/button anzeigen?";
-$lang["vector_donate_url"] = "Folgende URL als Spendenziel benutzen:";
+$lang["vector_donate_url"] = "Spenden-URL (leer lassen, um die Schaltfläche auszublenden)";
 
 //TOC
 $lang["vector_toc_position"] = "Position des Inhaltsverzeichnisses";

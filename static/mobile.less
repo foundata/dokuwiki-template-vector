@@ -2,6 +2,64 @@
     display: none;
 }
 
+// Keep the tabs above the article when plugin actions need a second row.
+@media screen and (min-width: 751px) {
+    #page-container {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #page-base, #head-base, #vector-navigation {
+        grid-row: 1;
+        grid-column: 1;
+        height: auto;
+        margin-top: 0;
+    }
+
+    #vector-navigation {
+        margin-inline-start: 10em;
+
+        #head, #p-personal ul, #right-navigation, .vectorTabs ul {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        #head, #p-personal, #left-navigation {
+            position: static;
+        }
+
+        #head {
+            min-height: 5em;
+            align-content: flex-end;
+        }
+
+        #p-personal {
+            flex-basis: 100%;
+            min-height: 2.5em;
+            margin: 0;
+        }
+
+        #p-personal ul {
+            justify-content: flex-end;
+            margin-inline-end: .75em;
+        }
+
+        #right-navigation {
+            flex: 1;
+            justify-content: flex-end;
+            margin: 0;
+        }
+
+        #p-search {
+            min-height: 2.5em;
+        }
+
+        .vectorTabs ul, .vectorTabs li {
+            height: auto;
+        }
+    }
+}
+
 @media screen and (max-width: 750px) {
     #page-base,
     #head-base {

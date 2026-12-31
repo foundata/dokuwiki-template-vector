@@ -20,18 +20,8 @@
     left: auto;
     right: 0;
   }
-  html[dir=rtl] #p-personal {
-    left: .75em;
-    right: auto;
-    margin-left: 0;
-    margin-right: 10em;
-  }
-  html[dir=rtl] #left-navigation {
-    left: auto;
-    right: 10em;
-  }
-  html[dir=rtl] #right-navigation {
-    float: left;
+  html[dir=rtl] #head-base {
+    background-position: bottom right;
   }
   html[dir=rtl] div#panel div.portal h5 {
     padding-left: .25em;

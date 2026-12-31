@@ -16,17 +16,24 @@ Releases use the DokuWiki date format (`YYYY-MM-DD`).
 ### Changed
 
 - The optional donation button now requires your own URL in `vector_donate_url`.
-- On small screens, plugin actions and search suggestions work in the navigation
-  menu.
+- The mobile menu supports plugin actions and search suggestions. Thanks to
+  [Andreas Gohr](https://github.com/foundata/dokuwiki-template-vector/pull/61)
+  for the original mobile menu.
+- [nerun](https://github.com/foundata/dokuwiki-template-vector/pull/76) updated
+  the Brazilian Portuguese translation.
 
 ### Fixed
 
-- Signing out works on DokuWiki Librarian and Mort.
+- Signing out works on DokuWiki Librarian and Mort. Thanks to
+  [jheim2](https://github.com/foundata/dokuwiki-template-vector/pull/69).
 - Page actions wrap instead of covering other tabs on narrow desktops.
 - On phones, images fit the article and wide tables scroll independently.
-- The printable view hides the mobile menu and logo.
+- The printable view loads `user/print.css` and hides the mobile menu and logo.
 - Disabling exports no longer hides unrelated page actions. Source links keep
   the selected revision.
+- Bookcreator actions work in the page menu. Thanks to
+  [Klap-in](https://github.com/foundata/dokuwiki-template-vector/issues/64) and
+  [eduardomozart](https://github.com/foundata/dokuwiki-template-vector/pull/66).
 - Translated sidebars and image references respect page permissions.
 - The Translation plugin shows the current language again, so visitors can
   open the language dropdown in the sidebar.

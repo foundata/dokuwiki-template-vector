@@ -1117,8 +1117,18 @@ div.dokuwiki #dw__toc h3 ~ div {
 }
 
 div.dokuwiki #dw__toc ul.toc {
-  background-color: transparent !important;
-  border: 0 none;
+  padding: 5px;
+  font-size: 95%;
+}
+
+div.dokuwiki #dw__toc ul.toc ul {
+  margin-inline-start: 0;
+  padding-inline-start: 0;
+}
+
+div.dokuwiki #dw__toc ul.toc ul ul {
+  margin: 0;
+  margin-inline-start: 2em;
 }
 
 div.dokuwiki #dw__toc ul.toc li {

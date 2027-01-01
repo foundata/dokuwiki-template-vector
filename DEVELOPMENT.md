@@ -25,6 +25,27 @@ Run the commands in one shell from a clean `master` checkout. Stop if a command
 fails. Keep the tested ZIP and its `artifacts.json` together outside the
 checkout. If the commit changes, build and test again in a fresh directory.
 
+## Run regression tests<a id="regression"></a>
+
+Use Linux with rootless Podman or Docker and Python 3.12 or newer.
+From this extension's root, with the
+[dokuwiki-testing](https://github.com/foundata/dokuwiki-testing)
+checkout alongside it, run the following commands with uv.
+
+```sh
+uv run --project ../dokuwiki-testing --locked dokuwiki-testing install-browser
+uv run --project ../dokuwiki-testing --locked dokuwiki-testing test . \
+  --dokuwiki 2026-07-14d --php 8.2 --output ../results-mort
+uv run --project ../dokuwiki-testing --locked dokuwiki-testing test . \
+  --dokuwiki 2025-05-14b --php 8.4 --output ../results-librarian
+```
+
+The runner uses a fresh wiki per command. Use trusted checkouts because
+project browser tests run on the host. Review narrow layout and keyboard
+observations in each output directory. Add `--screenshots` to capture
+18 views at six widths. A screenshot difference alone does not fail a test.
+Keep release ZIP installation and upgrade checks separate.
+
 ## Prepare and test<a id="prepare"></a>
 
 1. **Choose the release date.** Review the unreleased changes. Replace the

@@ -41,6 +41,13 @@ Releases use the DokuWiki date format (`YYYY-MM-DD`).
   [araname](https://github.com/foundata/dokuwiki-template-monobook/pull/4)
   for the suggestion.
 
+### Fixed
+
+- Indexmenu lists no longer inherit the table of contents border and background.
+- External audio, video and PDF links show the correct icons in both text
+  directions.
+- Disabled controls look distinct from read-only and editable fields.
+
 
 ## [2026-12-31]
 

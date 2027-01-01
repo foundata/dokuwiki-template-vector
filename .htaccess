@@ -5,10 +5,8 @@
 #      away from indexing files containing version information, names and/or not
 #      necessarily public template parts by default.
 <FilesMatch "^inc_(detail|cite)\.php$">
-  Order Deny,Allow
-  Deny from all
+  Require all denied
 </FilesMatch>
 <FilesMatch "^(README|README-de|COPYING|ChangeLog|CREDITS|VERSION|style\.ini|template\.info\.txt|detail\.php|main\.php|mediamanager\.php)$">
-  Order Deny,Allow
-  Deny from all
+  Require all denied
 </FilesMatch>

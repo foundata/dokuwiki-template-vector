@@ -9,7 +9,7 @@
  *          the author(s) of this file in doubt.
  *
  * @license GPLv2 (http://www.gnu.org/licenses/gpl2.html)
- * @author ARSAVA <dokuwiki@dev.arsava.com>
+ * @author foundata <office@foundata.com>
  * @link https://www.dokuwiki.org/template:vector
  * @link https://www.dokuwiki.org/devel:configuration
  */
@@ -102,65 +102,37 @@ if (empty($conf["useacl"]) || //are there any users?
     $loginname !== "" || //user is logged in?
     !tpl_getConf("vector_closedwiki")){
 
-    //edit/create/show source tab
-    //ATTENTION: "ca-edit" is used as css id selector!
-    $_vector_tabs_right["ca-edit"]["href"]      = wl(cleanID(getId()), array("do" => "edit", "rev" => (int)$rev), false, "&");
-    $_vector_tabs_right["ca-edit"]["accesskey"] = "E";
-    if (!empty($INFO["writable"])){ //$INFO comes from DokuWiki core
-        if (!empty($INFO["draft"])){
-            $_vector_tabs_right["ca-edit"]["href"] = wl(cleanID(getId()), array("do" => "draft", "rev" => (int)$rev), false, "&");
-            $_vector_tabs_right["ca-edit"]["text"] = $lang["btn_draft"]; //language comes from DokuWiki core
-        }else{
-            if(!empty($INFO["exists"])){
-                $_vector_tabs_right["ca-edit"]["text"] = $lang["vector_edit"];
-            }else{
-                $_vector_tabs_right["ca-edit"]["text"] = $lang["vector_create"];
-            }
+    // Keep the existing tab IDs so user/tabs.php can still override them.
+    $tabIds = [
+        'edit' => 'ca-edit', 'create' => 'ca-edit', 'source' => 'ca-edit',
+        'draft' => 'ca-edit', 'show' => 'ca-edit', 'revs' => 'ca-history',
+        'subscribe' => 'ca-watch',
+    ];
+    $pageItems = require DOKU_TPLINC . 'inc_pagemenu.php';
+    foreach ($pageItems as $index => $item) {
+        $type = $item->getType();
+        if (in_array($type, ['backlink', 'top', 'export_pdf', 'export_odt'], true)) continue;
+
+        $id = $tabIds[$type] ?? 'ca-tool-' . $index;
+        // As in DokuWiki's getListItems(), the type belongs on the list item.
+        // Plugins bind clicks there, so adding it to the link too can fire them twice.
+        $attributes = $item->getLinkAttributes(false);
+        // Librarian and Mort omit the revision when Edit becomes Show source.
+        if ($type === 'source' && !empty($REV) && $item instanceof \dokuwiki\Menu\Item\Edit) {
+            $attributes['href'] = wl($ID, $item->getParams() + ['rev' => $REV], false, '&');
         }
-    }elseif (actionOK("source")){ //check if action is disabled
-        $_vector_tabs_right["ca-edit"]["text"]      = $lang["btn_source"]; //language comes from DokuWiki core
-        $_vector_tabs_right["ca-edit"]["accesskey"] = "E";
-    }
-    if ($ACT === "edit"){ //$ACT comes from DokuWiki core
-        $_vector_tabs_right["ca-edit"]["class"] = "selected";
-    }
-
-
-    //old versions/revisions tab
-    if (!empty($INFO["exists"]) &&
-        actionOK("revisions")){ //check if action is disabled
-        //ATTENTION: "ca-history" is used as css id selector!
-        $_vector_tabs_right["ca-history"]["text"]      = $lang["btn_revs"]; //language comes from DokuWiki core
-        $_vector_tabs_right["ca-history"]["href"]      = wl(cleanID(getId()), array("do" => "revisions"), false, "&");
-        $_vector_tabs_right["ca-history"]["accesskey"] = "O";
-        if ($ACT === "revisions"){ //$ACT comes from DokuWiki core
-            $_vector_tabs_right["ca-history"]["class"] = "selected";
-        }
-    }
-
-
-    //(un)subscribe tab
-    //ATTENTION: "ca-watch" is used as css id selector!
-    if (!empty($conf["useacl"]) &&
-        !empty($conf["subscribers"]) &&
-        !empty($loginname)){ //$loginname was defined within main.php
-        //2010-11-07 "Anteater" and newer ones
-        if (empty($lang["btn_unsubscribe"])) {
-            if (actionOK("subscribe")){ //check if action is disabled
-                $_vector_tabs_right["ca-watch"]["href"] = wl(cleanID(getId()), array("do" => "subscribe"), false, "&");
-                $_vector_tabs_right["ca-watch"]["text"] = $lang["btn_subscribe"]; //language comes from DokuWiki core
-            }
-        //2009-12-25 "Lemming" and older ones. See the following for information:
-        //<http://www.freelists.org/post/dokuwiki/Question-about-tpl-buttonsubscribe>
-        } else {
-            if (empty($INFO["subscribed"]) && //$INFO comes from DokuWiki core
-                actionOK("subscribe")){ //check if action is disabled
-                $_vector_tabs_right["ca-watch"]["href"] = wl(cleanID(getId()), array("do" => "subscribe"), false, "&");
-                $_vector_tabs_right["ca-watch"]["text"] = $lang["btn_subscribe"]; //language comes from DokuWiki core
-            }elseif (actionOK("unsubscribe")){ //check if action is disabled
-                $_vector_tabs_right["ca-watch"]["href"] = wl(cleanID(getId()), array("do" => "unsubscribe"), false, "&");
-                $_vector_tabs_right["ca-watch"]["text"] = $lang["btn_unsubscribe"]; //language comes from DokuWiki core
-            }
+        $nofollow = ($attributes['rel'] ?? '') === 'nofollow';
+        if ($nofollow) unset($attributes['rel']);
+        $_vector_tabs_right[$id] = [
+            'menuType' => $type,
+            'text' => $item->getLabel(),
+            'href' => $attributes['href'],
+            'accesskey' => $attributes['accesskey'] ?? '',
+            'nofollow' => $nofollow,
+            'attributes' => array_diff_key($attributes, ['href' => true, 'accesskey' => true]),
+        ];
+        if ($ACT === ($item->getParams()['do'] ?? null) || ($type === 'show' && $ACT === 'edit')) {
+            $_vector_tabs_right[$id]['class'] = 'selected';
         }
     }
 

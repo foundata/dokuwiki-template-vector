@@ -3,7 +3,7 @@
 /**
  * User defined tab configuration of the "vector" DokuWiki template
  *
- * Create a "/user/tabs.php" file if you want to add/remove some buttons.
+ * Create a "/user/tabs.php" file if you want to add or remove tabs.
  * The template recognizes and loads the provided tab data automatically.
  * You may want to rename this file from "tabs.php.dist" to "tabs.php"
  * to get a good starting point as it provides some examples. The comments of
@@ -22,7 +22,7 @@
  *          the author(s) of this file in doubt.
  *
  * @license GPLv2 (http://www.gnu.org/licenses/gpl2.html)
- * @author ARSAVA <dokuwiki@dev.arsava.com>
+ * @author foundata <office@foundata.com>
  * @link https://www.dokuwiki.org/template:vector
  * @link https://www.dokuwiki.org/devel:configuration
  */
@@ -79,20 +79,9 @@ if (!defined("DOKU_INC")){
 
 
 
-/*
-//(un)subscribe namespace tab
-if (!empty($conf["useacl"]) &&
-    !empty($conf["subscribers"]) &&
-    !empty($loginname)){ //$loginname was defined within main.php
-    if (empty($INFO["subscribedns"])){ //$INFO comes from DokuWiki core
-        $_vector_tabs_right["ca-watchns"]["href"] = wl(cleanID(getId()), array("do" => "subscribens"), false, "&");
-        $_vector_tabs_right["ca-watchns"]["text"] = $lang["btn_subscribens"]; //language comes from DokuWiki core
-    }else{
-        $_vector_tabs_right["ca-watchns"]["href"] = wl(cleanID(getId()), array("do" => "unsubscribens"), false, "&");
-        $_vector_tabs_right["ca-watchns"]["text"] = $lang["btn_unsubscribens"]; //language comes from DokuWiki core
-    }
-}
-*/
+// DokuWiki manages page and namespace subscriptions in the same view.
+// To hide the subscription tab, uncomment the following line.
+// unset($_vector_tabs_right['ca-watch']);
 
 
 /*
@@ -129,28 +118,5 @@ $_vector_tabs_right["tab-wikilinkexample"]["accesskey"] = "H"; //accesskey is op
 */
 
 
-/*
-//ODT plugin: export tab
-//see <https://www.dokuwiki.org/plugin:odt> for info
-if (file_exists(DOKU_PLUGIN."odt/syntax.php") &&
-    !plugin_isdisabled("odt")){
-    $_vector_tabs_left["ca-export-odt"]["text"]     = $lang["vector_exportodt"];
-    $_vector_tabs_left["ca-export-odt"]["href"]     = wl(cleanID(getId()), array("do" => "export_odt"), false, "&");
-    $_vector_tabs_left["ca-export-odt"]["nofollow"] = true;
-}
-*/
-
-
-/*
-//dw2pdf or html2pdf plugin: export tab
-//see <https://www.dokuwiki.org/plugin:dw2pdf> and
-//<https://www.dokuwiki.org/plugin:html2pdf> for info
-if ((file_exists(DOKU_PLUGIN."dw2pdf/action.php") &&
-     !plugin_isdisabled("dw2pdf")) ||
-    (file_exists(DOKU_PLUGIN."html2pdf/action.php") &&
-     !plugin_isdisabled("html2pdf"))){
-    $_vector_tabs_left["ca-export-pdf"]["text"]     = $lang["vector_exportpdf"];
-    $_vector_tabs_left["ca-export-pdf"]["href"]     = wl(cleanID(getId()), array("do" => "export_pdf"), false, "&");
-    $_vector_tabs_left["ca-export-pdf"]["nofollow"] = true;
-}
-*/
+// The default Print/export box already shows the actions supplied by
+// dw2pdf and ODT. Enable the export button in the respective plugin.

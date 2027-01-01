@@ -9,7 +9,7 @@
  *          the author(s) of this file in doubt.
  *
  * @license GPLv2 (http://www.gnu.org/licenses/gpl2.html)
- * @author ARSAVA <dokuwiki@dev.arsava.com>
+ * @author foundata <office@foundata.com>
  * @link https://www.dokuwiki.org/template:vector
  * @link https://www.dokuwiki.org/devel:configuration
  */
@@ -55,9 +55,10 @@ $_vector_btns["vecfdw"]["nofollow"] = !(cleanID(getID()) === "start");
 
 
 //donation button
-if (tpl_getConf("vector_donate")){
+$vector_donate_url = trim((string) tpl_getConf("vector_donate_url"));
+if (tpl_getConf("vector_donate") && $vector_donate_url !== '') {
     $_vector_btns["donate"]["img"]      = DOKU_TPL."static/img/button-donate.gif";
-    $_vector_btns["donate"]["href"]     = tpl_getConf("vector_donate_url");
+    $_vector_btns["donate"]["href"]     = $vector_donate_url;
     $_vector_btns["donate"]["width"]    = 80;
     $_vector_btns["donate"]["height"]   = 15;
     $_vector_btns["donate"]["title"]    = $lang["vector_donate"];

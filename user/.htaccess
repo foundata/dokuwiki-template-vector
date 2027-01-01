@@ -5,6 +5,5 @@
 #      away from indexing files containing version information, names and/or not
 #      necessarily public template parts by default.
 <FilesMatch "^(tabs|buttons|boxes)\.php$">
-  Order Deny,Allow
-  Deny from all
+  Require all denied
 </FilesMatch>

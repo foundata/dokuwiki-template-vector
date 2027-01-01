@@ -6,10 +6,38 @@
   template and "/user/rtl.css". You have been warned!
  *****************************************************************************/
 
-/* right-to-left-support is still TODO */
+/* style.ini already wraps this file in a screen media query. */
+@media (min-width: 751px) {
+  html[dir=rtl] div#content,
+  html[dir=rtl] #head-base,
+  html[dir=rtl] div#footer {
+    margin-left: 0;
+    margin-right: 10em;
+    background-position: top right;
+  }
+  html[dir=rtl] div#panel,
+  html[dir=rtl] #p-logo {
+    left: auto;
+    right: 0;
+  }
+  html[dir=rtl] #head-base {
+    background-position: bottom right;
+  }
+  html[dir=rtl] div#panel div.portal h5 {
+    padding-left: .25em;
+    padding-right: 1.75em;
+  }
+  html[dir=rtl] div#panel div.portal div.body {
+    margin-left: 0;
+    margin-right: 1.25em;
+    background-position: top right;
+  }
+}
 
-/* external links */
-div#bodyContent a.urlextern {
+html[dir=rtl] div#simpleSearch button#searchButton {
+  background-image: url(static/3rd/vector/search-rtl.png);
+}
+html[dir=rtl] div#bodyContent a.urlextern {
   background: url(static/3rd/vector/external-link-rtl-icon.png) center left no-repeat;
-  padding: 0 13px 0 0;
+  padding: 0 0 0 13px;
 }

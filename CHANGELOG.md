@@ -1,0 +1,48 @@
+# Changelog
+
+<!--
+SPDX-FileCopyrightText: foundata GmbH <https://foundata.com>
+SPDX-License-Identifier: GPL-2.0-only
+-->
+
+Notable, user-facing changes to this project are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+Releases use the DokuWiki date format (`YYYY-MM-DD`).
+
+
+## [Unreleased]
+
+- Nothing worth mentioning right now.
+
+
+## [2026-12-31]
+
+### Changed
+
+- The optional donation button now requires your own URL in `vector_donate_url`.
+- The mobile menu supports plugin actions and search suggestions. Thanks to
+  [Andreas Gohr](https://github.com/foundata/dokuwiki-template-vector/pull/61)
+  for the original mobile menu.
+- [nerun](https://github.com/foundata/dokuwiki-template-vector/pull/76) updated
+  the Brazilian Portuguese translation.
+
+### Fixed
+
+- Signing out works on DokuWiki Librarian and Mort. Thanks to
+  [jheim2](https://github.com/foundata/dokuwiki-template-vector/pull/69).
+- Page actions wrap instead of covering other tabs on narrow desktops.
+- On phones, images fit the article and wide tables scroll independently.
+- The printable view loads `user/print.css` and hides the mobile menu and logo.
+- Disabling exports no longer hides unrelated page actions. Source links keep
+  the selected revision.
+- Bookcreator actions work in the page menu. Thanks to
+  [Klap-in](https://github.com/foundata/dokuwiki-template-vector/issues/64) and
+  [eduardomozart](https://github.com/foundata/dokuwiki-template-vector/pull/66).
+- Translated sidebars and image references respect page permissions.
+- The Translation plugin shows the current language again, so visitors can
+  open the language dropdown in the sidebar.
+- Template assets load on Apache 2.4 without `mod_access_compat`.
+
+[unreleased]: https://github.com/foundata/dokuwiki-template-vector/compare/2026-12-31...HEAD
+[2026-12-31]: https://github.com/foundata/dokuwiki-template-vector/releases/tag/2026-12-31

@@ -35,7 +35,9 @@ div#content .dokuwiki h6 {
   text-decoration: underline;
 }
 
-/* define the "noprint" class used by the original MediaWiki vector skin */
+/* Also hide the mobile controls when viewing the printable page on screen. */
+#vector-mobile-header.noprint,
+#vector-navigation,
 .noprint {
   display: none;
 }

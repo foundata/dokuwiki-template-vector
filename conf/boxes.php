@@ -9,7 +9,7 @@
  *          the author(s) of this file in doubt.
  *
  * @license GPLv2 (http://www.gnu.org/licenses/gpl2.html)
- * @author ARSAVA <dokuwiki@dev.arsava.com>
+ * @author foundata <office@foundata.com>
  * @link https://www.dokuwiki.org/template:vector
  * @link https://www.dokuwiki.org/devel:configuration
  */
@@ -40,52 +40,31 @@ if (empty($conf["useacl"]) || //are there any users?
     $loginname !== "" || //user is logged in?
     !tpl_getConf("vector_closedwiki")){
 
-    //Languages/translations provided by Andreas Gohr's translation plugin,
-    //see <https://www.dokuwiki.org/plugin:translation>. Create plugin object if
-    //needed.
-    if (file_exists(DOKU_PLUGIN."translation/syntax.php") &&
-        !plugin_isdisabled("translation")){
-        $transplugin = &plugin_load("syntax", "translation");
-    } else {
-        $transplugin = false;
-    }
+    $transplugin = plugin_load('helper', 'translation');
 
     //navigation
     if (tpl_getConf("vector_navigation")){
         //headline
         $_vector_boxes["p-navigation"]["headline"] = $lang["vector_navigation"];
 
-        //detect wiki page to load as content
-        if (!empty($transplugin) &&
-            is_object($transplugin) &&
-            tpl_getConf("vector_navigation_translate")){
-            //translated navigation?
-            $transplugin_langcur = $transplugin->hlp->getLangPart(cleanID(getId())); //current language part
-            $transplugin_langs   = explode(" ", trim($transplugin->getConf("translations"))); //available languages
-            if (empty($transplugin_langs) ||
-                empty($transplugin_langcur) ||
-                !is_array($transplugin_langs) ||
-                !in_array($transplugin_langcur, $transplugin_langs)) {
-                //current page is no translation or something is wrong, load default navigation
-                $nav_location = tpl_getConf("vector_navigation_location");
-            } else {
-                //load language specific navigation
-                $nav_location = tpl_getConf("vector_navigation_location")."_".$transplugin_langcur;
+        $nav_location = tpl_getConf("vector_navigation_location");
+        if (!empty($transplugin) && tpl_getConf("vector_navigation_translate")) {
+            $language = $transplugin->getLangPart($ID);
+            if ($language !== '') {
+                $nav_location .= '_' . $language;
             }
-        }else{
-            //default navigation, no translation
-            $nav_location = tpl_getConf("vector_navigation_location");
         }
+        $nav_location = cleanID($nav_location);
 
         //content
         if (empty($conf["useacl"]) ||
-            auth_quickaclcheck(cleanID($nav_location)) >= AUTH_READ){ //current user got access?
+            auth_quickaclcheck($nav_location) >= AUTH_READ){ //current user got access?
             //get the rendered content of the defined wiki article to use as custom navigation
             $interim = tpl_include_page($nav_location, false);
             if ($interim === "" ||
                 $interim === false){
                 //creation/edit link if the defined page got no content
-                $_vector_boxes["p-navigation"]["xhtml"] = "[&#160;".html_wikilink($nav_location, hsc($lang["vector_fillplaceholder"]." (".$nav_location.")"))."&#160;]<br />";
+                $_vector_boxes["p-navigation"]["xhtml"] = "[&#160;".html_wikilink(':' . $nav_location, $lang['vector_fillplaceholder'] . " ($nav_location)")."&#160;]<br />";
             }else{
                 //the rendered page content
                 $_vector_boxes["p-navigation"]["xhtml"] = $interim;
@@ -129,36 +108,46 @@ if (empty($conf["useacl"]) || //are there any users?
         if (tpl_getConf("vector_exportbox_default")){
             //define default, predefined exportbox
             $_vector_boxes["p-coll-print_export"]["xhtml"] =  "      <ul>\n";
-            //ODT plugin
-            //see <https://www.dokuwiki.org/plugin:odt> for info
-            if (file_exists(DOKU_PLUGIN."odt/syntax.php") &&
-                !plugin_isdisabled("odt")){
-                $_vector_boxes["p-coll-print_export"]["xhtml"]  .= "        <li id=\"coll-download-as-odt\"><a href=\"".wl(cleanID(getId()), array("do" => "export_odt"))."\" rel=\"nofollow\">".hsc($lang["vector_exportbxdef_downloadodt"])."</a></li>\n";
+            $exports = ['export_odt' => 'coll-download-as-odt', 'export_pdf' => 'coll-download-as-rl'];
+            $exportLinks = [];
+            foreach ($pageItems as $item) {
+                $type = $item->getType();
+                if (isset($exports[$type])) {
+                    $exportLinks[$type] = $item->asHtmlLink(false, false);
+                }
             }
-            //dw2pdf plugin
-            //see <https://www.dokuwiki.org/plugin:dw2pdf> for info
-            if (file_exists(DOKU_PLUGIN."dw2pdf/action.php") &&
-                !plugin_isdisabled("dw2pdf")){
-                $_vector_boxes["p-coll-print_export"]["xhtml"]  .= "        <li id=\"coll-download-as-rl\"><a href=\"".wl(cleanID(getId()), array("do" => "export_pdf"))."\" rel=\"nofollow\">".hsc($lang["vector_exportbxdef_downloadpdf"])."</a></li>\n";
-            //html2pdf plugin
-            //see <https://www.dokuwiki.org/plugin:html2pdf> for info
-            } else if (file_exists(DOKU_PLUGIN."html2pdf/action.php") &&
-                       !plugin_isdisabled("html2pdf")){
-                $_vector_boxes["p-coll-print_export"]["xhtml"]  .= "        <li id=\"coll-download-as-rl\"><a href=\"".wl(cleanID(getId()), array("do" => "export_pdf"))."\" rel=\"nofollow\">".hsc($lang["vector_exportbxdef_downloadpdf"])."</a></li>\n";
+            // ODT and dw2pdf control their own visibility. Only legacy html2pdf needs a fallback.
+            $plugins = plugin_list();
+            if (!isset($exportLinks['export_pdf']) && !empty($INFO['exists']) && actionOK('export_pdf') &&
+                in_array('html2pdf', $plugins, true) && !in_array('dw2pdf', $plugins, true)) {
+                $pdfParams = ['do' => 'export_pdf'];
+                if (!empty($DATE_AT)) {
+                    $pdfParams['at'] = $DATE_AT;
+                } elseif (!empty($REV)) {
+                    $pdfParams['rev'] = $REV;
+                }
+                $exportLinks['export_pdf'] = '<a rel="nofollow" href="' .
+                    wl($ID, $pdfParams) . '">' .
+                    hsc($lang['vector_exportbxdef_downloadpdf']) . '</a>';
+            }
+            foreach ($exportLinks as $type => $link) {
+                $_vector_boxes["p-coll-print_export"]["xhtml"] .= '<li id="' . $exports[$type] .
+                    '" class="' . hsc($type) . '">' . $link . '</li>';
             }
             $_vector_boxes["p-coll-print_export"]["xhtml"] .=  "        <li id=\"t-print\"><a href=\"".wl(cleanID(getId()), array("rev" =>(int)$rev, "vecdo" => "print"))."\" rel=\"nofollow\">".hsc($lang["vector_exportbxdef_print"])."</a></li>\n"
                                                               ."      </ul>";
         }else{
             //we have to use a custom exportbox
+            $exportbox_location = cleanID(tpl_getConf("vector_exportbox_location"));
             if (empty($conf["useacl"]) ||
-                auth_quickaclcheck(cleanID(tpl_getConf("vector_exportbox_location"))) >= AUTH_READ){ //current user got access?
+                auth_quickaclcheck($exportbox_location) >= AUTH_READ){ //current user got access?
                 //get the rendered content of the defined wiki article to use as
                 //custom exportbox
-                $interim = tpl_include_page(tpl_getConf("vector_exportbox_location"), false);
+                $interim = tpl_include_page($exportbox_location, false);
                 if ($interim === "" ||
                     $interim === false){
                     //add creation/edit link if the defined page got no content
-                    $_vector_boxes["p-coll-print_export"]["xhtml"] =  "<li>[&#160;".html_wikilink(tpl_getConf("vector_exportbox_location"), hsc($lang["vector_fillplaceholder"]." (".tpl_getConf("vector_exportbox_location").")"), null)."&#160;]<br /></li>";
+                    $_vector_boxes["p-coll-print_export"]["xhtml"] =  "<li>[&#160;".html_wikilink(':' . $exportbox_location, $lang['vector_fillplaceholder'] . " ($exportbox_location)")."&#160;]<br /></li>";
                 }else{
                     //add the rendered page content
                     $_vector_boxes["p-coll-print_export"]["xhtml"] =  $interim;
@@ -166,7 +155,7 @@ if (empty($conf["useacl"]) || //are there any users?
             }else{
                 //we are not allowed to show the content of the defined wiki
                 //article to use as custom sitenotice.
-                //$_vector_boxes["p-tb"]["xhtml"] = hsc($lang["vector_accessdenied"])." (".tpl_getConf("vector_exportbox_location").")";
+                //$_vector_boxes["p-tb"]["xhtml"] = hsc($lang["vector_accessdenied"])." (".$exportbox_location.")";
             }
         }
     }
@@ -180,37 +169,33 @@ if (empty($conf["useacl"]) || //are there any users?
         if (tpl_getConf("vector_toolbox_default")){
             //define default, predefined toolbox
             $_vector_boxes["p-tb"]["xhtml"] = "      <ul>\n";
-            if (actionOK("backlink")){ //check if action is disabled
-                $_vector_boxes["p-tb"]["xhtml"] .= "        <li id=\"t-whatlinkshere\"><a href=\"".wl(cleanID(getId()), array("do" => "backlink"))."\">".hsc($lang["vector_toolbxdef_whatlinkshere"])."</a></li>\n"; //we might use tpl_actionlink("backlink", "", "", hsc($lang["vector_toolbxdef_whatlinkshere"]), true), but it would be the only toolbox link where this is possible... therefore I don't use it to be consistent
-            }
-            if (actionOK("recent")){ //check if action is disabled
-                $_vector_boxes["p-tb"]["xhtml"] .= "        <li id=\"t-recentchanges\"><a href=\"".wl("", array("do" => "recent"))."\" rel=\"nofollow\">".hsc($lang["btn_recent"])."</a></li>\n"; //language comes from DokuWiki core
-            }
-            if (actionOK("media")){ //check if action is disabled
-                if (function_exists("media_managerURL")) {
-                    //use new media manager (available on releases newer than 2011-05-25a "Rincewind" / since 2011-11-10 "Angua" RC1)
-                    $_vector_boxes["p-tb"]["xhtml"] .= "        <li id=\"t-upload\"><a href=\"".wl("", array("do" => "media"))."\" rel=\"nofollow\">".hsc($lang["btn_media"])."</a></li>\n"; //language comes from DokuWiki core
-                } else {
-                    $_vector_boxes["p-tb"]["xhtml"] .= "        <li id=\"t-upload\"><a href=\"".DOKU_BASE."lib/exe/mediamanager.php?ns=".getNS(getID())."\" rel=\"nofollow\">".hsc($lang["vector_toolbxdef_upload"])."</a></li>\n";
+            foreach ($pageItems as $item) {
+                if ($item->getType() === 'backlink') {
+                    $_vector_boxes["p-tb"]["xhtml"] .= '<li id="t-whatlinkshere" class="backlink">' . $item->asHtmlLink(false, false) . '</li>';
                 }
             }
-            if (actionOK("index")){ //check if action is disabled
-                $_vector_boxes["p-tb"]["xhtml"] .= "        <li id=\"t-special\"><a href=\"".wl("", array("do" => "index"))."\" rel=\"nofollow\">".hsc($lang["vector_toolbxdef_siteindex"])."</a></li>\n";
+            $siteIds = ['recent' => 't-recentchanges', 'media' => 't-upload', 'index' => 't-special'];
+            foreach ((new \dokuwiki\Menu\SiteMenu())->getItems() as $item) {
+                $type = $item->getType();
+                $id = $siteIds[$type] ?? 'tool-' . $type;
+                $_vector_boxes["p-tb"]["xhtml"] .= '<li id="' . hsc($id) . '" class="' . hsc($type) . '">' .
+                    $item->asHtmlLink(false, false) . '</li>';
             }
             $_vector_boxes["p-tb"]["xhtml"] .=  "        <li id=\"t-permanent\"><a href=\"".wl(cleanID(getId()), array("rev" =>(int)$rev))."\" rel=\"nofollow\">".hsc($lang["vector_toolboxdef_permanent"])."</a></li>\n"
                                                ."        <li id=\"t-cite\"><a href=\"".wl(cleanID(getId()), array("rev" =>(int)$rev, "vecdo" => "cite"))."\" rel=\"nofollow\">".hsc($lang["vector_toolboxdef_cite"])."</a></li>\n"
                                                ."      </ul>";
         }else{
             //we have to use a custom toolbox
+            $toolbox_location = cleanID(tpl_getConf("vector_toolbox_location"));
             if (empty($conf["useacl"]) ||
-                auth_quickaclcheck(cleanID(tpl_getConf("vector_toolbox_location"))) >= AUTH_READ){ //current user got access?
+                auth_quickaclcheck($toolbox_location) >= AUTH_READ){ //current user got access?
                 //get the rendered content of the defined wiki article to use as
                 //custom toolbox
-                $interim = tpl_include_page(tpl_getConf("vector_toolbox_location"), false);
+                $interim = tpl_include_page($toolbox_location, false);
                 if ($interim === "" ||
                     $interim === false){
                     //add creation/edit link if the defined page got no content
-                    $_vector_boxes["p-tb"]["xhtml"] =  "<li>[&#160;".html_wikilink(tpl_getConf("vector_toolbox_location"), hsc($lang["vector_fillplaceholder"]." (".tpl_getConf("vector_toolbox_location").")"), null)."&#160;]<br /></li>";
+                    $_vector_boxes["p-tb"]["xhtml"] =  "<li>[&#160;".html_wikilink(':' . $toolbox_location, $lang['vector_fillplaceholder'] . " ($toolbox_location)")."&#160;]<br /></li>";
                 }else{
                     //add the rendered page content
                     $_vector_boxes["p-tb"]["xhtml"] =  $interim;
@@ -218,18 +203,18 @@ if (empty($conf["useacl"]) || //are there any users?
             }else{
                 //we are not allowed to show the content of the defined wiki
                 //article to use as custom sitenotice.
-                //$_vector_boxes["p-tb"]["xhtml"] = hsc($lang["vector_accessdenied"])." (".tpl_getConf("vector_toolbox_location").")";
+                //$_vector_boxes["p-tb"]["xhtml"] = hsc($lang["vector_accessdenied"])." (".$toolbox_location.")";
             }
         }
     }
 
-    //QR Code of current page's URL (powered by <http://goqr.me/api/>)
+    //QR Code of current page's URL (powered by <https://goqr.me/api/>)
     if (tpl_getConf("vector_qrcodebox")){
         //headline
         $_vector_boxes["p-qrcode"]["headline"] = $lang["vector_qrcodebox"];
 
         //content
-        $_vector_boxes["p-qrcode"]["xhtml"] = "        <span id=\"t-qrcode\">".((cleanID(getID()) === "start") ? "<a href=\"http://".(($conf["lang"] !== "de") ? "goqr.me" : "goqr.me/de")."/\" target=\"_blank\" rel=\"nofollow\">" : "")."<img src=\"".((!empty($_SERVER["HTTPS"]) && $_SERVER["HTTPS"] === "on") ? "https" : "http")."://api.qrserver.com/v1/create-qr-code/?data=".urlencode(wl(cleanID(getId()), false, true, "&"))."&#38;size=130x130&#38;margin=0&#38;bgcolor=f3f3f3\" alt=\"".hsc($lang["vector_qrcodebox_qrcode"])." ".hsc(tpl_pagetitle(null, true))." (".hsc($lang["vector_qrcodebox_genforcurrentpage"]).")\" title=\"".hsc($lang["vector_qrcodebox_urlofcurrentpage"])."\" />".((cleanID(getID()) === "start") ? "</a>" : "")."</span>";
+        $_vector_boxes["p-qrcode"]["xhtml"] = "        <span id=\"t-qrcode\">".((cleanID(getID()) === "start") ? "<a href=\"https://".(($conf["lang"] !== "de") ? "goqr.me" : "goqr.me/de")."/\" target=\"_blank\" rel=\"nofollow\">" : "")."<img src=\"https://api.qrserver.com/v1/create-qr-code/?data=".urlencode(wl(cleanID(getId()), false, true, "&"))."&#38;size=130x130&#38;margin=0&#38;bgcolor=f3f3f3\" alt=\"".hsc($lang["vector_qrcodebox_qrcode"])." ".tpl_pagetitle(null, true)." (".hsc($lang["vector_qrcodebox_genforcurrentpage"]).")\" title=\"".hsc($lang["vector_qrcodebox_urlofcurrentpage"])."\" />".((cleanID(getID()) === "start") ? "</a>" : "")."</span>";
     }
 
 }else{
@@ -248,7 +233,7 @@ if (empty($conf["useacl"]) || //are there any users?
 if (!empty($transplugin) &&
     is_object($transplugin)){
     $_vector_boxes["p-lang"]["headline"] = $lang["vector_translations"];
-    $_vector_boxes["p-lang"]["xhtml"]    = $transplugin->_showTranslations();
+    $_vector_boxes["p-lang"]["xhtml"]    = $transplugin->showTranslations();
 }
 
 
@@ -260,4 +245,3 @@ if (!empty($transplugin) &&
   If you want to add some own boxes, have a look at the README of this
   template and "/user/boxes.php". You have been warned!
  *****************************************************************************/
-

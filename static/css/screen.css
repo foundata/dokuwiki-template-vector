@@ -333,14 +333,6 @@ div.dokuwiki div.editBar {      /* new, since 2012-09-10 */
   margin: 2px 0;
   text-align: left;
 }
-div.dokuwiki div#size__ctl {
-  float: right;
-  width: 60px;
-  height: 2.7em;
-}
-div.dokuwiki #size__ctl img {
-  cursor: pointer;
-}
 div.dokuwiki div#wiki__editbar div.editButtons, /* old, until 2012-01-25 */
 div.dokuwiki div.editBar div.editButtons {      /* new, since 2012-09-10 */
   float: left;
@@ -367,6 +359,19 @@ div.dokuwiki div.license {
 div.dokuwiki form#dw__editform div.license {
   clear: left;
   font-size: 90%;
+}
+
+/* The file picker wraps an invisible file input. Show focus on the wrapper. */
+.qq-uploader .qq-upload-button {
+  padding: .25em .6em;
+  border: 1px solid __link__;
+  background-color: __background_alt__;
+  color: __text__;
+}
+.qq-uploader .qq-upload-button-focus,
+.qq-uploader .qq-upload-button:focus-within {
+  outline: 2px solid __link__;
+  outline-offset: 2px;
 }
 
 /* buttons */
@@ -405,7 +410,7 @@ html>body div.dokuwiki button.button {
 /* links */
 div.dokuwiki a:link,
 div.dokuwiki a:visited {
-  color: #436976;
+  color: __link__;
   text-decoration: none;
 }
 div.dokuwiki a:hover,
@@ -581,7 +586,7 @@ div.dokuwiki ol ol ol { list-style-type: lower-alpha; }
 div.dokuwiki ol ol ol ol { list-style-type: lower-greek; }
 
 div.dokuwiki li.open {
-  list-style-image: url(static/3rd/dokuwiki/images/open.gif);
+  list-style-image: url(static/3rd/dokuwiki/open.gif);
 }
 
 div.dokuwiki li.closed {
@@ -818,6 +823,11 @@ div#panel .body .dokuwiki ul li {
   font-size: 1em !important;
   padding: 0.25em 0 !important;
 }
+/* Indexmenu draws the expanded and collapsed markers outside the list item. */
+div#panel .body .dokuwiki ul.idx > li {
+  overflow: visible;
+  overflow-wrap: anywhere;
+}
 div#panel .body .dokuwiki li ul {
   font-size: 95% !important;
   margin: 0.25em 0 0 1em !important;
@@ -838,8 +848,8 @@ div#panel #t-qrcode a:visited {
   cursor: default;
   text-decoration: none;
 }
-/* translation plugin by Anreas Gohr */
-div#panel .body .dokuwiki .plugin_translation span {
+/* The sidebar supplies the title. The current language opens the dropdown. */
+div#panel .body .dokuwiki .plugin_translation > span.title {
   display: none;
 }
 div#panel .body .dokuwiki .plugin_translation {

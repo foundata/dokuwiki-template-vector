@@ -5,12 +5,21 @@
     It is a mostly optical port of the original MediaWiki "vector" skin.
 
     Website:     <https://www.dokuwiki.org/template:vector>
-    Maintainer:  ARSAVA <https://dev.arsava.com/>
+    Maintainer:  foundata <https://foundata.com/>
     Contact:     See "IV. Support" and "V. Contact".
 
 
 
   II. Installation and update
+
+    This version targets DokuWiki 2025-05-14b (Librarian) and
+    2026-07-14d (Mort). The bundled .htaccess files use Apache 2.4
+    authorization directives. Keep your site-specific files in user/
+    when upgrading.
+
+    The QR code box is enabled by default. Visitors' browsers send the
+    current page URL to api.qrserver.com over HTTPS to load the image.
+    To hide the box, disable vector_qrcodebox in Configuration Manager.
 
     The installation works as described [1] on DokuWiki.org. Extract the
     downloaded archive into your DokuWiki's "lib/tpl/" folder. Then select the
@@ -53,18 +62,23 @@
             not supported by older MSIE versions).
 
     - Own CSS
-      To apply additional CSS rules, create a
-        - "vector/user/screen.css" file to influence the normal layout. You
-          can rename the "screen.css.dist" to "screen.css" as starting point.
-        - "vector/user/print.css" file to influence the print layout. You
-          can rename the "print.css.dist" to "print.css" as starting point.
-        - "vector/user/rtl.css" file to influences "right-to-left" languages
-          like Hebrew. You can rename the "rtl.css.dist" to "rtl.css" as
-          starting point.
-      The file(s) will be included automatically (as the last ones for the
-      relevant media, therefore you are able to overrule existing styles).
-      Note: Do not forget to empty your browser's cache if you cannot see any
-            effect.
+      Create screen.css, print.css or rtl.css in "lib/tpl/vector/user/".
+      Use screen.css for the normal layout and print.css for printing.
+      The template loads rtl.css on right-to-left pages, including image
+      details and the media popup. Copy the supplied .dist examples where
+      available. Keep your changes in files without the .dist suffix.
+
+      Keep DokuWiki's bundled "lib/tpl/dokuwiki/css/" directory installed.
+      The template uses it for the editor, search, admin and other controls.
+      To override colors, add a [replacements] section to
+      "conf/tpl/vector/style.ini". Use __link__ for ordinary links,
+      __existing__ for wiki pages and __missing__ for missing pages.
+
+    - Own translations
+      Put local labels in "conf/template_lang/vector/<language>/lang.php".
+      Use the same $lang keys as in the template's lang/en/lang.php file.
+      DokuWiki loads English first, then the active language. Site labels
+      override bundled labels for each language.
 
     - Own JavaScript
       To load additional JavaScript, create a "vector/user/user.js" file. You
@@ -89,6 +103,11 @@
       still have questions after playing with the examples, see "IV. Support"
       on how to get help.
 
+    - Donation button
+      To display the button, set "vector_donate_url" to your site's
+      donation URL and enable "vector_donate" in Configuration Manager.
+      The button stays hidden when the URL is empty.
+
     - Own footer buttons
       To apply own buttons/graphics in the footer (-> these small 80x15 pics),
       create a "vector/user/buttons.php" file. You can rename the
@@ -104,15 +123,9 @@
       comments how to define your own boxes). If you still have questions after
       playing with the examples, see "IV. Support" on how to get help.
 
-    - Web analytics software (Piwik, Google Analytics etc.)
-      Tools like Piwik and Google Analytics normally provide a small code
-      snippet ("tag") which you have to include at your website to make
-      everything work. If you want to use such software with this template,
-      create a "vector/user/tracker.php.dist". You don't have to deliberate
-      where you have to copy and  paste the code, simply do it there. You can
-      rename the "tracker.php.dist" to "tracker.php" as a good starting point
-      (it contains some examples and useful comments how to define your own
-      boxes).
+    - Web analytics
+      To add site-specific tracking code, copy "user/tracker.php.dist" to
+      "user/tracker.php" inside the template directory and edit the copy.
 
     - Own Apple Touch Icon
       If you want to replace the default Apple Touch Icon, simply create a
@@ -122,7 +135,7 @@
       need more information.
 
     [1] <http://tools.dynamicdrive.com/favicon/>
-    [2] <http://j.mp/sx3NMT>
+    [2] <https://developer.apple.com/library/archive/documentation/AppleApplications/Reference/SafariWebContent/ConfiguringWebApplications/ConfiguringWebApplications.html>
 
 
 
@@ -141,31 +154,20 @@
 
   V. Contact
 
-    If you think you have found a bug or have a useful idea (a.k.a. "feature
-    request"), create an issue [1] on GitHub (preferred), or contact us by
-    mail [2].
+    Report bugs and request features in the GitHub issue tracker [1].
+    Submit patches and translations as pull requests [2] or by email to
+    office@foundata.com. Follow the DokuWiki coding style [3].
 
-    Feel free to submit patches as GitHub pull requests (preferred) or by mail
-    as well. However, please try to respect the DokuWiki coding style [3] as
-    this template follows its rules.
-
-    [1] <https://github.com/arsava/dokuwiki-template-vector/issues>
-    [2] ARSAVA <dokuwiki@dev.arsava.com>
+    [1] <https://github.com/foundata/dokuwiki-template-vector/issues>
+    [2] <https://github.com/foundata/dokuwiki-template-vector/pulls>
     [3] <https://www.dokuwiki.org/devel:coding_style>
 
 
 
-  VI. Other notes
+  VI. Credits
 
-    If you like this free project, you might buy us a coffee [1], or get some
-    cool QR Code merchandise [2]. Thank you! :-)
-
-    Do not hesitate to contact ARSAVA [3] if you need professional DokuWiki
-    support, training or if you think we are the ones to get your project done.
-
-    [1] <https://donate.arsava.com/dokuwiki-template-vector/>
-    [2] <http://goqr.me/>
-    [3] <https://dev.arsava.com/>
+    See CREDITS for contributors and maintenance history. You can support
+    development at <https://buy-me-a.coffee/dokuwiki/>.
 
 
 
@@ -282,4 +284,3 @@
       to <https://www.dokuwiki.org/template:starter>. See <http://j.mp/f7V4ES>
       for more information about this. I edited some files, see
       "vector/static/3rd/dokuwiki/00_starter-tmpl-notes.txt" for details.
-

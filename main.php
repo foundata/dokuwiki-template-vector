@@ -9,7 +9,7 @@
  *          the author(s) of this file in doubt.
  *
  * @license GPLv2 (http://www.gnu.org/licenses/gpl2.html)
- * @author ARSAVA <dokuwiki@dev.arsava.com>
+ * @author foundata <office@foundata.com>
  * @link https://www.dokuwiki.org/template:vector
  * @link https://www.dokuwiki.org/devel:templates
  * @link https://www.dokuwiki.org/devel:coding_style
@@ -24,41 +24,17 @@ if (!defined("DOKU_INC")){
 }
 
 
-/**
- * Stores the template wide action
- *
- * Different DokuWiki actions requiring some template logic. Therefore the
- * template has to know, what we are doing right now - and that is what this
- * var is for.
- *
- * Please have a look at the "detail.php" file in the same folder, it is also
- * influencing the var's value.
- *
- * @var string
- * @author ARSAVA <dokuwiki@dev.arsava.com>
- */
+// Detail pages enter through DokuWiki's media controller. On wiki pages,
+// the core action takes precedence over the template's print and citation views.
 $vector_action = "article";
-//note: I used $_REQUEST before (cause DokuWiki controls and fills it. Normally,
-//      using $_REQUEST is a possible security threat. For details, see
-//      <http://www.suspekt.org/2008/10/01/php-53-and-delayed-cross-site-request-forgerieshijacking/>
-//      and <https://forum.dokuwiki.org/post/16524>), but it did not work as
-//      expected by me (maybe it is a reference and setting $vector_action
-//      also changed the contents of $_REQUEST?!). That is why I switched back,
-//      checking $_GET and $_POST like I did it before.
-if (!empty($_GET["vecdo"])){
-    $vector_action = (string)$_GET["vecdo"];
-}elseif (!empty($_POST["vecdo"])){
-    $vector_action = (string)$_POST["vecdo"];
+if (defined("DOKU_MEDIADETAIL")) {
+    $vector_action = "detail";
+} elseif ($ACT === "show" && auth_quickaclcheck($ID) >= AUTH_READ) {
+    $view = $INPUT->str("vecdo");
+    if (in_array($view, ["print", "cite"], true)) {
+        $vector_action = $view;
+    }
 }
-if (!empty($vector_action) &&
-    $vector_action !== "article" &&
-    $vector_action !== "print" &&
-    $vector_action !== "detail" &&
-    $vector_action !== "cite"){
-    //ignore unknown values
-    $vector_action = "article";
-}
-
 
 /**
  * Stores the template wide context
@@ -69,7 +45,7 @@ if (!empty($vector_action) &&
  * page or not.
  *
  * @var string
- * @author ARSAVA <dokuwiki@dev.arsava.com>
+ * @author foundata <office@foundata.com>
  */
 $vector_context = "article";
 if (preg_match("/^".tpl_getConf("vector_discuss_ns")."?$|^".tpl_getConf("vector_discuss_ns").".*?$/i", ":".getNS(getID()))){
@@ -81,7 +57,7 @@ if (preg_match("/^".tpl_getConf("vector_discuss_ns")."?$|^".tpl_getConf("vector_
  * Stores the name the current client used to login
  *
  * @var string
- * @author ARSAVA <dokuwiki@dev.arsava.com>
+ * @author foundata <office@foundata.com>
  */
 $loginname = "";
 if (!empty($conf["useacl"])){
@@ -93,16 +69,21 @@ if (!empty($conf["useacl"])){
 }
 
 
-//get needed language array
-include DOKU_TPLINC."lang/en/lang.php";
-//overwrite English language values with available translations
-if (!empty($conf["lang"]) &&
-    $conf["lang"] !== "en" &&
-    file_exists(DOKU_TPLINC."/lang/".$conf["lang"]."/lang.php")){
-    //get language file (partially translated language files are no problem
-    //cause non translated stuff is still existing as English array value)
-    include DOKU_TPLINC."/lang/".$conf["lang"]."/lang.php";
+// Keep template keys in $lang for user overrides, following tpl_getLang()'s lookup order.
+global $config_cascade;
+foreach (array_unique(['en', $conf['lang']]) as $templateLocale) {
+    $templateLangFile = tpl_incdir() . 'lang/' . $templateLocale . '/lang.php';
+    if (is_file($templateLangFile)) {
+        include $templateLangFile;
+    }
+    foreach ($config_cascade['lang']['template'] as $templateLangDir) {
+        $templateLangFile = $templateLangDir . $conf['template'] . '/' . $templateLocale . '/lang.php';
+        if (is_file($templateLangFile)) {
+            include $templateLangFile;
+        }
+    }
 }
+unset($templateLocale, $templateLangDir, $templateLangFile);
 
 
 //detect revision
@@ -171,7 +152,7 @@ if (file_exists(DOKU_TPLINC."/user/buttons.php")){
  *        - "accesskey" (optional)
  *          accesskey="<value>" will be added to the link if "href" is set
  *          (otherwise this option will do nothing).
- * @author ARSAVA <dokuwiki@dev.arsava.com>
+ * @author foundata <office@foundata.com>
  * @return bool
  * @see _vector_renderButtons()
  * @see _vector_renderBoxes()
@@ -205,30 +186,25 @@ function _vector_renderTabs($arr)
         $interim = "";
         //do we have an external link?
         if (!empty($element["href"])){
-            //add URL
-            $interim = "<a href=\"".hsc($element["href"])."\""; //@TODO: real URL encoding
-            //add rel="nofollow" attribute to the link?
-            if (!empty($element["nofollow"])){
-                $interim .= " rel=\"nofollow\"";
+            $attrs = $element['attributes'] ?? [];
+            $attrs['href'] = $element['href'];
+            if (!empty($element['nofollow'])) $attrs['rel'] = 'nofollow';
+            if (!empty($element['accesskey'])) {
+                $attrs['accesskey'] = $element['accesskey'];
+                $attrs['title'] ??= '[ALT+' . strtoupper($element['accesskey']) . ']';
             }
-            //mark external link?
-            if (substr($element["href"], 0, 4) === "http" ||
-                substr($element["href"], 0, 3) === "ftp"){
-                $interim .= " class=\"urlextern\"";
+            if (preg_match('~^(?:https?|ftp):~i', $element['href'])) {
+                $attrs['class'] = trim(($attrs['class'] ?? '') . ' urlextern');
             }
-            //add access key?
-            if (!empty($element["accesskey"])){
-                $interim .= " accesskey=\"".hsc($element["accesskey"])."\" title=\"[ALT+".hsc(strtoupper($element["accesskey"]))."]\"";
-            }
+            $interim = '<a ' . buildAttributes($attrs);
             $interim .= "><span>".hsc($element["text"])."</span></a>";
         //internal wiki link
         }else if (!empty($element["wiki"])){
             $interim = "<a href=\"".hsc(wl(cleanID($element["wiki"])))."\"><span>".hsc($element["text"])."</span></a>";
         }
-        //store it
-        $elements[] = "\n        <li id=\"".hsc($li_id)."\"".(!empty($element["class"])
-                                                             ? " class=\"".hsc($element["class"])."\""
-                                                             : "").">".$interim."</li>";
+        $class = trim(($element['menuType'] ?? '') . ' ' . ($element['class'] ?? ''));
+        $li = buildAttributes(['id' => $li_id, 'class' => $class], true);
+        $elements[] = "\n        <li $li>$interim</li>";
     }
 
     //show everything created
@@ -255,7 +231,7 @@ function _vector_renderTabs($arr)
  *          aware of XSS and stuff.
  *        - "headline" (optional)
  *          Headline to show above the box. Leave empty/do not set for none.
- * @author ARSAVA <dokuwiki@dev.arsava.com>
+ * @author foundata <office@foundata.com>
  * @return bool
  * @see _vector_renderButtons()
  * @see _vector_renderTabs()
@@ -343,7 +319,7 @@ function _vector_renderBoxes($arr)
  *        - "title" (optional)
  *          title="<value>"  will be added to the link and image if "title"
  *          is set + alt="<value>".
- * @author ARSAVA <dokuwiki@dev.arsava.com>
+ * @author foundata <office@foundata.com>
  * @return bool
  * @see _vector_renderButtons()
  * @see _vector_renderBoxes()
@@ -454,7 +430,7 @@ if (file_exists(DOKU_TPLINC."user/apple-touch-icon.png")){
 
 //load userdefined js?
 if (tpl_getConf("vector_loaduserjs") && file_exists(DOKU_TPLINC."user/user.js")){
-    echo "<script type=\"text/javascript\" charset=\"utf-8\" src=\"".DOKU_TPL."user/user.js\"></script>\n";
+    echo "<script type=\"text/javascript\" charset=\"utf-8\" defer src=\"".DOKU_TPL."user/user.js\"></script>\n";
 }
 
 //show printable version?
@@ -464,9 +440,14 @@ if ($vector_action === "print"){
   //      thing! BTW: good text about this: http://is.gd/5MyG5
   echo  "<link rel=\"stylesheet\" media=\"all\" type=\"text/css\" href=\"".DOKU_TPL."static/3rd/dokuwiki/print.css\" />\n"
        ."<link rel=\"stylesheet\" media=\"all\" type=\"text/css\" href=\"".DOKU_TPL."static/css/print.css\" />\n";
-  if (file_exists(DOKU_TPL."user/print.css")){
-      echo "<link rel=\"stylesheet\" media=\"all\" type=\"text/css\" href=\"".DOKU_TPL."user/print.css\" />\n";
+  if (is_file(tpl_incdir()."user/print.css")){
+      echo "<link rel=\"stylesheet\" media=\"all\" type=\"text/css\" href=\"".tpl_basedir()."user/print.css\" />\n";
   }
+}
+
+// Load the site's RTL override only on right-to-left pages.
+if ($lang['direction'] === 'rtl' && is_file(tpl_incdir() . 'user/rtl.css')) {
+    echo '<link rel="stylesheet" media="screen" href="' . hsc(tpl_basedir() . 'user/rtl.css') . '" />';
 }
 
 //load language specific css hacks?
@@ -488,15 +469,15 @@ if (file_exists(DOKU_TPLINC."lang/".$conf["lang"]."/style.css")){
                   case ($vector_action === "cite"):
                   case ($ACT === "media"): //var comes from DokuWiki
                   case ($ACT === "search"): //var comes from DokuWiki
-                    echo "mediawiki ltr ns-1 ns-special ";
+                    echo "mediawiki ns-1 ns-special ";
                     break;
                   //special: wiki
                   case (preg_match("/^wiki$|^wiki:.*?$/i", getNS(getID()))):
-                    case "mediawiki ltr capitalize-all-nouns ns-4 ns-subject ";
+                    echo "mediawiki capitalize-all-nouns ns-4 ns-subject ";
                     break;
                   //discussion
                   case ($vector_context === "discuss"):
-                    echo "mediawiki ltr capitalize-all-nouns ns-1 ns-talk ";
+                    echo "mediawiki capitalize-all-nouns ns-1 ns-talk ";
                     break;
                   //"normal" content
                   case ($ACT === "edit"): //var comes from DokuWiki
@@ -504,15 +485,20 @@ if (file_exists(DOKU_TPLINC."lang/".$conf["lang"]."/style.css")){
                   case ($ACT === "revisions"): //var comes from DokuWiki
                   case ($vector_action === "print"):
                   default:
-                    echo "mediawiki ltr capitalize-all-nouns ns-0 ns-subject ";
+                    echo "mediawiki capitalize-all-nouns ns-0 ns-subject ";
                     break;
-              } ?>skin-vector">
+              } echo hsc($lang["direction"]); ?> skin-vector">
 <div id="page-container">
+<div id="vector-mobile-header" class="noprint">
+  <a href="#vector-navigation"><?php echo hsc($lang['vector_navigation']); ?></a>
+  <button type="button" class="mobile-hamburger" hidden aria-expanded="false" aria-controls="vector-navigation"
+          aria-label="<?php echo hsc($lang['vector_navigation']); ?>"><span aria-hidden="true"></span></button>
+</div>
 <div id="page-base" class="noprint"></div>
 <div id="head-base" class="noprint"></div>
 
 <!-- start div id=content -->
-<div id="content">
+<div id="content" class="dokuwiki">
   <a name="top" id="top"></a>
   <a name="dokuwiki__top" id="dokuwiki__top"></a>
 
@@ -522,31 +508,18 @@ if (file_exists(DOKU_TPLINC."lang/".$conf["lang"]."/style.css")){
   html_msgarea();
   //show site notice
   if (tpl_getConf("vector_sitenotice")){
-      //detect wiki page to load as content
-      if (!empty($transplugin) && //var comes from conf/boxes.php
-          is_object($transplugin) &&
-          tpl_getConf("vector_sitenotice_translate")){
-          //translated site notice?
-          $transplugin_langcur = $transplugin->hlp->getLangPart(cleanID(getId())); //current language part
-          $transplugin_langs   = explode(" ", trim($transplugin->getConf("translations"))); //available languages
-          if (empty($transplugin_langs) ||
-              empty($transplugin_langcur) ||
-              !is_array($transplugin_langs) ||
-              !in_array($transplugin_langcur, $transplugin_langs)) {
-              //current page is no translation or something is wrong, load default site notice
-              $sitenotice_location = tpl_getConf("vector_sitenotice_location");
-          } else {
-              //load language specific site notice
-              $sitenotice_location = tpl_getConf("vector_sitenotice_location")."_".$transplugin_langcur;
+      $sitenotice_location = tpl_getConf("vector_sitenotice_location");
+      if (!empty($transplugin) && tpl_getConf("vector_sitenotice_translate")) {
+          $language = $transplugin->getLangPart($ID);
+          if ($language !== '') {
+              $sitenotice_location .= '_' . $language;
           }
-      }else{
-          //default site notice, no translation
-          $sitenotice_location = tpl_getConf("vector_sitenotice_location");
       }
+      $sitenotice_location = cleanID($sitenotice_location);
 
       //we have to show a custom site notice
       if (empty($conf["useacl"]) ||
-          auth_quickaclcheck(cleanID($sitenotice_location)) >= AUTH_READ){ //current user got access?
+          auth_quickaclcheck($sitenotice_location) >= AUTH_READ){ //current user got access?
           echo "\n  <div id=\"siteNotice\" class=\"noprint\">\n";
           //get the rendered content of the defined wiki article to use as
           //custom site notice.
@@ -555,7 +528,7 @@ if (file_exists(DOKU_TPLINC."lang/".$conf["lang"]."/style.css")){
               $interim === false){
               //show creation/edit link if the defined page got no content
               echo "[&#160;";
-              tpl_pagelink($sitenotice_location, hsc($lang["vector_fillplaceholder"]." (".hsc($sitenotice_location).")"));
+              tpl_pagelink(':' . $sitenotice_location, $lang['vector_fillplaceholder'] . " ($sitenotice_location)");
               echo "&#160;]<br />";
           }else{
               //show the rendered page content
@@ -592,7 +565,7 @@ if (file_exists(DOKU_TPLINC."lang/".$conf["lang"]."/style.css")){
 
   <!-- start div id bodyContent -->
   <div id="bodyContent" class="dokuwiki">
-    <!-- start rendered wiki content -->
+    <main id="dokuwiki__content" class="<?php echo hsc(tpl_classes()); ?>">
     <?php
     //flush the buffer for faster page rendering, heaviest content follows
     if (function_exists("tpl_flush")) {
@@ -616,7 +589,7 @@ if (file_exists(DOKU_TPLINC."lang/".$conf["lang"]."/style.css")){
             break;
     }
     ?>
-    <!-- end rendered wiki content -->
+    </main>
     <div class="clearer"></div>
   </div>
   <!-- end div id bodyContent -->
@@ -650,6 +623,7 @@ if (file_exists(DOKU_TPLINC."lang/".$conf["lang"]."/style.css")){
 <!-- end div id=content -->
 
 
+<nav id="vector-navigation" tabindex="-1" aria-label="<?php echo hsc($lang['vector_navigation']); ?>">
 <!-- start div id=head -->
 <div id="head" class="noprint">
   <?php
@@ -658,30 +632,22 @@ if (file_exists(DOKU_TPLINC."lang/".$conf["lang"]."/style.css")){
       echo  "\n"
            ."  <div id=\"p-personal\">\n"
            ."    <ul>\n";
-      //login?
-      if ($loginname === ""){
-          echo  "      <li id=\"pt-login\"><a href=\"".wl(cleanID(getId()), array("do" => "login"))."\" rel=\"nofollow\">".hsc($lang["btn_login"])."</a></li>\n"; //language comes from DokuWiki core
-      }else{
+      if ($loginname !== "") {
           //username and userpage
           echo "      <li id=\"pt-userpage\">".(tpl_getConf("vector_userpage")
-                                                ? html_wikilink(tpl_getConf("vector_userpage_ns").$loginname, hsc($loginname))
+                                                ? html_wikilink(tpl_getConf("vector_userpage_ns").$loginname, $loginname)
                                                 : hsc($loginname))."</li>";
           //personal discussion
           if (tpl_getConf("vector_discuss") &&
               tpl_getConf("vector_userpage")){
-              echo "      <li id=\"pt-mytalk\">".html_wikilink(tpl_getConf("vector_discuss_ns").ltrim(tpl_getConf("vector_userpage_ns"), ":").$loginname, hsc($lang["vector_mytalk"]))."</li>";
+              echo "      <li id=\"pt-mytalk\">".html_wikilink(tpl_getConf("vector_discuss_ns").ltrim(tpl_getConf("vector_userpage_ns"), ":").$loginname, $lang["vector_mytalk"])."</li>";
           }
-          //admin
-          if (!empty($INFO["isadmin"]) ||
-              !empty($INFO["ismanager"])){
-              echo  "      <li id=\"pt-admin\"><a href=\"".wl(cleanID(getId()), array("do" => "admin"))."\" rel=\"nofollow\">".hsc($lang["btn_admin"])."</a></li>\n"; //language comes from DokuWiki core
-          }
-          //profile
-          if (actionOK("profile")){ //check if action is disabled
-              echo  "      <li id=\"pt-preferences\"><a href=\"".wl(cleanID(getId()), array("do" => "profile"))."\" rel=\"nofollow\">".hsc($lang["btn_profile"])."</a></li>\n"; //language comes from DokuWiki core
-          }
-          //logout
-          echo  "      <li id=\"pt-logout\"><a href=\"".wl(cleanID(getId()), array("do" => "logout" ,'sectok' => getSecurityToken()))."\" rel=\"nofollow\">".hsc($lang["btn_logout"])."</a></li>\n"; //language comes from DokuWiki core
+      }
+      foreach ((new \dokuwiki\Menu\UserMenu())->getItems() as $item) {
+          $type = $item->getType();
+          $id = $type === 'profile' ? 'preferences' : $type;
+          echo '<li id="pt-' . hsc($id) . '" class="' . hsc($type) . '">' .
+              $item->asHtmlLink(false, false) . '</li>';
       }
       echo  "    </ul>\n"
            ."  </div>\n";
@@ -722,14 +688,29 @@ if (file_exists(DOKU_TPLINC."lang/".$conf["lang"]."/style.css")){
       <h5>
         <label for="qsearch__in"><?php echo hsc($lang["vector_search"]); ?></label>
       </h5>
-      <form action="<?php echo wl(); ?>" accept-charset="utf-8" id="dw__search" name="dw__search">
-        <input type="hidden" name="do" value="search" />
-        <div id="simpleSearch">
-          <input id="qsearch__in" name="id" type="text" accesskey="f" value="" />
-          <button id="searchButton" type="submit" name="button" title="<?php echo hsc($lang["vector_btn_search_title"]); ?>">&nbsp;</button>
-        </div>
-        <div id="qsearch__out" class="ajax_qsearch JSpopup"></div>
-      </form>
+      <?php
+      // Keep the skin's search controls while allowing plugins to extend the form.
+      $searchForm = new \dokuwiki\Form\Form([
+          'action' => wl(), 'method' => 'get', 'role' => 'search',
+          'id' => 'dw__search', 'name' => 'dw__search', 'class' => 'search',
+      ], true);
+      $searchForm->setHiddenField('do', 'search');
+      $searchForm->setHiddenField('id', $ID);
+      $searchForm->addTagOpen('div')->attr('id', 'simpleSearch');
+      $searchForm->addTextInput('q')
+          ->id('qsearch__in')
+          ->attrs(['accesskey' => 'f', 'aria-label' => $lang['vector_search']])
+          ->val($ACT === 'search' ? $QUERY : '')
+          ->useInput(false);
+      $searchForm->addButtonHTML('button', '&nbsp;')->attrs([
+          'id' => 'searchButton', 'type' => 'submit',
+          'aria-label' => $lang['vector_search'], 'title' => $lang['vector_btn_search_title'],
+      ]);
+      $searchForm->addTagClose('div');
+      $searchForm->addTagOpen('div')->id('qsearch__out')->addClass('ajax_qsearch JSpopup');
+      $searchForm->addTagClose('div');
+      echo $searchForm->toHTML('QuickSearch');
+      ?>
     </div>
 <?php } ?>
   </div>
@@ -758,7 +739,7 @@ if (file_exists(DOKU_TPLINC."lang/".$conf["lang"]."/style.css")){
           //default
           echo "style=\"background-image:url(".DOKU_TPL."static/3rd/dokuwiki/logo.png);\"";
       }
-      echo " accesskey=\"h\" title=\"[ALT+H]\"></a>\n";
+      echo ' accesskey="h" aria-label="' . hsc($conf['title']) . '" title="[ALT+H]"></a>' . "\n";
       ?>
   </div>
   <!-- end logo -->
@@ -773,6 +754,7 @@ if (file_exists(DOKU_TPLINC."lang/".$conf["lang"]."/style.css")){
 
 </div>
 <!-- end panel/sidebar -->
+</nav>
 </div>
 <!-- end page-container -->
 
@@ -792,30 +774,17 @@ if (file_exists(DOKU_TPLINC."lang/".$conf["lang"]."/style.css")){
             echo "</div>\n    </li>\n";
         //show custom notice.
         }else{
-            //detect wiki page to load as content
-            if (!empty($transplugin) && //var comes from conf/boxes.php
-                is_object($transplugin) &&
-                tpl_getConf("vector_copyright_translate")){
-                //translated copyright notice?
-                $transplugin_langcur = $transplugin->hlp->getLangPart(cleanID(getId())); //current language part
-                $transplugin_langs   = explode(" ", trim($transplugin->getConf("translations"))); //available languages
-                if (empty($transplugin_langs) ||
-                    empty($transplugin_langcur) ||
-                    !is_array($transplugin_langs) ||
-                    !in_array($transplugin_langcur, $transplugin_langs)) {
-                    //current page is no translation or something is wrong, load default copyright notice
-                    $copyright_location = tpl_getConf("vector_copyright_location");
-                } else {
-                    //load language specific copyright notice
-                    $copyright_location = tpl_getConf("vector_copyright_location")."_".$transplugin_langcur;
+            $copyright_location = tpl_getConf("vector_copyright_location");
+            if (!empty($transplugin) && tpl_getConf("vector_copyright_translate")) {
+                $language = $transplugin->getLangPart($ID);
+                if ($language !== '') {
+                    $copyright_location .= '_' . $language;
                 }
-            }else{
-                //default copyright notice, no translation
-                $copyright_location = tpl_getConf("vector_copyright_location");
             }
+            $copyright_location = cleanID($copyright_location);
 
             if (empty($conf["useacl"]) ||
-                auth_quickaclcheck(cleanID($copyright_location)) >= AUTH_READ){ //current user got access?
+                auth_quickaclcheck($copyright_location) >= AUTH_READ){ //current user got access?
                 echo "<li id=\"footer-info-copyright\">\n        ";
                 //get the rendered content of the defined wiki article to use as custom notice
                 $interim = tpl_include_page($copyright_location, false);
@@ -823,7 +792,7 @@ if (file_exists(DOKU_TPLINC."lang/".$conf["lang"]."/style.css")){
                     $interim === false){
                     //show creation/edit link if the defined page got no content
                     echo "[&#160;";
-                    tpl_pagelink($copyright_location, hsc($lang["vector_fillplaceholder"]." (".hsc($copyright_location).")"));
+                    tpl_pagelink(':' . $copyright_location, $lang['vector_fillplaceholder'] . " ($copyright_location)");
                     echo "&#160;]<br />";
                 }else{
                     //show the rendered page content

@@ -10,8 +10,7 @@
  * If they are not existing, copy and translate the English ones (hint: looking
  * at <http://[your lang].wikipedia.org> might be helpful).
  *
- * Don't forget to mail your translation to ARSAVA <dokuwiki@dev.arsava.com>.
- * Thanks! :-D
+ * Submit translations on GitHub or email office@foundata.com.
  *
  *
  * LICENSE: This file is open source software (OSS) and may be copied under
@@ -19,7 +18,7 @@
  *          the author(s) of this file in doubt.
  *
  * @license GPLv2 (http://www.gnu.org/licenses/gpl2.html)
- * @author ARSAVA <dokuwiki@dev.arsava.com>
+ * @author foundata <office@foundata.com>
  * @link https://www.dokuwiki.org/template:vector
  * @link https://www.dokuwiki.org/config:lang
  * @link https://www.dokuwiki.org/devel:configuration
@@ -60,7 +59,7 @@ $lang["vector_toolbox_default"]  = "If yes, use default tools?";
 $lang["vector_toolbox_location"] = "If not default, use following wiki page as tools location:";
 
 //qr code box
-$lang["vector_qrcodebox"] = "Show box with QR Code of current wiki page URL (for easy URL transfer to mobile browser)?";
+$lang["vector_qrcodebox"] = "Send the current wiki page URL to api.qrserver.com to display a QR code?";
 
 //custom copyright notice
 $lang["vector_copyright"]           = "Show copyright notice?";
@@ -70,7 +69,7 @@ $lang["vector_copyright_translate"] = "If not default and <a href=\"https://www.
 
 //donation link/button
 $lang["vector_donate"]          = "Show donation link/button?";
-$lang["vector_donate_url"]      = "Use following URL for donations:";
+$lang["vector_donate_url"]      = "Donation URL (leave blank to hide the button)";
 
 //TOC
 $lang["vector_toc_position"] = "Table of contents (TOC) position";

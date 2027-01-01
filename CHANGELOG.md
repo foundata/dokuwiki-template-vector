@@ -18,6 +18,9 @@ Releases use the DokuWiki date format (`YYYY-MM-DD`).
 - Each namespace can have its own logo. Thanks to
   [RJWoodhead](https://github.com/foundata/dokuwiki-template-monobook/pull/21)
   for the proposal.
+- Add custom footer content with `conf/footer.html`. Thanks to
+  [camlafit](https://github.com/foundata/dokuwiki-template-monobook/pull/20)
+  for the suggestion.
 
 
 ## [2026-12-31]

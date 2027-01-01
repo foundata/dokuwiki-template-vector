@@ -111,6 +111,11 @@
       donation URL and enable "vector_donate" in Configuration Manager.
       The button stays hidden when the URL is empty.
 
+    - Custom footer
+      To add links or a notice below the existing footer content, put an HTML
+      fragment in DokuWiki's "conf/footer.html". This file survives template
+      upgrades and takes precedence over "footer.html" in the template folder.
+
     - Own footer buttons
       To apply own buttons/graphics in the footer (-> these small 80x15 pics),
       create a "vector/user/buttons.php" file. You can rename the

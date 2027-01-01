@@ -827,7 +827,8 @@ if (file_exists(DOKU_TPLINC."lang/".$conf["lang"]."/style.css")){
         ?>
     </li>
   </ul>
-  <div style="clearer"></div>
+  <div class="clearer"></div>
+  <?php tpl_includeFile('footer.html'); ?>
 </div>
 <!-- end footer -->
 <?php

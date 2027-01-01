@@ -23,6 +23,14 @@ Releases use the DokuWiki date format (`YYYY-MM-DD`).
   for the suggestion.
 - Added informal (`hu`) and formal (`hu-formal`) Hungarian translations by
   [smileyhead](https://github.com/foundata/dokuwiki-template-vector/pull/79).
+- Navigation can use the nearest readable page in the current namespace
+  or a parent. Thanks to
+  [brians1196](https://github.com/foundata/dokuwiki-template-monobook/issues/8)
+  for the suggestion.
+- Custom tabs can use translated labels and page links with the Translation
+  plugin. Thanks to
+  [retostauss](https://github.com/foundata/dokuwiki-template-vector/issues/14)
+  for the suggestion.
 
 ### Changed
 

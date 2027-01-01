@@ -54,7 +54,7 @@ if (empty($conf["useacl"]) || //are there any users?
                 $nav_location .= '_' . $language;
             }
         }
-        $nav_location = cleanID($nav_location);
+        $nav_location = _vector_navigationPage($nav_location, $ID);
 
         //content
         if (empty($conf["useacl"]) ||

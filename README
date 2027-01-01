@@ -99,12 +99,33 @@
       Note: Do not forget to empty your browser's cache if you cannot see any
             effect.
 
+    - Namespace navigation
+      In Configuration Manager, "vector_navigation_location" normally
+      names a fixed page such as ":wiki:navigation". Use ".:navigation" to
+      search for "team:docs:navigation", then "team:navigation", then
+      "navigation" on a page in "team:docs".
+
+      To keep these pages under "wiki", use "wiki:@NS@:navigation". The
+      same search then starts at "wiki:team:docs:navigation" and ends at
+      "wiki:navigation". The first readable page wins. If translated
+      navigation is enabled, the language suffix applies at every level.
+
     - Own tabs
-      To apply own tabs, create a "vector/user/tabs.php" file. You can rename
-      the "tabs.php.dist" to "tabs.php" as a good starting point (it contains
-      some examples and useful comments how to define your own tabs). If you
-      still have questions after playing with the examples, see "IV. Support"
-      on how to get help.
+      Add tabs inside the PHP block in "vector/user/tabs.php". Use a
+      unique key for each tab. For example:
+
+      $_vector_tabs_left['tab-addnewpage'] = [
+          'text' => 'New Page',
+          'wiki' => ':wiki:addnewpage',
+          'translations' => [
+              'de' => ['text' => 'Neue Seite', 'wiki' => ':de:wiki:addnewpage'],
+          ],
+      ];
+
+      The optional Translation plugin supplies the page language. Omit
+      "wiki" in a translation to keep the shared destination. Without a
+      matching translation or the plugin, the tab uses its default values.
+      See "user/tabs.php.dist" for more examples.
 
     - Donation button
       To display the button, set "vector_donate_url" to your site's
@@ -117,12 +138,11 @@
       upgrades and takes precedence over "footer.html" in the template folder.
 
     - Own footer buttons
-      To apply own buttons/graphics in the footer (-> these small 80x15 pics),
-      create a "vector/user/buttons.php" file. You can rename the
-      "buttons.php.dist" to "buttons.php" as a good starting point (it contains
-      some examples and useful comments how to define your own buttons). If you
-      still have questions after playing with the examples, see "IV. Support"
-      on how to get help.
+      The template loads "vector/user/buttons.php" after the defaults.
+      Copy "user/buttons.php.dist" for examples. In the PHP block, add a
+      new key to extend the list, use unset($_vector_btns['rss']) to
+      remove the RSS button, or start with $_vector_btns = []; to replace
+      the entire list.
 
     - Own boxes
       To apply own boxes in the left column/sidebar, create a

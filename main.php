@@ -115,6 +115,31 @@ if (file_exists(DOKU_TPLINC."/user/buttons.php")){
 
 
 /**
+ * Resolve an opt-in namespace pattern before rendering the navigation box.
+ * Keep the root candidate as the creation target if no readable page exists.
+ */
+function _vector_navigationPage($location, $id)
+{
+    if (strpos($location, '.:') === 0) {
+        $location = '@NS@:' . substr($location, 2);
+    }
+    if (strpos($location, '@NS@') === false) {
+        return cleanID($location);
+    }
+
+    $namespace = getNS($id);
+    while ($namespace !== false) {
+        $page = cleanID(str_replace('@NS@', $namespace, $location));
+        if (page_exists($page) && auth_quickaclcheck($page) >= AUTH_READ) {
+            return $page;
+        }
+        $namespace = getNS($namespace);
+    }
+
+    return cleanID(str_replace('@NS@', '', $location));
+}
+
+/**
  * Look for an exact namespace match before trying the site-wide logo.
  */
 function _vector_logoUrl($id)
@@ -196,6 +221,7 @@ function _vector_renderTabs($arr)
     //array to store the created tabs into
     $elements = array();
 
+    $language = null;
     //handle the tab data
     foreach($arr as $li_id => $element){
         //basic check
@@ -205,6 +231,18 @@ function _vector_renderTabs($arr)
             (empty($element["href"]) &&
              empty($element["wiki"]))){
             continue; //ignore invalid stuff and go on
+        }
+        // A shared tab stays unchanged unless the site opts in for this language.
+        if (!empty($element['translations'])) {
+            if ($language === null) {
+                $translation = plugin_load('helper', 'translation');
+                $language = $translation ? $translation->getLangPart(getID()) : '';
+            }
+            $translated = $element['translations'][$language] ?? null;
+            if ($language !== '' && is_array($translated)) {
+                $element['text'] = $translated['text'] ?? $element['text'];
+                $element['wiki'] = $translated['wiki'] ?? $element['wiki'] ?? null;
+            }
         }
         $li_created = true; //flag to control if we created any list element
         $interim = "";

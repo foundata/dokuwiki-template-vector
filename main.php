@@ -115,6 +115,30 @@ if (file_exists(DOKU_TPLINC."/user/buttons.php")){
 
 
 /**
+ * Look for an exact namespace match before trying the site-wide logo.
+ */
+function _vector_logoUrl($id)
+{
+    $namespace = getNS($id);
+    $names = ['logo'];
+    if ($namespace !== false && $namespace !== '') {
+        // Keep nested namespaces in one filename, including on Windows.
+        array_unshift($names, 'logo-' . str_replace(':', '+', $namespace));
+    }
+
+    foreach ($names as $name) {
+        foreach (['png', 'gif', 'jpg'] as $extension) {
+            $file = $name . '.' . $extension;
+            if (is_file(DOKU_TPLINC . 'user/' . $file)) {
+                return DOKU_TPL . 'user/' . rawurlencode($file);
+            }
+        }
+    }
+
+    return DOKU_TPL . 'static/3rd/dokuwiki/logo.png';
+}
+
+/**
  * Helper to render the tabs (like a dynamic XHTML snippet)
  *
  * @param array The tab data to render within the snippet. Each element is
@@ -724,21 +748,8 @@ if (file_exists(DOKU_TPLINC."lang/".$conf["lang"]."/style.css")){
   <!-- start logo -->
   <div id="p-logo">
       <?php
-      //include default or userdefined logo
-      echo "<a href=\"".wl()."\" ";
-      if (file_exists(DOKU_TPLINC."user/logo.png")){
-          //user defined PNG
-          echo "style=\"background-image:url(".DOKU_TPL."user/logo.png);\"";
-      }elseif (file_exists(DOKU_TPLINC."user/logo.gif")){
-          //user defined GIF
-          echo "style=\"background-image:url(".DOKU_TPL."user/logo.gif);\"";
-      }elseif (file_exists(DOKU_TPLINC."user/logo.jpg")){
-          //user defined JPG
-          echo "style=\"background-image:url(".DOKU_TPL."user/logo.jpg);\"";
-      }else{
-          //default
-          echo "style=\"background-image:url(".DOKU_TPL."static/3rd/dokuwiki/logo.png);\"";
-      }
+      echo '<a href="' . wl() . '" ';
+      echo 'style="background-image:url(' . hsc(_vector_logoUrl($ID)) . ');"';
       echo ' accesskey="h" aria-label="' . hsc($conf['title']) . '" title="[ALT+H]"></a>' . "\n";
       ?>
   </div>

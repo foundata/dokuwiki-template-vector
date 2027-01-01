@@ -47,11 +47,14 @@
             ".dist" extension to use them.
 
     - Own logo
-      If you want to replace the default logo showed in the upper left, simply
-      create a "logo.[png|gif|jpg]" in "vector/user". The template recognizes
-      the file automatically and will use it instead of the default logo.
-      Note: Do not forget to empty your browser's cache if you cannot see any
-            effect.
+      Put your site logo in "vector/user/logo.png". To override it for
+      pages in the "team" namespace, add "logo-team.png" in the same folder.
+      For nested namespaces, replace each colon with a plus sign. For example,
+      "team:docs:start" uses "logo-team+docs.png".
+
+      Only the exact namespace matches. If it has no logo, the template uses
+      the site logo, then the bundled DokuWiki logo. For both custom logos,
+      the template checks .png, .gif and .jpg in that order.
 
     - Own favicon
       If you want to replace the default favicon, simply create a "favicon.ico"

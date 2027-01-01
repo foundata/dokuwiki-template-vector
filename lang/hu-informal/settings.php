@@ -63,7 +63,7 @@ $lang["vector_toolbox_default"]  = "A fenti esetén az alapértelmezett megjelen
 $lang["vector_toolbox_location"] = "Nem alapértelmezett megjelenés esetén a következő lap használata:";
 
 //qr code box
-$lang["vector_qrcodebox"] = "Megnyitott lap QR-kódjának megjelenítése (könnyű mobilos hozzáféréshez)";
+$lang["vector_qrcodebox"] = "Megnyitott lap címének küldése az api.qrserver.com-ra és az ott előállított QR-kód megjelenítése";
 
 //custom copyright notice
 $lang["vector_copyright"]           = "Szerzői jogi közlemény megjelenítése";
@@ -73,7 +73,7 @@ $lang["vector_copyright_translate"] = "A fenti és a <a href=\"https://www.dokuw
 
 //donation link/button
 $lang["vector_donate"]          = "Adományozási hivatkozás megjelenítése";
-$lang["vector_donate_url"]      = "Adományozási hivatkozás webcíme:";
+$lang["vector_donate_url"]      = "Adományozási hivatkozás címe (hagyd üresen a gomb elrejtéséhez):";
 
 //TOC
 $lang["vector_toc_position"] = "Tartalomjegyzék elhelyezkedése";

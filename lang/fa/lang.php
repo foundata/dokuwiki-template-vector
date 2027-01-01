@@ -65,8 +65,6 @@ $lang["vector_exportbxdef_downloadpdf"] = "بارگیری به صورت PDF";
 
 //default toolbox
 $lang["vector_toolbxdef_whatlinkshere"] = "پیوندهای به این صفحه";
-$lang["vector_toolbxdef_upload"] = "بارگذاری پرونده";
-$lang["vector_toolbxdef_siteindex"] = "شاخص وب‌گاه";
 $lang["vector_toolboxdef_permanent"] = "پیوند پایدار";
 $lang["vector_toolboxdef_cite"] = "یادکرد این صفحه";
 

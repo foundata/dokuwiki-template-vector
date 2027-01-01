@@ -65,8 +65,6 @@ $lang["vector_exportbxdef_downloadpdf"] = "Stáhnout jako PDF";
 
 //default toolbox
 $lang["vector_toolbxdef_whatlinkshere"] = "Stránky odkazující sem";
-$lang["vector_toolbxdef_upload"] = "Nahrát soubor";
-$lang["vector_toolbxdef_siteindex"] = "Hlavní stránka";
 $lang["vector_toolboxdef_permanent"] = "Trvalý odkaz";
 $lang["vector_toolboxdef_cite"] = "Citovat tuto stránku";
 

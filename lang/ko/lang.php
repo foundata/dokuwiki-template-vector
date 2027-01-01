@@ -67,8 +67,6 @@ $lang["vector_exportbxdef_downloadpdf"] = "PDF로 다운로드";
 
 //default toolbox
 $lang["vector_toolbxdef_whatlinkshere"] = "여기를 가리키는 문서";
-$lang["vector_toolbxdef_upload"] = "파일 올리기";
-$lang["vector_toolbxdef_siteindex"] = "사이트맵";
 $lang["vector_toolboxdef_permanent"] = "고유 링크";
 $lang["vector_toolboxdef_cite"] = "이 문서 인용하기";
 

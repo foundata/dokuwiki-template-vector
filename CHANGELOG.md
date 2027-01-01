@@ -22,6 +22,13 @@ Releases use the DokuWiki date format (`YYYY-MM-DD`).
   [camlafit](https://github.com/foundata/dokuwiki-template-monobook/pull/20)
   for the suggestion.
 
+### Changed
+
+- Clarified the Tools settings in English, French, Korean and Simplified
+  Chinese. Thanks to
+  [araname](https://github.com/foundata/dokuwiki-template-monobook/pull/4)
+  for the suggestion.
+
 
 ## [2026-12-31]
 

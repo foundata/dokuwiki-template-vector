@@ -66,8 +66,6 @@ $lang["vector_exportbxdef_downloadpdf"] = "äåøãä ë-PDF";
 
 //default toolbox
 $lang["vector_toolbxdef_whatlinkshere"] = "ãôéí äî÷åùøéí ìëàï";
-$lang["vector_toolbxdef_upload"] = "äòìàú ÷åáõ";
-$lang["vector_toolbxdef_siteindex"] = "àéðã÷ñ àúø";
 $lang["vector_toolboxdef_permanent"] = "÷éùåø ÷áåò";
 $lang["vector_toolboxdef_cite"] = "öéèåè ãó æä";
 

@@ -54,9 +54,9 @@ $lang["vector_exportbox_default"]  = "If yes, use default 'print/export' box?";
 $lang["vector_exportbox_location"] = "If not default, use following wiki page as 'print/export' box location:";
 
 //toolbox
-$lang["vector_toolbox"]          = "Show tools?";
-$lang["vector_toolbox_default"]  = "If yes, use default tools?";
-$lang["vector_toolbox_location"] = "If not default, use following wiki page as tools location:";
+$lang["vector_toolbox"]          = "Show the Tools section?";
+$lang["vector_toolbox_default"]  = "Use the default tools?";
+$lang["vector_toolbox_location"] = "Wiki page to use instead of the default tools:";
 
 //qr code box
 $lang["vector_qrcodebox"] = "Send the current wiki page URL to api.qrserver.com to display a QR code?";

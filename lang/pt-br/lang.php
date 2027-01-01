@@ -67,8 +67,6 @@ $lang["vector_exportbxdef_downloadpdf"] = "Download como PDF";
 
 //default toolbox
 $lang["vector_toolbxdef_whatlinkshere"] = "Páginas afluentes";
-$lang["vector_toolbxdef_upload"] = "Upload de arquivo";
-$lang["vector_toolbxdef_siteindex"] = "Índice";
 $lang["vector_toolboxdef_permanent"] = "Link permanente";
 $lang["vector_toolboxdef_cite"] = "Citar esta página";
 

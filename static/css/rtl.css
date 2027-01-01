@@ -37,7 +37,7 @@
 html[dir=rtl] div#simpleSearch button#searchButton {
   background-image: url(static/3rd/vector/search-rtl.png);
 }
-html[dir=rtl] div#bodyContent a.urlextern {
+[dir=rtl] #bodyContent a.urlextern {
   background: url(static/3rd/vector/external-link-rtl-icon.png) center left no-repeat;
   padding: 0 0 0 13px;
 }

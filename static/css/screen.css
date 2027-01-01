@@ -454,6 +454,32 @@ div#bodyContent a.urlextern {
   background: url(static/3rd/vector/external-link-ltr-icon.png) center right no-repeat;
   padding: 0 13px 0 0;
 }
+div#bodyContent a.urlextern[href$=".ogg" i],
+div#bodyContent a.urlextern[href$=".mid" i],
+div#bodyContent a.urlextern[href$=".midi" i],
+div#bodyContent a.urlextern[href$=".mp3" i],
+div#bodyContent a.urlextern[href$=".wav" i],
+div#bodyContent a.urlextern[href$=".wma" i],
+div#bodyContent a.urlextern[href$=".m4a" i],
+div#bodyContent a.urlextern[href$=".opus" i],
+div#bodyContent a.urlextern[href$=".flac" i] {
+  background-image: url(static/3rd/vector/audio-icon.png);
+}
+div#bodyContent a.urlextern[href$=".ogm" i],
+div#bodyContent a.urlextern[href$=".avi" i],
+div#bodyContent a.urlextern[href$=".mpeg" i],
+div#bodyContent a.urlextern[href$=".mpg" i],
+div#bodyContent a.urlextern[href$=".mp4" i],
+div#bodyContent a.urlextern[href$=".ogv" i],
+div#bodyContent a.urlextern[href$=".webm" i],
+div#bodyContent a.urlextern[href$=".m4v" i] {
+  background-image: url(static/3rd/vector/video-icon.png);
+}
+div#bodyContent a.urlextern[href$=".pdf" i],
+div#bodyContent a.urlextern[href*=".pdf?" i],
+div#bodyContent a.urlextern[href*=".pdf#" i] {
+  background-image: url(static/3rd/vector/document-icon.png);
+}
 div.dokuwiki a.urlextern:visited {
   color: purple;
 }

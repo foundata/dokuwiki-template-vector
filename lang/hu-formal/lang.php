@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Hungarian language (informal) for the "vector" DokuWiki template
+ * Hungarian language (formal) for the "vector" DokuWiki template
  *
  * If your language is not/only partially translated or you found an error/typo,
  * have a look at the following files:
@@ -10,8 +10,7 @@
  * If they are not existing, copy and translate the English ones (hint: looking
  * at <http://[your lang].wikipedia.org> might be helpful).
  *
- * Don't forget to mail your translation to ARSAVA <dokuwiki@dev.arsava.com>.
- * Thanks! :-D
+ * Submit translations on GitHub or email office@foundata.com.
  *
  *
  * LICENSE: This file is open source software (OSS) and may be copied under
@@ -19,11 +18,11 @@
  *          the author(s) of this file in doubt.
  *
  * @license GPLv2 (http://www.gnu.org/licenses/gpl2.html)
- * @author ARSAVA <dokuwiki@dev.arsava.com>
+ * @author foundata <office@foundata.com>
  * @link https://www.dokuwiki.org/template:vector
  * @link https://www.dokuwiki.org/config:lang
  * @link https://www.dokuwiki.org/devel:configuration
- * 
+ *
  * Translation credits:
  * @author Szíjártó Levente Pál <szijartoleventepal@gmail.com>
  */
@@ -70,10 +69,8 @@ $lang["vector_exportbxdef_downloadpdf"] = "Letöltés PDF-formátumban";
 
 //default toolbox
 $lang["vector_toolbxdef_whatlinkshere"] = "Mi hivatkozik erre?";
-$lang["vector_toolbxdef_upload"] = "Fájl feltöltése";
-$lang["vector_toolbxdef_siteindex"] = "Tárgymutató";
 $lang["vector_toolboxdef_permanent"] = "Állandó hivatkozás";
-$lang["vector_toolboxdef_cite"] = "Hogyan hivatkozz erre a lapra?";
+$lang["vector_toolboxdef_cite"] = "Hogyan hivatkozzon erre a lapra?";
 
 //qr code box
 $lang["vector_qrcodebox_qrcode"] = "QR-kód";
@@ -89,8 +86,8 @@ $lang["vector_cite_dateofrev"] = "Ezen változat dátuma";
 $lang["vector_cite_dateretrieved"] = "Letöltés dátuma";
 $lang["vector_cite_permurl"] = "Állandó hivatkozás";
 $lang["vector_cite_pageversionid"] = "Lapváltozat-azonosító";
-$lang["vector_cite_citationstyles"] = "Különböző idézési formák a követkaző laphoz:";
-$lang["vector_cite_checkstandards"] = "Előfordulhat, hogy az alábbi megfogalmazások nem pontosak. Használat előtt győződj meg a pontos szintaxisról!";
+$lang["vector_cite_citationstyles"] = "Különböző idézési formák a következő laphoz:";
+$lang["vector_cite_checkstandards"] = "Előfordulhat, hogy az alábbi megfogalmazások nem pontosak. Használat előtt győződjön meg a pontos szintaxisról!";
 $lang["vector_cite_latexusepackagehint"] = "Javasolt a LaTeX-csomaghivatkozás (a bevezetőben megtalálható „\usepackage{url}”-ről megállapítható) használata, ugyanis azzal szebben jelennek meg a webcímek – ebben az esetben az alábbi kód használható:";
 $lang["vector_cite_retrieved"] = "Letöltés dátuma:";
 $lang["vector_cite_from"] = "elérhető:";
@@ -107,8 +104,7 @@ $lang["vector_cite_thisversion"] = "ezen változat";
 //other
 $lang["vector_search"] = "Keresés";
 $lang["vector_accessdenied"] = "Hozzáférés megtagadva";
-$lang["vector_fillplaceholder"] = "Töltsd ki vagy tiltsd le ezt a helyőrzőt!";
+$lang["vector_fillplaceholder"] = "Töltse ki vagy tiltsa le ezt a helyőrzőt!";
 $lang["vector_donate"] = "Adományok";
 $lang["vector_mdtemplatefordw"] = "vector sablon a DokuWikihez";
 $lang["vector_recentchanges"] = "Friss változtatások";
-

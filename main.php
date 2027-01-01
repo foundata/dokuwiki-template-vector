@@ -442,21 +442,10 @@ function _vector_renderButtons($arr)
     return true;
 }
 
-//workaround for the "jumping textarea" IE bug. CSS only fix not possible cause
-//some DokuWiki JavaScript is triggering this bug, too. See the following for
-//info:
-//- <http://blog.andreas-haerter.com/2010/05/28/fix-msie-8-auto-scroll-textarea-css-width-percentage-bug>
-//- <http://msdn.microsoft.com/library/cc817574.aspx>
-if ($ACT === "edit" &&
-    !headers_sent()){
-    header("X-UA-Compatible: IE=EmulateIE7");
-}
-
-?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
-  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="<?php echo hsc($conf["lang"]); ?>" lang="<?php echo hsc($conf["lang"]); ?>" dir="<?php echo hsc($lang["direction"]); ?>">
+?><!DOCTYPE html>
+<html lang="<?php echo hsc($conf["lang"]); ?>" dir="<?php echo hsc($lang["direction"]); ?>">
 <head>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta charset="utf-8">
 <title><?php tpl_pagetitle(); echo " - ".hsc($conf["title"]); ?></title>
 <?php
 //show meta-tags
@@ -520,8 +509,6 @@ if (file_exists(DOKU_TPLINC."lang/".$conf["lang"]."/style.css")){
   }
 }
 ?>
-<!--[if lte IE 8]><link rel="stylesheet" media="all" type="text/css" href="<?php echo DOKU_TPL; ?>static/css/screen_iehacks.css" /><![endif]-->
-<!--[if lt IE 7]><style type="text/css">body{behavior:url("<?php echo DOKU_TPL; ?>static/3rd/vector/csshover.htc")}</style><![endif]-->
 </head>
 <body class="<?php
              //different styles/backgrounds for different page types

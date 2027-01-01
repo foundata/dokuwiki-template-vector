@@ -34,6 +34,8 @@ Releases use the DokuWiki date format (`YYYY-MM-DD`).
 
 ### Changed
 
+- Pages and the media manager use the HTML5 doctype. Editing no longer
+  forces Internet Explorer 7 emulation.
 - Clarified the Tools settings in English, French, Korean and Simplified
   Chinese. Thanks to
   [araname](https://github.com/foundata/dokuwiki-template-monobook/pull/4)

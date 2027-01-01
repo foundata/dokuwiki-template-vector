@@ -314,16 +314,22 @@ div.dokuwiki input.missing {
   display: inline;
 }
 
-/* disabled style - not understood by IE */
-div.dokuwiki textarea.edit[disabled],
+/* Read-only text can still be selected and copied. */
 div.dokuwiki textarea.edit[readonly],
-div.dokuwiki input.edit[disabled],
-div.dokuwiki input.edit[readonly],
-div.dokuwiki input.button[disabled],
-div.dokuwiki select.edit[disabled] {
-  background-color: __background_neu__!important;
-  color: __text_neu__!important;
-  font-weight: normal;
+div.dokuwiki input.edit[readonly] {
+  border-style: dashed;
+  cursor: text;
+}
+
+div.dokuwiki textarea.edit:disabled,
+div.dokuwiki input.edit:disabled,
+div.dokuwiki input.button:disabled,
+div.dokuwiki button.button:disabled,
+div.dokuwiki select.edit:disabled {
+  background: __background_alt__;
+  color: __text_alt__;
+  border-style: dotted;
+  cursor: not-allowed;
 }
 
 /* edit form */

@@ -36,8 +36,11 @@ Releases use the DokuWiki date format (`YYYY-MM-DD`).
 
 ### Changed
 
+- The mobile menu slides over the full article width and keeps page actions
+  grouped in tabs.
 - Use DokuWiki's styles for links, forms, dialogs, media, image details, tabs,
-  the table of contents and revision lists. Changes in page size are highlighted.
+  the table of contents and revision lists. Changes in page size are
+  highlighted.
 - Site styles can override responsive rules with the same media query.
 - The table of contents moves above narrow articles and supports keyboard
   navigation.
@@ -55,7 +58,8 @@ Releases use the DokuWiki date format (`YYYY-MM-DD`).
 - Wide images, tables and long links stay within the article.
 - Printed articles wrap long code lines and scale images to the page.
 - Media panels stack on narrow screens. Image details fit the viewport.
-- Account forms, subscriptions, the editor and its link wizard fit narrow screens.
+- Account forms, subscriptions, the editor and its link wizard fit narrow
+  screens.
 - Indexmenu lists no longer inherit the table of contents border and background.
 - External audio, video and PDF links show the correct icons in both text
   directions.

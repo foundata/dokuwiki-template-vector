@@ -15,12 +15,43 @@ document.addEventListener('DOMContentLoaded', function () {
     const panel = document.getElementById('panel');
     const mobile = window.matchMedia('screen and (max-width: 750px)');
 
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let slide;
+
+    function isOpen() {
+        return toggle.getAttribute('aria-expanded') === 'true';
+    }
+
     function setOpen(open) {
-        navigation.hidden = !open;
+        if (open === isOpen()) return;
+        slide?.cancel();
         toggle.setAttribute('aria-expanded', String(open));
+        navigation.hidden = !open;
+        navigation.inert = false;
+        if (reducedMotion.matches || !navigation.animate) return;
+
+        // Keep the closing panel visible but out of the tab order.
+        navigation.hidden = false;
+        navigation.inert = !open;
+        const offset = document.documentElement.dir === 'rtl' ? '-100%' : '100%';
+        const closed = { transform: 'translateX(' + offset + ')', opacity: 0 };
+        const shown = { transform: 'translateX(0)', opacity: 1 };
+        slide = navigation.animate(open ? [closed, shown] : [shown, closed], {
+            duration: open ? 200 : 150,
+            easing: open ? 'ease-out' : 'ease-in'
+        });
+        slide.onfinish = function () {
+            navigation.hidden = !open;
+            navigation.inert = false;
+            slide = null;
+        };
     }
 
     function updateLayout() {
+        slide?.cancel();
+        slide = null;
+        navigation.inert = false;
+        toggle.setAttribute('aria-expanded', 'false');
         // Moving a focused element between parents clears browser focus.
         const active = document.activeElement;
         const inMenu = navigation.contains(active) && !logo.contains(active);
@@ -35,12 +66,11 @@ document.addEventListener('DOMContentLoaded', function () {
             // Keep the search field above the on-screen keyboard and long plugin menus.
             if (searchBox) navigation.prepend(searchBox);
             if (inMenu) toggle.focus();
-            setOpen(false);
+            navigation.hidden = true;
         } else {
             panel.prepend(logo);
             if (searchBox) searchParent.append(searchBox);
             navigation.hidden = false;
-            toggle.setAttribute('aria-expanded', 'false');
             if (searchBox?.contains(active)) active.focus();
         }
         if (logo.contains(active)) active.focus();
@@ -48,11 +78,11 @@ document.addEventListener('DOMContentLoaded', function () {
 
     toggle.addEventListener('click', function () {
         opener = toggle;
-        const open = navigation.hidden;
+        const open = !isOpen();
         setOpen(open);
         if (open) {
             navigation.scrollTop = 0;
-            navigation.focus();
+            navigation.focus({ preventScroll: true });
         }
     });
     if (search && field) {
@@ -60,7 +90,8 @@ document.addEventListener('DOMContentLoaded', function () {
         search.addEventListener('click', function () {
             opener = search;
             setOpen(true);
-            field.focus();
+            navigation.scrollTop = 0;
+            field.focus({ preventScroll: true });
         });
     }
     navigation.addEventListener('keydown', function (event) {
@@ -70,7 +101,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
     function closeWhenOutside(event) {
-        if (mobile.matches && !navigation.hidden && !navigation.contains(event.target) &&
+        if (mobile.matches && isOpen() && !navigation.contains(event.target) &&
             !toggle.contains(event.target) && !search?.contains(event.target)) {
             setOpen(false);
         }

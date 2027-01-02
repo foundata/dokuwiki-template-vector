@@ -185,3 +185,24 @@ def test_media_panels_after_drag(page: Page) -> None:
         }""",
             timeout=5000,
         )
+
+
+def test_mobile_menu_overlays_article(page: Page) -> None:
+    page.emulate_media(reduced_motion="reduce")
+    for width, rtl in ((320, 0), (750, 1)):
+        page.set_viewport_size({"width": width, "height": 640})
+        page.goto(f"/demo:start?labrtl={rtl}")
+        article = page.locator("#content")
+        before = article.bounding_box()
+        page.locator(".mobile-hamburger").click()
+        assert article.bounding_box() == before
+        menu = page.locator("#vector-navigation")
+        assert menu.evaluate("el => el.getAnimations().length") == 0
+        bounds = menu.bounding_box()
+        logo = page.locator("#p-logo a").bounding_box()
+        assert bounds and logo and bounds["width"] == width
+        assert logo["x"] > 0 and logo["x"] + logo["width"] < width
+        assert logo["y"] > 0 and logo["y"] + logo["height"] < bounds["y"]
+        expect(menu.locator("#ca-nstab-main")).to_have_css("border-top-style", "solid")
+        expect(menu.locator("#ca-talk")).to_be_in_viewport()
+        assert menu.evaluate("el => el.scrollWidth <= el.clientWidth")

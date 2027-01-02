@@ -74,20 +74,34 @@
         margin-inline: 0;
     }
 
+    #page-container {
+        position: relative;
+        overflow-x: clip;
+    }
+
     #vector-mobile-header {
         display: flex;
         align-items: center;
         justify-content: flex-end;
         min-height: 3rem;
+        padding: .5rem .75rem;
     }
 
     #p-logo {
+        position: static;
+        flex: 1;
+        min-width: 0;
+        height: 3rem;
+        width: auto;
+    }
+
+    // Without JavaScript the logo stays in the sidebar markup.
+    #panel #p-logo {
         position: absolute;
         inset: auto;
-        inset-block-start: 0;
-        inset-inline-start: 0;
-        height: 3rem;
-        width: calc(~"100% - 9rem");
+        inset-block-start: .5rem;
+        inset-inline-start: .75rem;
+        width: 3rem;
     }
 
     #p-logo a {
@@ -129,22 +143,21 @@
     }
 
     #vector-navigation {
-        padding: .5rem;
+        padding: .75rem;
         background: @ini_background;
         overflow-wrap: anywhere;
 
         &.mobile-menu:not([hidden]) {
             position: absolute;
-            top: 3rem;
+            top: 4rem;
             inset-inline-end: 0;
             z-index: 500;
             box-sizing: border-box;
-            width: max-content;
-            max-width: 100%;
-            max-height: calc(~"100vh - 3rem");
-            max-height: calc(~"100dvh - 3rem");
+            width: 100%;
+            max-height: calc(~"100vh - 4rem");
+            max-height: calc(~"100dvh - 4rem");
             overflow: auto;
-            box-shadow: -5px 0 5px @ini_border;
+            box-shadow: 0 4px 6px @ini_border;
         }
 
         #head, #panel, #p-personal, #left-navigation, #right-navigation, #p-search,
@@ -158,11 +171,21 @@
             background: none;
         }
 
+        #head, #p-personal ul, .vectorTabs ul {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: .3em;
+        }
+
+        #p-personal {
+            flex-basis: 100%;
+        }
+
         #p-personal ul, .vectorTabs ul {
-            margin: .25em 0;
+            margin: 0;
             padding: 0;
             list-style: none;
-            border-bottom: 1px solid @ini_border;
         }
 
         #p-personal li, .vectorTabs li {
@@ -177,6 +200,21 @@
         #p-personal li a, .vectorTabs li a {
             display: block;
             padding-block: .4em;
+        }
+
+        .vectorTabs li {
+            padding: 0;
+            border: 1px solid @ini_border;
+            background: linear-gradient(white, #e8f2f8);
+        }
+
+        .vectorTabs li.selected {
+            background: @ini_background;
+            font-weight: bold;
+        }
+
+        .vectorTabs li a {
+            padding: .5em .6em;
         }
 
         #pt-userpage, #pt-anonuserpage, #pt-login {
@@ -212,6 +250,10 @@
         }
 
         #panel div.portal { padding: .5em 0; }
+        #panel div.portal div.body {
+            background: none;
+            border-top: 1px solid @ini_border;
+        }
         #panel div.portal h5, #panel div.portal div.body { margin: 0; padding: .25em; }
     }
 }

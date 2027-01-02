@@ -69,3 +69,19 @@ jQuery(function () {
     new MutationObserver(updateExpanded).observe(heading, {attributeFilter: ['class']});
     updateExpanded();
 });
+
+// DokuWiki keeps pixel widths after a panel drag. Restore the proportional
+// layout when the manager changes width so the panels stay in the same row.
+document.addEventListener('DOMContentLoaded', function () {
+    const manager = document.getElementById('mediamanager__page');
+    if (!manager) return;
+
+    let width = manager.clientWidth;
+    new ResizeObserver(function () {
+        if (manager.clientWidth === width) return;
+        width = manager.clientWidth;
+        manager.querySelectorAll(':scope > .panel').forEach(function (panel) {
+            panel.style.removeProperty('width');
+        });
+    }).observe(manager);
+});

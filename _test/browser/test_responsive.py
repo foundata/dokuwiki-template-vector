@@ -153,3 +153,35 @@ def test_print_wraps_code_and_wide_content(page: Page) -> None:
             "white-space", "pre-wrap"
         )
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
+def test_media_panels_after_drag(page: Page) -> None:
+    for rtl in (0, 1):
+        page.set_viewport_size({"width": 1280, "height": 800})
+        page.goto(f"/demo:start?do=media&ns=demo&labrtl={rtl}")
+        manager = page.locator("#mediamanager__page")
+        files = manager.locator(".panel.filelist")
+        handle = files.locator(".ui-resizable-handle")
+        expect(handle).to_be_visible()
+        grip = handle.bounding_box()
+        before = files.bounding_box()
+        assert grip and before
+        x = grip["x"] + grip["width"] / 2
+        y = grip["y"] + grip["height"] / 2
+        page.mouse.move(x, y)
+        page.mouse.down()
+        page.mouse.move(x + (-34 if rtl else 34), y, steps=6)
+        page.mouse.up()
+        after = files.bounding_box()
+        assert after and after["width"] > before["width"]
+
+        page.set_viewport_size({"width": 861, "height": 800})
+        page.wait_for_function(
+            """() => {
+            const panels = document.querySelectorAll('#mediamanager__page > .panel');
+            return panels.length === 3 && Array.from(panels).every(
+                panel => panel.offsetTop === panels[0].offsetTop
+            );
+        }""",
+            timeout=5000,
+        )

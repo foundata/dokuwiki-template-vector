@@ -828,7 +828,7 @@ if ($vector_action === 'print') {
 <!-- end page-container -->
 
 <!-- start footer -->
-<div id="footer" class="noprint">
+<div id="footer" class="noprint" role="contentinfo">
   <ul id="footer-info">
     <li id="footer-info-lastmod">
       <?php tpl_pageinfo()?><br />

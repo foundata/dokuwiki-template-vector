@@ -8,7 +8,7 @@
 
 /* style.ini loads the installed DokuWiki component styles, then the
    MediaWiki vector skin. This file adapts the skin to DokuWiki markup.
-   RTL, responsive and admin styles follow, then user/screen.css. */
+   Layout and component styles follow, then user/screen.css. */
 
 /* --------------- general styling  --------------- */
 html {
@@ -1127,26 +1127,4 @@ div.dokuwiki .section_highlight {
 #dokuwiki__detail div.img_detail {
   max-inline-size: 100%;
   overflow-wrap: anywhere;
-}
-
-.vector-skip {
-  position: absolute;
-  inset-block-start: 0;
-  inset-inline-start: 0;
-  z-index: 1000;
-  padding: .6em 1em;
-  color: __link__;
-  background: __background__;
-}
-.vector-skip:not(:focus) {
-  clip-path: inset(50%);
-  pointer-events: none;
-}
-.vector-skip:focus-visible,
-#vector-navigation a:focus-visible,
-#vector-mobile-header .mobile-edit:focus-visible,
-#vector-mobile-header button:focus-visible,
-#dw__toc button:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: -2px;
 }

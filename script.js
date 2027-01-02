@@ -72,6 +72,7 @@ document.addEventListener('DOMContentLoaded', function () {
             if (searchBox) searchParent.append(searchBox);
             navigation.hidden = false;
             if (searchBox?.contains(active)) active.focus();
+            if (header.contains(active)) logo.querySelector('a').focus();
         }
         if (logo.contains(active)) active.focus();
     }
@@ -95,10 +96,18 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
     navigation.addEventListener('keydown', function (event) {
-        if (mobile.matches && event.key === 'Escape' && !event.defaultPrevented) {
-            setOpen(false);
-            opener.focus();
+        if (!isOpen() || event.defaultPrevented) return;
+        // The article precedes the menu in the DOM. Backwards tabbing from
+        // the first control would otherwise jump to the end of the article.
+        if (event.key === 'Tab' && event.shiftKey) {
+            const first = navigation.querySelector('a[href], button:enabled, input:enabled:not([type=hidden])');
+            if (event.target !== navigation && event.target !== first) return;
+        } else if (event.key !== 'Escape') {
+            return;
         }
+        event.preventDefault();
+        setOpen(false);
+        opener.focus();
     });
     function closeWhenOutside(event) {
         if (mobile.matches && isOpen() && !navigation.contains(event.target) &&

@@ -36,6 +36,8 @@ Releases use the DokuWiki date format (`YYYY-MM-DD`).
 
 ### Changed
 
+- Long navigation labels wrap. Shift+Tab at the start of the mobile menu
+  returns focus to the button that opened it.
 - Media search and image insertion controls are easier to use on phones.
 - The editor fits the article width and has larger toolbar buttons on phones.
 - On narrow screens, administration tasks, configuration fields, access

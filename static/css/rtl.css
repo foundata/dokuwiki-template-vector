@@ -11,11 +11,8 @@
   html[dir=rtl] div#content,
   html[dir=rtl] #head-base,
   html[dir=rtl] div#footer {
-    margin-left: 0;
-    margin-right: 10em;
     background-position: top right;
   }
-  html[dir=rtl] div#panel,
   html[dir=rtl] #p-logo {
     left: auto;
     right: 0;

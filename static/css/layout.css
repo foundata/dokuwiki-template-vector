@@ -1,0 +1,112 @@
+/* SPDX-FileCopyrightText: foundata GmbH <https://foundata.com>
+ * SPDX-License-Identifier: GPL-2.0-only
+ */
+
+#vector-navigation,
+#footer {
+    overflow-wrap: anywhere;
+}
+
+/* Reserve the sidebar once. The two background strips share the header
+   row with the navigation, which can grow when the tabs wrap. */
+@media (min-width: 751px) {
+    #page-container {
+        display: grid;
+        grid-template-columns: 10em minmax(0, 1fr);
+    }
+    #page-base {
+        grid-column-start: 1;
+        grid-column-end: -1;
+    }
+    #head-base,
+    #vector-navigation,
+    #page-container > #content {
+        grid-column: 2;
+        margin-inline: 0;
+    }
+    #page-base,
+    #head-base,
+    #vector-navigation {
+        grid-row: 1;
+        height: auto;
+        margin-top: 0;
+    }
+    #vector-navigation #head,
+    #p-personal ul,
+    #right-navigation,
+    #vector-navigation .vectorTabs ul {
+        display: flex;
+        flex-wrap: wrap;
+    }
+    #vector-navigation #head,
+    #vector-navigation #p-personal,
+    #vector-navigation #left-navigation {
+        position: static;
+    }
+    #vector-navigation #head {
+        min-height: 5em;
+        align-content: flex-end;
+    }
+    #vector-navigation #p-personal {
+        flex-basis: 100%;
+        min-height: 2.5em;
+        margin: 0;
+    }
+    #p-personal ul {
+        justify-content: flex-end;
+        margin-inline-end: .75em;
+    }
+    #vector-navigation #right-navigation {
+        flex: 1;
+        justify-content: flex-end;
+        margin: 0;
+    }
+    #vector-navigation #p-search {
+        min-height: 2.5em;
+    }
+    #vector-navigation .vectorTabs :is(ul, li, a) {
+        height: auto;
+        white-space: normal;
+    }
+    #vector-navigation .vectorTabs a {
+        min-height: 2.5em;
+    }
+    #vector-navigation .vectorTabs a span {
+        float: none;
+    }
+    #vector-navigation #panel {
+        left: auto;
+        inset-inline-start: 0;
+    }
+    div#footer {
+        margin-inline: 0;
+        margin-inline-start: 10em;
+    }
+}
+
+.vector-skip {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    z-index: 1000;
+    padding: .6em 1em;
+    color: __link__;
+    background: __background__;
+}
+.vector-skip:not(:focus) {
+    clip-path: inset(50%);
+    pointer-events: none;
+}
+.vector-skip:focus-visible,
+#page-container :focus-visible,
+#footer :focus-visible {
+    outline: 2px solid __link__;
+    outline-offset: 1px;
+}
+.vector-skip:focus-visible,
+#vector-navigation :focus-visible,
+#vector-mobile-header .mobile-edit:focus-visible,
+#vector-mobile-header button:focus-visible,
+#dw__toc button:focus-visible {
+    outline-offset: -2px;
+}

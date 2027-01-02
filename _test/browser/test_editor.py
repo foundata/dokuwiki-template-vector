@@ -24,12 +24,14 @@ def test_toolbar_and_preview(page: Page, wiki, rtl: int) -> None:
     toolbar = page.locator("#tool__bar")
     smileys = toolbar.locator('img[src*="/smiley.png"]').first
     smileys.click()
-    chooser = toolbar.locator("div.picker:not(.a11y)").first
+    chooser = page.locator("div.picker:not(.a11y)").first
     expect(chooser).to_be_visible()
+    button = chooser.locator("button").first
+    expect(button).to_have_css("min-height", "32px")
     assert chooser.evaluate(
         "e => e.getBoundingClientRect().left >= 0 && e.getBoundingClientRect().right <= innerWidth"
     )
-    chooser.locator("button").first.press("Enter")
+    button.press("Enter")
     expect(page.locator("#wiki__text")).not_to_have_value("")
     page.locator("#wiki__text").fill("**Preview sample**")
     page.locator("#edit__summary").fill("Check layout")

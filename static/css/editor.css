@@ -10,15 +10,17 @@
     border: 1px solid __border__;
     cursor: pointer;
 }
-#tool__bar div.picker {
+/* Librarian mounts pickers outside the toolbar. */
+div.picker {
     max-inline-size: calc(100vw - 2em);
     z-index: 3;
 }
-#tool__bar button.pickerbutton {
+div.picker button.pickerbutton {
     background-color: transparent;
     cursor: pointer;
 }
-#tool__bar button:hover {
+#tool__bar button.toolbutton:hover,
+div.picker button:hover {
     background: __background_alt__;
 }
 #wiki__text,
@@ -88,7 +90,8 @@
         overflow-wrap: anywhere;
     }
     #tool__bar button.toolbutton,
-    #tool__bar button.pickerbutton,
+    div.picker button.pickerbutton,
+    div.picker button.toolbutton,
     #size__ctl button,
     #dw__editform .editButtons button,
     .mode_conflict #dw__editform button {

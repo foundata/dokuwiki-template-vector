@@ -5,7 +5,7 @@
 from playwright.sync_api import Page, expect
 
 
-def test_editor_and_link_wizard(page: Page, wiki) -> None:
+def open_editor(page: Page, wiki, name: str) -> None:
     page.set_viewport_size({"width": 320, "height": 800})
     page.goto("/demo:start?do=login")
     page.locator("#dw__login input[name=u]").fill("bob")
@@ -13,7 +13,11 @@ def test_editor_and_link_wizard(page: Page, wiki) -> None:
     password.fill(wiki.passwords["bob"])
     password.press("Enter")
     expect(page.locator("#dw__login")).to_have_count(0)
-    page.goto("/demo:responsive?do=edit")
+    page.goto(f"/demo:{name}?do=edit")
+
+
+def test_editor_and_link_wizard(page: Page, wiki) -> None:
+    open_editor(page, wiki, "responsive")
     expect(page.locator("#edit__summary")).to_be_visible()
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     page.locator('#tool__bar button[title*="Internal"]').click()
@@ -42,3 +46,51 @@ def test_contents_toggle(page: Page) -> None:
         toggle.press("Space")
         expect(link).to_be_visible()
         expect(toggle).to_have_attribute("aria-expanded", "true")
+
+
+def test_media_panels(page: Page) -> None:
+    page.set_viewport_size({"width": 320, "height": 800})
+    page.goto("/demo:start?do=media&ns=demo")
+    manager = page.locator("#mediamanager__page")
+    manager.locator("a.image.thumb").first.press("Enter")
+    expect(manager.locator(".file .panelHeader")).to_contain_text("image.png")
+    handles = manager.locator(".ui-resizable-handle")
+    for width in (320, 751, 1280, 375):
+        page.set_viewport_size({"width": width, "height": 800})
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        if width == 1280:
+            expect(handles.first).to_be_visible()
+        else:
+            expect(handles.first).to_be_hidden()
+            expect(manager.locator(".filelist")).to_have_css("float", "none")
+
+
+def test_narrow_image_detail(page: Page) -> None:
+    page.set_viewport_size({"width": 320, "height": 800})
+    for rtl in (0, 1):
+        page.goto(f"/_detail/demo:image.png?id=start&labrtl={rtl}")
+        image = page.locator("#dokuwiki__detail img.img_detail")
+        expect(image).to_be_visible()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        assert image.evaluate(
+            "img => Math.abs(img.width * img.naturalHeight / img.naturalWidth - img.height) <= 1"
+        )
+
+
+def test_insert_media(page: Page, wiki) -> None:
+    open_editor(page, wiki, "insert")
+    with page.expect_popup() as popup:
+        page.locator('#tool__bar button[title*="Add Images"]').click()
+    picker = popup.value
+    picker.set_viewport_size({"width": 320, "height": 800})
+    search = picker.locator("input[name=q]")
+    search.fill("image")
+    search.press("Enter")
+    expect(picker.locator("a.mf_pdf")).to_have_count(0)
+    picker.locator("a.mf_png").click()
+    insert = picker.locator("#media__sendbtn")
+    expect(insert).to_be_in_viewport()
+    insert.click()
+    assert "demo:image.png" in page.locator("#wiki__text").input_value()
+    page.once("dialog", lambda dialog: dialog.accept())
+    page.locator('#dw__editform [name="do[cancel]"]').click()

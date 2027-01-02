@@ -224,3 +224,44 @@ div#panel .body .dokuwiki .plugin_translation ul li a.wikilink2:after {
         margin: 0 0 1em;
     }
 }
+
+// DokuWiki's three panels need 50em plus vector's sidebar and page margins.
+@media screen and (max-width: 860px) {
+    #mediamanager__page {
+        min-width: 0;
+
+        .panel {
+            float: none;
+            min-width: 0;
+            // Override the inline widths left by the desktop resize handles.
+            width: 100% !important;
+        }
+
+        .ui-resizable-handle { display: none !important; }
+
+        .panel .panelHeader, .panel .panelContent {
+            margin-inline: 0;
+            overflow: auto;
+        }
+
+        // Core sets a fixed 60vh height inline, even for an empty panel.
+        .panelContent { height: auto !important; max-height: 60vh; }
+        .namespaces .panelContent { max-height: 12em; }
+    }
+}
+
+@media screen and (max-width: 600px) {
+    html.popup #media__manager {
+        height: auto;
+        overflow: visible;
+
+        #mediamgr__aside, #mediamgr__content {
+            position: static;
+            width: auto;
+            height: auto;
+            border: none;
+        }
+
+        #mediamgr__aside { max-height: 40vh; }
+    }
+}

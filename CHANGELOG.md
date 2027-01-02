@@ -34,7 +34,7 @@ Releases use the DokuWiki date format (`YYYY-MM-DD`).
 
 ### Changed
 
-- Use DokuWiki's bundled styles for links, forms, dialogs, image details, tabs,
+- Use DokuWiki's styles for links, forms, dialogs, media, image details, tabs,
   the table of contents and revision lists. Changes in page size are highlighted.
 - The table of contents moves above narrow articles and supports keyboard
   navigation.
@@ -49,6 +49,7 @@ Releases use the DokuWiki date format (`YYYY-MM-DD`).
 
 - Keep WRAP columns together beside the table of contents
   ([#82](https://github.com/foundata/dokuwiki-template-vector/issues/82)).
+- Media panels stack on narrow screens. Image details fit the viewport.
 - Account forms, subscriptions, the editor and its link wizard fit narrow screens.
 - Indexmenu lists no longer inherit the table of contents border and background.
 - External audio, video and PDF links show the correct icons in both text

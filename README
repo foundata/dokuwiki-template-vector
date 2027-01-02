@@ -229,8 +229,9 @@
         DokuWiki "default" or "starter" template. The subdir "vector" contains
         files taken from the MediaWiki "vector" skin.
       - "css"
-        All non-3rd-party Cascading Style Sheets (CSS). See my tutorial [3] for
-        more information about how the CSS is handled.
+        Template styles. The component and print styles come from the
+        installed DokuWiki default template. See "style.ini" for the load
+        order and use "user/screen.css" or "user/print.css" for overrides.
       - "img"
         All non-3rd-party images files.
       - "js"
@@ -243,7 +244,6 @@
 
     [1] <https://www.dokuwiki.org/devel:configuration#default_settings>
     [2] <https://www.dokuwiki.org/devel:configuration#configuration_metadata>
-    [3] <http://j.mp/eq8zSo>
 
 
 

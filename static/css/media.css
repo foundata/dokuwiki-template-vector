@@ -1,0 +1,150 @@
+/* SPDX-FileCopyrightText: foundata GmbH <https://foundata.com>
+ * SPDX-License-Identifier: GPL-2.0-only
+ */
+
+/* The standalone picker has no wiki layout around it. */
+html.popup,
+html.popup body {
+    background: __background__;
+    color: __text__;
+}
+html.popup body {
+    font: 13px sans-serif;
+}
+html.popup #media__manager :is(h1, h2) {
+    font-size: 1em;
+    line-height: 1.3;
+    font-weight: bold;
+}
+#dw__mediasearch input[name=q] {
+    box-sizing: border-box;
+    max-inline-size: 100%;
+}
+
+/* Keep core's panel layout, tabs and resize handles on wide screens. */
+#dokuwiki__content.mode_media {
+    overflow-x: auto;
+}
+#content #mediamanager__page .namespaces h2 {
+    margin: 0;
+    margin-inline-start: .3em;
+    font-size: 1em;
+    line-height: 1.4;
+    font-weight: normal;
+    padding: .3em .8em;
+    border-bottom-color: __background_alt__;
+}
+#content #mediamanager__page .panelHeader h3 {
+    font-size: 1em;
+    line-height: 1.5;
+    font-weight: normal;
+    padding: 0;
+    margin: 0;
+}
+#content #mediamanager__page ul.tabs li {
+    margin: 0;
+    padding: 0;
+}
+#mediamanager__page .panelHeader ul {
+    list-style: none;
+}
+
+/* Allow for the sidebar as well as core's 50em minimum. */
+@media (max-width: 860px) {
+    #dokuwiki__content.mode_media {
+        overflow: visible;
+    }
+    #mediamanager__page {
+        min-width: 0;
+    }
+    #content #mediamanager__page .panel {
+        float: none;
+        min-width: 0;
+        /* Core leaves inline dimensions on the panels after resizing. */
+        width: 100% !important;
+    }
+    #mediamanager__page .ui-resizable-handle {
+        display: none !important;
+    }
+    #content #mediamanager__page .panelHeader,
+    #content #mediamanager__page .panelContent {
+        margin-inline: 0;
+        overflow: auto;
+    }
+    #mediamanager__page .panelContent {
+        height: auto !important;
+        max-height: 60vh;
+    }
+    #mediamanager__page .namespaces .panelContent {
+        max-height: 12em;
+    }
+    #mediamanager__page .panelHeader form.options {
+        margin-top: 0;
+    }
+    #mediamanager__page .panelHeader form.options ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .5em;
+    }
+    #mediamanager__page .panelHeader form.options .ui-controlgroup-horizontal label {
+        padding-block: .55em;
+    }
+    #mediamanager__btn_delete {
+        margin-inline-end: .5em;
+    }
+    #mediamanager__page .panelHeader li:is(.listType, .sortBy) {
+        background-position-y: center;
+        margin-inline: 0;
+    }
+}
+
+/* Stack the popup panes and keep the search action beside its field. */
+@media (max-width: 600px) {
+    html.popup #media__manager {
+        height: auto;
+        overflow: visible;
+        overflow-wrap: anywhere;
+    }
+    #mediamgr__aside,
+    #mediamgr__content {
+        position: static;
+        width: auto;
+        height: auto;
+    }
+    html.popup #mediamgr__aside {
+        max-height: 40vh;
+        border-inline: none;
+    }
+    #dw__mediasearch p {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: end;
+        gap: .4em;
+    }
+    #dw__mediasearch label {
+        flex: 1 1 8em;
+        min-inline-size: 0;
+    }
+    #dw__mediasearch input[name=q] {
+        display: block;
+        width: 100%;
+        font-size: 1rem;
+        margin: 0;
+    }
+    #dw__mediasearch :is(input[name=q], button),
+    #media__popup_content :is(button, input),
+    #mediamanager__page :is(button, input.button),
+    #media__content input.button {
+        min-height: 2rem;
+    }
+    #media__popup_content button {
+        min-width: 2rem;
+    }
+    #media__popup_content label {
+        display: block;
+        margin-bottom: .2em;
+    }
+    #media__opts label {
+        line-height: 2;
+    }
+}

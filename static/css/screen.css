@@ -1037,52 +1037,6 @@ div.dokuwiki form#dw__login label.simple {
 }
 
 
-/* --------------- media manager popup --------------- */
-html.popup {
-  background-color: #fff;
-}
-html.popup body {
-  font: 13px sans-serif;
-  background-image: none;
-  background-color: #fff;
-}
-html.popup #media__manager {
-  min-height: 465px;
-}
-html.popup #media__manager h1,
-html.popup #media__manager h2,
-html.popup #media__popup h1,
-html.popup #media__popup h2 {
-  font-size: 1em !important;
-  line-height: 1em !important;
-  font-weight: bold !important;
-}
-/* --------------- media manager page --------------- */
-#mediamanager__page h2,
-#mediamanager__page h3 {
-  font-size: 1em !important;
-  line-height: 1.5em !important;
-  font-weight: normal !important;
-  padding: 3px 10px !important;
-}
-#mediamanager__page div.namespaces h2 {
-  margin-left: 0.3em;
-  margin-bottom: 0;
-  border-bottom-color: __background_alt__;
-}
-#mediamanager__page div.namespaces div.panelHeader {
-  padding-top: 11px;
-}
-#mediamanager__page h3,
-#mediamanager__page ul.tabs li {
-  margin: 0 !important;
-  padding: 0 !important;
-}
-#mediamanager__page .panelHeader ul {
-  list-style-image: none !important;
-}
-
-
 /* Matching page names share a row only when each has room to wrap. */
 #content ul.search_quickhits {
   display: grid;

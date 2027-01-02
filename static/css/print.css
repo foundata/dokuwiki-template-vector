@@ -2,7 +2,7 @@
  ********************************  ATTENTION  *********************************
          DO NOT MODIFY THIS FILE, IT WILL NOT BE PRESERVED ON UPDATES!
  ******************************************************************************
-  If you want to add some own screen CSS, have a look at the README of this
+  If you want to add some own print CSS, have a look at the README of this
   template and "/user/print.css". You have been warned!
  *****************************************************************************/
 
@@ -83,9 +83,9 @@ div#content .dokuwiki dl.file dt {
 }
 
 /* misc tweaks */
-div#content,
+html[dir] div#content,
 div#bodyContent {
-  margin-left: 0;
+  margin-inline: 0;
   border: 0 none;
   font-size: 1em;
 }
@@ -153,5 +153,5 @@ div#content .dokuwiki span.wrap_download {
 }
 #dokuwiki__content img.medialeft,
 #dokuwiki__content img.mediaright {
-  max-width: calc(100% - 1.5em);
+  max-width: calc(100% - 1em);
 }

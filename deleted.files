@@ -15,3 +15,4 @@ static/3rd/dokuwiki/_footnotes.css
 static/3rd/dokuwiki/_search.css
 static/css/screen_iehacks.css
 static/3rd/vector/csshover.htc
+static/3rd/dokuwiki/print.css

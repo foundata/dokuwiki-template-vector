@@ -83,7 +83,8 @@ Releases use the DokuWiki date format (`YYYY-MM-DD`).
   [jheim2](https://github.com/foundata/dokuwiki-template-vector/pull/69).
 - Page actions wrap instead of covering other tabs on narrow desktops.
 - On phones, images fit the article and wide tables scroll independently.
-- The printable view loads `user/print.css` and hides the mobile menu and logo.
+- The printable view loads `user/print.css`, hides the mobile menu and logo,
+  and uses the full article width in right-to-left languages.
 - Disabling exports no longer hides unrelated page actions. Source links keep
   the selected revision.
 - Bookcreator actions work in the page menu. Thanks to

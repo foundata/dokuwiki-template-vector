@@ -489,18 +489,6 @@ if (tpl_getConf("vector_loaduserjs") && file_exists(DOKU_TPLINC."user/user.js"))
     echo "<script type=\"text/javascript\" charset=\"utf-8\" defer src=\"".DOKU_TPL."user/user.js\"></script>\n";
 }
 
-//show printable version?
-if ($vector_action === "print"){
-  //note: this is just a workaround for people searching for a print version.
-  //      don't forget to update the styles.ini, this is the really important
-  //      thing! BTW: good text about this: http://is.gd/5MyG5
-  echo  "<link rel=\"stylesheet\" media=\"all\" type=\"text/css\" href=\"".DOKU_TPL."static/3rd/dokuwiki/print.css\" />\n"
-       ."<link rel=\"stylesheet\" media=\"all\" type=\"text/css\" href=\"".DOKU_TPL."static/css/print.css\" />\n";
-  if (is_file(tpl_incdir()."user/print.css")){
-      echo "<link rel=\"stylesheet\" media=\"all\" type=\"text/css\" href=\"".tpl_basedir()."user/print.css\" />\n";
-  }
-}
-
 // Load the site's RTL override only on right-to-left pages.
 if ($lang['direction'] === 'rtl' && is_file(tpl_incdir() . 'user/rtl.css')) {
     echo '<link rel="stylesheet" media="screen" href="' . hsc(tpl_basedir() . 'user/rtl.css') . '" />';
@@ -512,6 +500,22 @@ if (file_exists(DOKU_TPLINC."lang/".$conf["lang"]."/style.css")){
   if (!empty($interim)){
       echo "<style type=\"text/css\" media=\"all\">\n".hsc($interim)."\n</style>\n";
   }
+}
+
+// Mirror the print cascade in style.ini for the on-screen printable view.
+// Browser printing already uses the compiled styles, including site overrides.
+if ($vector_action === 'print') {
+    $printStyles = [
+        DOKU_BASE . 'lib/styles/print.css',
+        tpl_basedir('dokuwiki') . 'css/print.css',
+        tpl_basedir() . 'static/css/print.css',
+    ];
+    if (is_file(tpl_incdir() . 'user/print.css')) {
+        $printStyles[] = tpl_basedir() . 'user/print.css';
+    }
+    foreach ($printStyles as $stylesheet) {
+        echo '<link rel="stylesheet" media="screen" href="' . hsc($stylesheet) . '" />' . "\n";
+    }
 }
 ?>
 </head>

@@ -152,6 +152,11 @@ def test_print_wraps_code_and_wide_content(page: Page) -> None:
         expect(page.locator("#dokuwiki__content pre").first).to_have_css(
             "white-space", "pre-wrap"
         )
+        link = page.locator("#dokuwiki__content a.urlextern").first
+        assert link.evaluate("""el =>
+            getComputedStyle(el, '::after').content.includes(el.getAttribute('href'))
+        """)
+        expect(page.locator("#dw__toc")).to_be_hidden()
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
 
@@ -206,3 +211,9 @@ def test_mobile_menu_overlays_article(page: Page) -> None:
         expect(menu.locator("#ca-nstab-main")).to_have_css("border-top-style", "solid")
         expect(menu.locator("#ca-talk")).to_be_in_viewport()
         assert menu.evaluate("el => el.scrollWidth <= el.clientWidth")
+
+
+def test_printable_page_reclaims_rtl_sidebar(page: Page) -> None:
+    page.set_viewport_size({"width": 1280, "height": 800})
+    page.goto("/demo:start?vecdo=print&labrtl=1")
+    expect(page.locator("#content")).to_have_css("margin-right", "0px")

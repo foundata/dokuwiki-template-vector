@@ -12,8 +12,8 @@ II) Modifications
 
 III) Notes
   The component edits listed above are historical. The template now loads the
-  component styles from the installed DokuWiki release. The starter print
-  stylesheet and artwork remain here.
+  component and print styles from the installed DokuWiki release. The
+  starter artwork remains here.
   The css files were taken from the "starter template". See the following for
   more information:
   - <http://blog.andreas-haerter.com/2011/03/16/how-to-create-a-maintainable-dokuwiki-template>

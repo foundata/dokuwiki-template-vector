@@ -36,6 +36,8 @@ Releases use the DokuWiki date format (`YYYY-MM-DD`).
 
 ### Changed
 
+- On narrow screens, administration tasks, configuration fields, access
+  controls and extension details stack vertically.
 - Matching page names wrap into fewer columns on narrow screens. Search
   suggestions have larger links and wrap long names.
 - The mobile menu slides over the full article width and keeps page actions

@@ -1,0 +1,124 @@
+/* SPDX-FileCopyrightText: foundata GmbH <https://foundata.com>
+ * SPDX-License-Identifier: GPL-2.0-only
+ */
+
+/* DokuWiki supplies the icons and task links. Keep article bullets out. */
+#content .ui-admin ul,
+#content .ui-admin li,
+#acl__tree li {
+    list-style: none;
+    margin-inline: 0;
+}
+#content .ui-admin ul.admin_tasks a {
+    font-weight: bold;
+}
+#content .ui-admin h2 {
+    /* Keep the heading rule clear of the floated version information. */
+    display: flow-root;
+}
+#content .ui-admin .icon {
+    flex-shrink: 0;
+}
+
+/* The sidebar returns above the mobile breakpoint. Allow room for it
+   before restoring the configuration manager's fixed-width value column. */
+#config__manager fieldset {
+    min-inline-size: 0;
+}
+#config__manager td :is(input, select, textarea, .input),
+#acl__detail :is(input, select, fieldset),
+#user__manager input,
+#extension__manager form :is(input, button) {
+    box-sizing: border-box;
+    max-width: 100%;
+}
+@media (max-width: 68em) {
+    #config__manager fieldset {
+        margin-inline: 0;
+        padding-inline: .5em;
+    }
+    #config__manager fieldset :is(table.inline, tbody, tr, td.label, td.value) {
+        display: block;
+        width: auto;
+    }
+    #config__manager fieldset td.label {
+        padding: .5em .6em;
+        border-bottom: 0;
+    }
+    #config__manager td.label span.outkey {
+        display: block;
+        float: none;
+        margin: 0;
+        font-size: .9em;
+        overflow-wrap: anywhere;
+    }
+    #config__manager fieldset td.value {
+        display: flow-root;
+        border-top: 0;
+        margin-bottom: .75em;
+    }
+    #config__manager .other input.edit {
+        display: block;
+        margin-inline: 0;
+    }
+    #user__manager div.edit_user {
+        float: none;
+        width: auto;
+    }
+}
+
+@media (max-width: 48em) {
+    #content .ui-admin ul.admin_tasks,
+    #content #admin__version,
+    #content #security__check {
+        width: auto;
+        float: none;
+    }
+    #content .ui-admin .prompt,
+    #content #admin__version {
+        overflow-wrap: anywhere;
+    }
+    #content #acl__tree,
+    #content #acl__detail {
+        box-sizing: border-box;
+        float: none;
+        width: 100%;
+        height: auto;
+        margin-bottom: 1em;
+    }
+    #acl__tree {
+        max-height: 15em;
+    }
+    #acl__detail fieldset {
+        min-inline-size: 0;
+    }
+
+    /* Preserve the extension's source order, including notices and actions. */
+    #extension__list section.extension {
+        display: block;
+        padding-bottom: 1em;
+    }
+    #extension__list section.extension > .screenshot {
+        max-width: 10em;
+        margin-bottom: 0;
+    }
+    #extension__list section.extension > .main {
+        min-height: 0;
+        padding-inline: 0;
+    }
+    #extension__list section.extension > .main > h2 {
+        flex-wrap: wrap;
+        gap: .25em 1em;
+    }
+    #extension__list section.extension > .details details summary {
+        float: none;
+        margin: 0;
+    }
+    #extension__list section.extension > .actions {
+        align-items: start;
+        padding-inline: 0;
+    }
+    #extension__manager form.install {
+        width: auto;
+    }
+}

@@ -8,7 +8,7 @@
 
 /* style.ini loads the installed DokuWiki component styles, then the
    MediaWiki vector skin. This file adapts the skin to DokuWiki markup.
-   RTL rules and static/mobile.less follow, then user/screen.css. */
+   RTL, responsive and admin styles follow, then user/screen.css. */
 
 /* --------------- general styling  --------------- */
 html {
@@ -1096,28 +1096,14 @@ div.notify {
 }
 
 
-/* --------------- admin menu --------------- */
 /* editing preview */
 div#content .dokuwiki div.preview {
   margin-left: 0;
 }
-/* "remeber me" checkbox, login */
+/* "remember me" checkbox, login */
 div.dokuwiki form#dw__login label.simple {
   text-align: center;
   padding-bottom: 0.4em;
-}
-/* main menu */
-.dokuwiki ul.admin_tasks li {
-  list-style-type: none;
-  list-style-image: none;
-}
-.dokuwiki ul.admin_tasks li a {
-  font-weight: bold;
-}
-/* acl tree */
-#acl__tree li {
-  list-style-image: none;
-  list-style-type: none;
 }
 
 

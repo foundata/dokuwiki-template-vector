@@ -1,4 +1,4 @@
-# Releasing vector
+# Developing and releasing vector
 
 <!--
 SPDX-FileCopyrightText: foundata GmbH <https://foundata.com>
@@ -24,6 +24,20 @@ the template page.
 Run the commands in one shell from a clean `master` checkout. Stop if a command
 fails. Keep the tested ZIP and its `artifacts.json` together outside the
 checkout. If the commit changes, build and test again in a fresh directory.
+
+## Template design<a id="design"></a>
+
+Keep the desktop appearance of
+[MediaWiki's Vector 2010](https://en.wikipedia.org/wiki/DokuWiki?useskin=vector),
+including the sidebar, tabs and search controls. Adapt the layout for small
+screens and keyboard use. Preserve configuration keys, HTML IDs used by plugins,
+site overrides in `user/` and the style settings in `conf/tpl/vector/style.ini`.
+
+Follow DokuWiki's starter and default templates for integration. Prefer the
+installed DokuWiki component styles where they work on both supported releases.
+Keep vector's layout and visual details in its own stylesheets. Use native
+browser features and DokuWiki's existing asset pipeline. The template must
+remain independently installable without new dependencies or a build step.
 
 ## Run regression tests<a id="regression"></a>
 

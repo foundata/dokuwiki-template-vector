@@ -947,46 +947,50 @@ div#simpleSearch input#qsearch__in {
   background-color: transparent;
 }
 /* Ajax quicksearch */
-#qsearch__out {
-  top: 72px;
-  display: none;
-  left: auto;
-  right: 7.93335px;
-  bottom: auto;
-  height: auto;
-  font-family: sans-serif;
-  font-size: 0.8em;
-  background-color: window;
-  border: 1px solid #aaa;
-  padding: 0;
-  position: static;
-}
-#qsearch__out ul {
-  padding: 0;
-  margin: 0;
-  list-style: none;
-}
-#qsearch__out li {
-  color: windowtext;
-  margin: 0;
-  width: 100%;
-  padding: 1px;
-}
-#qsearch__out li a {
-  width: 97%; /* leave some space for browser rounding errors */
+#dw__search {
   display: block;
+  position: relative;
 }
-#qsearch__out li:hover {
-  background-color: #bbb;
+#qsearch__out {
+  inset-inline-end: 0;
+  top: 100%;
+  width: 100%;
+  display: none;
+  position: absolute;
+  z-index: 500;
+  box-sizing: border-box;
+  max-height: 50vh;
+  overflow: auto;
+  padding: .25em;
+  font-size: .875rem;
+  line-height: 1.4;
+  text-align: start;
+  background: __background__;
+  border: 1px solid __border__;
 }
-#qsearch__out li a,
-#qsearch__out li a:link,
-#qsearch__out li a:visited,
-#qsearch__out li a:hover {
-  color: windowtext;
-  text-decoration: none;
+#qsearch__out ul,
+#qsearch__out li {
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
-
+/* Core measures each link relative to its offset parent. */
+#qsearch__out li {
+  position: relative;
+}
+/* Core sets nowrap on the popup while measuring page names. */
+#qsearch__out strong,
+#qsearch__out a {
+  display: block;
+  padding: .4em;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#qsearch__out a:hover,
+#qsearch__out a:focus-visible {
+  background: __background_alt__;
+  outline-offset: -2px;
+}
 
 /* --------------- footer --------------- */
 div#footer a.wikilink1,
@@ -1172,50 +1176,30 @@ html.popup #media__popup h2 {
 }
 
 
-/* --------------- search result formating --------------- */
-div.dokuwiki div.search_result,  /* old, until 2012-01-25 */
-div.dokuwiki dl.search_results { /* new, since 2012-09-10 */
-  margin-bottom: 6px;
-  padding: 0 10px 0 30px;
+/* Matching page names share a row only when each has room to wrap. */
+#content ul.search_quickhits {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .25em 1.5em;
+  margin: 0;
+  padding-inline-start: 1.5em;
 }
-
-div.dokuwiki .search_snippet,       /* old, until 2012-01-25 */
-div.dokuwiki dl.search_results dd { /* new, since 2012-09-10 */
-  font-size: 12px;
-  margin-left: 20px;
+@media (min-width: 36em) {
+  #content ul.search_quickhits {
+    grid-template-columns: repeat(auto-fit, minmax(15em, 1fr));
+  }
 }
-
-div.dokuwiki .search_sep {
-  color: __text__;
+#content ul.search_quickhits li {
+  margin: 0;
+  width: auto;
 }
-
-div.dokuwiki .search_hit {
-  color: __text__;
-  background-color: __highlight__;
+#content ul.search_quickhits a {
+  display: block;
+  padding-block: .35em;
 }
-div.dokuwiki strong.search_hit {
-  font-weight: normal;
-}
-
-div.dokuwiki div.search_quickresult {
-  margin: 0 0 15px 30px;
-  padding: 0 10px 10px 0;
-  border-bottom: 1px dashed __border__;
-}
-div.dokuwiki div.search_quickresult h3 {
-  margin: 0 0 1.0em 0;
-  font-size: 1em;
-  font-weight: bold;
-}
-
-div.dokuwiki ul.search_quickhits {
-  margin: 0 0 0.5em 1.0em;
-}
-
-div.dokuwiki ul.search_quickhits li {
-  margin: 0 1.0em 0 1.0em;
-  float: left;
-  width: 30%;
+#content .search_quickhits,
+#content .search_results {
+  overflow-wrap: anywhere;
 }
 
 div.dokuwiki .section_highlight {

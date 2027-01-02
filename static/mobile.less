@@ -142,6 +142,11 @@
         }
     }
 
+    #qsearch__out {
+        position: static;
+        max-height: none;
+    }
+
     #vector-navigation {
         padding: .75rem;
         background: @ini_background;
@@ -324,5 +329,46 @@ div#panel .body .dokuwiki .plugin_translation ul li a.wikilink2:after {
         }
 
         #mediamgr__aside { max-height: 40vh; }
+    }
+}
+
+.dokuwiki .search-results-form fieldset.search-form {
+    min-inline-size: 0;
+    box-sizing: border-box;
+}
+
+@media (max-width: 36em) {
+    #content .search-results-form .search-form {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .5em;
+    }
+    #content .search-results-form .search-form input[name="q"] {
+        flex: 1;
+        min-width: 6em;
+        font-size: 1rem;
+    }
+    #content .search-results-form .search-form button {
+        min-height: 2rem;
+        white-space: normal;
+    }
+    #content .search-results-form .search-form button.toggleAssistant,
+    #content .search-results-form .search-form .advancedOptions {
+        flex-basis: 100%;
+        min-width: 0;
+    }
+    #content .search-results-form .search-form .advancedOptions div.toggle {
+        text-align: start;
+        display: block;
+        margin-block: .5em;
+    }
+    #content .search-results-form .advancedOptions div.current {
+        max-width: none;
+        white-space: normal;
+    }
+    #content .search-results-form .search-form .advancedOptions div.toggle ul {
+        margin-inline: 0;
+        position: static;
+        max-width: none;
     }
 }

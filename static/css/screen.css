@@ -1406,3 +1406,25 @@ div.dokuwiki .section_highlight {
   padding-left: 2px;
   padding-right: 2px;
 }
+
+/* Keep the remember-me checkbox aligned with vector's login button. */
+#dw__login label[for="remember__me"] {
+  margin: 0;
+}
+
+/* Let the summary label wrap before the input on narrow editors. */
+.editBar .summary {
+  max-inline-size: 100%;
+}
+.dokuwiki .editBar .summary label.nowrap {
+  white-space: normal;
+}
+#edit__summary,
+#link__wiz_entry {
+  box-sizing: border-box;
+  max-inline-size: calc(100% - 2px);
+}
+#link__wiz_result {
+  box-sizing: border-box;
+  max-inline-size: 100%;
+}

@@ -34,8 +34,8 @@ Releases use the DokuWiki date format (`YYYY-MM-DD`).
 
 ### Changed
 
-- Image details, component tabs and revision lists now use DokuWiki's bundled
-  styles. Recent changes and revisions highlight size differences.
+- Forms, dialogs, image details, component tabs and revision lists use DokuWiki's
+  bundled styles. Recent changes and revisions highlight size differences.
 - Pages and the media manager use the HTML5 doctype. Editing no longer
   forces Internet Explorer 7 emulation.
 - Clarified the Tools settings in English, French, Korean and Simplified
@@ -45,7 +45,7 @@ Releases use the DokuWiki date format (`YYYY-MM-DD`).
 
 ### Fixed
 
-- Account and subscription forms fit narrow screens.
+- Account forms, subscriptions, the editor and its link wizard fit narrow screens.
 - Indexmenu lists no longer inherit the table of contents border and background.
 - External audio, video and PDF links show the correct icons in both text
   directions.

@@ -41,3 +41,7 @@ html[dir=rtl] div#simpleSearch button#searchButton {
   background: url(static/3rd/vector/external-link-rtl-icon.png) center left no-repeat;
   padding: 0 0 0 13px;
 }
+
+[dir=rtl] #link__wiz_result div a {
+  background-position: right 3px top 3px;
+}

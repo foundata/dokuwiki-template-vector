@@ -51,3 +51,21 @@ document.addEventListener('DOMContentLoaded', function () {
     mobile.addEventListener('change', updateLayout);
     updateLayout();
 });
+
+// DokuWiki handles clicks and keeps the heading's open/closed classes in sync.
+jQuery(function () {
+    const heading = document.querySelector('#dw__toc h3.toggle');
+    if (!heading || !heading.setState || heading.querySelector('button')) return;
+
+    const button = document.createElement('button');
+    button.type = 'button';
+    heading.querySelector('strong')?.setAttribute('aria-hidden', 'true');
+    button.append(...heading.childNodes);
+    heading.append(button);
+
+    function updateExpanded() {
+        button.setAttribute('aria-expanded', String(heading.classList.contains('open')));
+    }
+    new MutationObserver(updateExpanded).observe(heading, {attributeFilter: ['class']});
+    updateExpanded();
+});

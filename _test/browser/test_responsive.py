@@ -23,3 +23,22 @@ def test_editor_and_link_wizard(page: Page, wiki) -> None:
     assert box and 0 <= box["x"] <= 320 - box["width"]
     page.keyboard.press("Escape")
     expect(wizard).to_be_hidden()
+
+
+def test_contents_toggle(page: Page) -> None:
+    for rtl, side in ((0, "right"), (1, "left")):
+        page.set_viewport_size({"width": 1280, "height": 800})
+        page.goto(f"/demo:start?labrtl={rtl}")
+        toc = page.locator("#dw__toc")
+        expect(toc).to_have_css("float", side)
+        page.set_viewport_size({"width": 320, "height": 800})
+        expect(toc).to_have_css("float", "none")
+        toggle = toc.get_by_role("button")
+        link = toc.locator("a").first
+        expect(link).to_be_visible()
+        toggle.press("Enter")
+        expect(link).to_be_hidden()
+        expect(toggle).to_have_attribute("aria-expanded", "false")
+        toggle.press("Space")
+        expect(link).to_be_visible()
+        expect(toggle).to_have_attribute("aria-expanded", "true")

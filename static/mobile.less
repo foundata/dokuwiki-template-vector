@@ -215,3 +215,12 @@ div#panel .body .dokuwiki .plugin_translation ul li a.wikilink2:after {
         max-width: 100%;
     }
 }
+
+// Leave enough room for both the article and the floated contents list.
+@media screen and (max-width: 600px) {
+    #dokuwiki__content #dw__toc {
+        float: none;
+        width: auto;
+        margin: 0 0 1em;
+    }
+}

@@ -45,3 +45,19 @@ html[dir=rtl] div#simpleSearch button#searchButton {
 [dir=rtl] #link__wiz_result div a {
   background-position: right 3px top 3px;
 }
+
+[dir=rtl] #bodyContent a.mail {
+  background-position: left center;
+  padding: 0 0 0 13px;
+}
+[dir=rtl] div.dokuwiki a.windows,
+[dir=rtl] div.dokuwiki a.interwiki {
+  background-position: left center;
+  padding: 0 0 0 18px;
+}
+[dir=rtl] div.dokuwiki #dw__toc {
+  float: left;
+}
+[dir=rtl] div.dokuwiki #dw__toc ul.toc li {
+  background-position: right 0 top 0.6em;
+}

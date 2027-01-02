@@ -216,7 +216,15 @@ def test_mobile_menu_overlays_article(page: Page) -> None:
         assert menu.evaluate("el => el.scrollWidth <= el.clientWidth")
 
 
-def test_printable_page_reclaims_rtl_sidebar(page: Page) -> None:
+def test_printable_page_reclaims_sidebar_space(page: Page) -> None:
     page.set_viewport_size({"width": 1280, "height": 800})
-    page.goto("/demo:start?vecdo=print&labrtl=1")
-    expect(page.locator("#content")).to_have_css("margin-right", "0px")
+    for rtl in (0, 1):
+        page.goto(f"/demo:start?vecdo=print&labrtl={rtl}")
+        expect(page.locator("#panel")).to_be_hidden()
+        width = page.locator("#content").evaluate(
+            "el => el.getBoundingClientRect().width"
+        )
+        assert (
+            width
+            >= page.locator("#page-container").evaluate("el => el.clientWidth") - 1
+        )

@@ -6,6 +6,10 @@
   template and "/user/print.css". You have been warned!
  *****************************************************************************/
 
+/* Drop the desktop grid when the sidebar is hidden in the printable view. */
+#page-container {
+  display: block;
+}
 body {
   font: normal 80%/1.4 sans-serif;
 }

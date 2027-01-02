@@ -63,3 +63,14 @@ def test_conflict_controls(page: Page, wiki) -> None:
     expect(page.locator('#dw__editform [name="do[save]"]')).to_be_visible()
     page.locator('#dw__editform [name="do[cancel]"]').click()
     expect(page.locator("#dokuwiki__content")).to_contain_text("First version")
+
+
+def test_read_only_source(page: Page) -> None:
+    page.set_viewport_size({"width": 320, "height": 700})
+    page.goto("/demo:start?do=edit")
+    source = page.locator("#wiki__text")
+    expect(source).to_have_js_property("readOnly", True)
+    expect(source).to_be_enabled()
+    expect(source).to_have_css("cursor", "text")
+    source.select_text()
+    assert source.evaluate("e => e.selectionEnd > e.selectionStart")

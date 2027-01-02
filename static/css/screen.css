@@ -254,7 +254,7 @@ div.dokuwiki textarea.edit {
      http://meyerweb.com/eric/thoughts/2010/02/12/fixed-monospace-sizing/ */
   font-size: 14px;
   color: __text__;
-  background-color: __background__;
+  background: __background__ url(static/3rd/dokuwiki/inputshadow.png) repeat-x top;
   border: 1px solid __border__;
   padding: 0.3em 0 0 0.3em;
   width: 100%;
@@ -264,11 +264,7 @@ div.dokuwiki legend {
   font-family: sans-serif;
   font-weight: normal;
   background-color: transparent;
-  text-align: left; /* needed for webkit browsers */
-}
-
-html>body div.dokuwiki textarea.edit {
-  background: __background__ url(static/3rd/dokuwiki/inputshadow.png) repeat-x top;
+  text-align: start;
 }
 
 div.dokuwiki input.edit,
@@ -276,17 +272,12 @@ div.dokuwiki select.edit {
   font-size: 100%;
   border: 1px solid __border__;
   color: __text__;
-  background-color: __background__;
+  background: __background__ url(static/3rd/dokuwiki/inputshadow.png) repeat-x top;
   vertical-align: middle;
   margin: 1px;
   padding: 0.20em 0.3em;
   display: inline;
   font-weight: normal;
-}
-
-html>body div.dokuwiki input.edit,
-html>body div.dokuwiki select.edit {
-  background: __background__ url(static/3rd/dokuwiki/inputshadow.png) repeat-x top;
 }
 
 div.dokuwiki select.edit {
@@ -343,7 +334,7 @@ div.dokuwiki input.button,
 div.dokuwiki button.button {
   border: 1px solid __border__;
   color: __text__;
-  background-color: __background__;
+  background: __background__ url(static/3rd/dokuwiki/buttonshadow.png) repeat-x bottom;
   vertical-align: middle;
   text-decoration: none;
   font-size: 100%;
@@ -360,11 +351,6 @@ div.dokuwiki button.toolbutton {
   line-height: 16px;
   text-align: center;
 }
-html>body div.dokuwiki input.button,
-html>body div.dokuwiki button.button {
-  background: __background__ url(static/3rd/dokuwiki/buttonshadow.png) repeat-x bottom;
-}
-
 
 /* links */
 div.dokuwiki a:link,
@@ -686,18 +672,9 @@ th[align="right"] {
   background-color: __background_alt__;
 }
 
-/* section edit buttons */
+/* Keep the core section edit button clear of the previous paragraph. */
 .dokuwiki .secedit {
   margin-top: 0;
-}
-div#content .dokuwiki div.secedit input.button {
-  border: 0 none;
-  text-transform: lowercase;
-  color: __existing__;
-  margin: 0;
-  padding: 0;
-  cursor: pointer;
-  background: transparent none;
 }
 
 /* footnotes */

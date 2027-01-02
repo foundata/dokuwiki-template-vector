@@ -82,7 +82,6 @@ def test_insert_media(page: Page, wiki) -> None:
     with page.expect_popup() as popup:
         page.locator('#tool__bar button[title*="Add Images"]').click()
     picker = popup.value
-    picker.set_viewport_size({"width": 320, "height": 800})
     search = picker.locator("input[name=q]")
     search.fill("image")
     search.press("Enter")
@@ -129,3 +128,16 @@ def test_wide_article_content(page: Page) -> None:
         table = page.locator("#bodyContent div.table").first
         assert table.evaluate("el => el.scrollWidth > el.clientWidth")
         expect(table).to_have_css("overflow-x", "auto")
+
+
+def test_narrow_media_picker(page: Page) -> None:
+    # Firefox can stall when Playwright resizes a window opened by the toolbar.
+    page.set_viewport_size({"width": 320, "height": 800})
+    page.goto("/lib/exe/mediamanager.php?ns=demo")
+    tree = page.locator("#mediamgr__aside")
+    files = page.locator("#mediamgr__content")
+    expect(files.locator("a.mf_png")).to_be_visible()
+    above = tree.bounding_box()
+    below = files.bounding_box()
+    assert above and below and above["y"] + above["height"] <= below["y"]
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")

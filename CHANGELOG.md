@@ -34,6 +34,8 @@ Releases use the DokuWiki date format (`YYYY-MM-DD`).
 
 ### Changed
 
+- Image details, component tabs and revision lists now use DokuWiki's bundled
+  styles. Recent changes and revisions highlight size differences.
 - Pages and the media manager use the HTML5 doctype. Editing no longer
   forces Internet Explorer 7 emulation.
 - Clarified the Tools settings in English, French, Korean and Simplified

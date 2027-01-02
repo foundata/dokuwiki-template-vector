@@ -61,6 +61,9 @@
 }
 
 @media screen and (max-width: 750px) {
+    // The mobile header already has a navigation link or menu button.
+    .vector-skip-nav { display: none; }
+
     #page-base,
     #head-base {
         display: none;
@@ -69,21 +72,6 @@
     div#content,
     div#footer {
         margin-inline: 0;
-    }
-
-    #bodyContent {
-        img.media, img.mediacenter, img.medialeft, img.mediaright {
-            max-width: 100%;
-            height: auto;
-        }
-
-        img.medialeft, img.mediaright {
-            max-width: calc(~"100% - 1.5em");
-        }
-
-        div.table {
-            overflow-x: auto;
-        }
     }
 
     #vector-mobile-header {

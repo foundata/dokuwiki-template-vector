@@ -94,3 +94,38 @@ def test_insert_media(page: Page, wiki) -> None:
     assert "demo:image.png" in page.locator("#wiki__text").input_value()
     page.once("dialog", lambda dialog: dialog.accept())
     page.locator('#dw__editform [name="do[cancel]"]').click()
+
+
+def test_skip_links_and_menu_focus(page: Page) -> None:
+    page.set_viewport_size({"width": 751, "height": 800})
+    page.goto("/demo:start")
+    page.keyboard.press("Tab")
+    content = page.locator('a[href="#dokuwiki__content"]').first
+    expect(content).to_be_focused()
+    page.keyboard.press("Enter")
+    expect(page.locator("#dokuwiki__content")).to_be_focused()
+
+    page.locator(".vector-skip-nav").press("Enter")
+    navigation = page.locator("#vector-navigation")
+    expect(navigation).to_be_focused()
+    page.keyboard.press("Tab")
+    expect(navigation.locator(":focus")).to_have_count(1)
+    page.set_viewport_size({"width": 750, "height": 800})
+    expect(page.locator("#vector-mobile-header button")).to_be_focused()
+    expect(navigation).to_be_hidden()
+
+
+def test_wide_article_content(page: Page) -> None:
+    page.goto("/demo:start")
+    # Stress the desktop gutter with content wider than the fixture article.
+    page.locator("#dokuwiki__content").evaluate("""article => {
+        article.querySelector('img.mediacenter').width = 1600;
+        article.querySelector('div.table table').style.width = '1600px';
+        article.querySelector('a.urlextern').textContent = 'a'.repeat(200);
+    }""")
+    for width in (320, 750, 751, 1280):
+        page.set_viewport_size({"width": width, "height": 800})
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        table = page.locator("#bodyContent div.table").first
+        assert table.evaluate("el => el.scrollWidth > el.clientWidth")
+        expect(table).to_have_css("overflow-x", "auto")

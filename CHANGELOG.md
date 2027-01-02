@@ -15,6 +15,7 @@ Releases use the DokuWiki date format (`YYYY-MM-DD`).
 
 ### Added
 
+- Keyboard users can jump to the article or navigation.
 - Each namespace can have its own logo. Thanks to
   [RJWoodhead](https://github.com/foundata/dokuwiki-template-monobook/pull/21)
   for the proposal.
@@ -49,6 +50,7 @@ Releases use the DokuWiki date format (`YYYY-MM-DD`).
 
 - Keep WRAP columns together beside the table of contents
   ([#82](https://github.com/foundata/dokuwiki-template-vector/issues/82)).
+- Wide images, tables and long links stay within the article.
 - Media panels stack on narrow screens. Image details fit the viewport.
 - Account forms, subscriptions, the editor and its link wizard fit narrow screens.
 - Indexmenu lists no longer inherit the table of contents border and background.

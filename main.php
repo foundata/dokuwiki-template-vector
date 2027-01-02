@@ -537,6 +537,8 @@ if (file_exists(DOKU_TPLINC."lang/".$conf["lang"]."/style.css")){
                     echo "mediawiki capitalize-all-nouns ns-0 ns-subject ";
                     break;
               } echo hsc($lang["direction"]); ?> skin-vector">
+<a class="vector-skip noprint" href="#dokuwiki__content"><?php echo hsc($lang['skip_to_content']); ?></a>
+<a class="vector-skip vector-skip-nav noprint" href="#vector-navigation"><?php echo hsc($lang['vector_navigation']); ?></a>
 <div id="page-container">
 <div id="vector-mobile-header" class="noprint">
   <a href="#vector-navigation"><?php echo hsc($lang['vector_navigation']); ?></a>
@@ -614,7 +616,7 @@ if (file_exists(DOKU_TPLINC."lang/".$conf["lang"]."/style.css")){
 
   <!-- start div id bodyContent -->
   <div id="bodyContent" class="dokuwiki">
-    <main id="dokuwiki__content" class="<?php echo hsc(tpl_classes()); ?>">
+    <main id="dokuwiki__content" tabindex="-1" class="<?php echo hsc(tpl_classes()); ?>">
     <?php
     //flush the buffer for faster page rendering, heaviest content follows
     if (function_exists("tpl_flush")) {

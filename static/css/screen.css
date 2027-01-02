@@ -243,7 +243,27 @@ div.clearer {
 /* --------------- content styling --------------- */
 
 /* embedded images (styles are already partly set in DokuWiki's lib/styles/all.css) */
-.dokuwiki img.media       { }
+#bodyContent img.media,
+#bodyContent img.mediacenter,
+#bodyContent img.medialeft,
+#bodyContent img.mediaright {
+  max-width: 100%;
+  height: auto;
+}
+#bodyContent img.medialeft,
+#bodyContent img.mediaright {
+  max-width: calc(100% - 1.5em);
+}
+#bodyContent div.table {
+  overflow-x: auto;
+}
+#bodyContent p,
+#bodyContent a,
+#bodyContent li,
+#bodyContent :is(h1, h2, h3, h4, h5, h6) {
+  overflow-wrap: anywhere;
+}
+
 .dokuwiki img.medialeft   { margin: .5em 1.5em .5em 0; }
 .dokuwiki img.mediaright  { margin: .5em 0 .5em 1.5em; }
 .dokuwiki img.mediacenter { margin: .5em auto; }
@@ -1315,4 +1335,25 @@ div.dokuwiki .section_highlight {
 #dokuwiki__detail div.img_detail {
   max-inline-size: 100%;
   overflow-wrap: anywhere;
+}
+
+.vector-skip {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  z-index: 1000;
+  padding: .6em 1em;
+  color: __link__;
+  background: __background__;
+}
+.vector-skip:not(:focus) {
+  clip-path: inset(50%);
+  pointer-events: none;
+}
+.vector-skip:focus-visible,
+#vector-navigation a:focus-visible,
+#vector-mobile-header button:focus-visible,
+#dw__toc button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
 }

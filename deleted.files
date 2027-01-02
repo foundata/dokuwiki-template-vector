@@ -7,3 +7,11 @@ static/3rd/dokuwiki/_links.css
 static/3rd/dokuwiki/_toc.css
 static/3rd/dokuwiki/_media_popup.css
 static/3rd/dokuwiki/_media_fullscreen.css
+static/3rd/dokuwiki/_admin.css
+static/3rd/dokuwiki/_diff.css
+static/3rd/dokuwiki/_edit.css
+static/3rd/dokuwiki/_fileuploader.css
+static/3rd/dokuwiki/_footnotes.css
+static/3rd/dokuwiki/_search.css
+static/css/screen_iehacks.css
+static/3rd/vector/csshover.htc

@@ -295,7 +295,6 @@ div.dokuwiki legend {
   text-align: left; /* needed for webkit browsers */
 }
 
-/* nice alphatransparency background except for IE <7 */
 html>body div.dokuwiki textarea.edit {
   background: __background__ url(static/3rd/dokuwiki/inputshadow.png) repeat-x top;
 }
@@ -313,7 +312,6 @@ div.dokuwiki select.edit {
   font-weight: normal;
 }
 
-/* nice alphatransparency background except for IE <7 */
 html>body div.dokuwiki input.edit,
 html>body div.dokuwiki select.edit {
   background: __background__ url(static/3rd/dokuwiki/inputshadow.png) repeat-x top;
@@ -422,16 +420,11 @@ div.dokuwiki button.toolbutton {
   line-height: 16px;
   text-align: center;
 }
-/* nice alphatransparency background except for IE <7 */
 html>body div.dokuwiki input.button,
 html>body div.dokuwiki button.button {
   background: __background__ url(static/3rd/dokuwiki/buttonshadow.png) repeat-x bottom;
 }
 
-* html div.dokuwiki input.button,
-* html div.dokuwiki button.button {
-  height: 1.8em;
-}
 
 /* links */
 div.dokuwiki a:link,
@@ -796,7 +789,6 @@ button.toolbutton {
   cursor: pointer;
 }
 
-/* nice alphatransparency background except for IE <7 */
 html>body button.toolbutton {
   background: __background__ url(static/3rd/dokuwiki/buttonshadow.png) repeat-x bottom;
 }

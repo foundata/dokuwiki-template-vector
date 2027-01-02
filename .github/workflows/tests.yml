@@ -1,0 +1,61 @@
+# SPDX-FileCopyrightText: foundata GmbH <https://foundata.com>
+# SPDX-License-Identifier: GPL-2.0-only
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  extension:
+    name: ${{ matrix.stage }} · ${{ matrix.wiki }} / PHP ${{ matrix.php }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        stage: [syntax, browser]
+        wiki: [2026-07-14d, 2025-05-14b]
+        include:
+          - wiki: 2026-07-14d
+            php: "8.2"
+          - wiki: 2025-05-14b
+            php: "8.4"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.14.0"
+          enable-cache: false
+      - name: Install the test runner
+        run: |
+          uv venv --python 3.12 "$RUNNER_TEMP/runner"
+          uv pip install --python "$RUNNER_TEMP/runner/bin/python" dokuwiki-testing==1.0.0
+          echo "$RUNNER_TEMP/runner/bin" >> "$GITHUB_PATH"
+      - name: Install Chromium
+        if: matrix.stage == 'browser'
+        run: playwright install --with-deps --only-shell chromium
+      - name: Test the extension
+        run: >-
+          dokuwiki-testing test . --engine docker
+          --check ${{ matrix.stage }} --dokuwiki ${{ matrix.wiki }}
+          --php ${{ matrix.php }} --output "$RUNNER_TEMP/test-results"
+      - name: Keep failure screenshots for seven days
+        if: failure() && matrix.stage == 'browser'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: screenshots-${{ matrix.wiki }}-${{ matrix.php }}
+          path: ${{ runner.temp }}/test-results/*.png
+          retention-days: 7
+          if-no-files-found: ignore

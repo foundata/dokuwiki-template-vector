@@ -28,17 +28,22 @@ checkout. If the commit changes, build and test again in a fresh directory.
 ## Run regression tests<a id="regression"></a>
 
 Use Linux with rootless Podman or Docker and Python 3.12 or newer.
-From this extension's root, with the
-[dokuwiki-testing](https://github.com/foundata/dokuwiki-testing)
-checkout alongside it, run the following commands with uv.
+Install [dokuwiki-testing](https://github.com/foundata/dokuwiki-testing)
+with uv and run the checks from this extension's root.
 
 ```sh
-uv run --project ../dokuwiki-testing --locked dokuwiki-testing install-browser
-uv run --project ../dokuwiki-testing --locked dokuwiki-testing test . \
+uv tool install --python 3.12 dokuwiki-testing==1.0.0
+dokuwiki-testing install-browser chromium
+dokuwiki-testing test . \
   --dokuwiki 2026-07-14d --php 8.2 --output ../results-mort
-uv run --project ../dokuwiki-testing --locked dokuwiki-testing test . \
+dokuwiki-testing test . \
   --dokuwiki 2025-05-14b --php 8.4 --output ../results-librarian
 ```
+
+GitHub Actions runs each stage separately. To repeat one job, add
+`--check syntax` or `--check browser` to the test command.
+Use `--engine docker` to match the hosted runner. On browser failures,
+the workflow keeps screenshots for seven days and leaves logs private.
 
 The runner uses a fresh wiki per command. Use trusted checkouts because
 project browser tests run on the host. Review narrow layout and keyboard

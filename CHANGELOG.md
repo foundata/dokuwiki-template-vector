@@ -45,6 +45,8 @@ Releases use the DokuWiki date format (`YYYY-MM-DD`).
 
 ### Fixed
 
+- Keep WRAP columns together beside the table of contents
+  ([#82](https://github.com/foundata/dokuwiki-template-vector/issues/82)).
 - Account forms, subscriptions, the editor and its link wizard fit narrow screens.
 - Indexmenu lists no longer inherit the table of contents border and background.
 - External audio, video and PDF links show the correct icons in both text

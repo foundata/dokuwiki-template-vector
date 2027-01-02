@@ -802,6 +802,14 @@ button.pickerbutton {
   cursor: pointer;
 }
 
+/* Size WRAP columns in the space beside the floated table of contents.
+   WRAP stacks its columns at 600px and below. */
+@media (min-width: 601px) {
+  #dokuwiki__content .plugin_wrap.group:has(> .wrap_column) {
+    display: flow-root;
+  }
+}
+
 /* gallery plugin compatibilty */
 div.dokuwiki .gallery table,
 div.dokuwiki .gallery td {

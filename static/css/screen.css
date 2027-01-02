@@ -1182,6 +1182,26 @@ div.notify {
 }
 
 
+/* --------------- account forms --------------- */
+/* Keep the desktop measure but allow fieldsets to shrink with the article.
+   The profile editor also uses dw__register. */
+#dw__login fieldset,
+#dw__register fieldset,
+#dw__resendpwd fieldset,
+#dw__profiledelete fieldset,
+#dw__profiletoken fieldset,
+#subscribe__form fieldset {
+  min-inline-size: 0;
+  inline-size: auto;
+  max-inline-size: 400px;
+  overflow-wrap: anywhere;
+}
+
+#subscribe__form {
+  max-inline-size: 100%;
+}
+
+
 /* --------------- admin menu --------------- */
 /* editing preview */
 div#content .dokuwiki div.preview {

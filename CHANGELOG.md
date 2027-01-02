@@ -43,6 +43,7 @@ Releases use the DokuWiki date format (`YYYY-MM-DD`).
 
 ### Fixed
 
+- Account and subscription forms fit narrow screens.
 - Indexmenu lists no longer inherit the table of contents border and background.
 - External audio, video and PDF links show the correct icons in both text
   directions.

@@ -37,6 +37,7 @@ Releases use the DokuWiki date format (`YYYY-MM-DD`).
 
 - Use DokuWiki's styles for links, forms, dialogs, media, image details, tabs,
   the table of contents and revision lists. Changes in page size are highlighted.
+- Site styles can override responsive rules with the same media query.
 - The table of contents moves above narrow articles and supports keyboard
   navigation.
 - Pages and the media manager use the HTML5 doctype. Editing no longer

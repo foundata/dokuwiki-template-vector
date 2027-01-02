@@ -3,7 +3,7 @@
 }
 
 // Keep the tabs above the article when plugin actions need a second row.
-@media screen and (min-width: 751px) {
+@media (min-width: 751px) {
     #page-container {
         display: grid;
         grid-template-columns: minmax(0, 1fr);
@@ -60,7 +60,7 @@
     }
 }
 
-@media screen and (max-width: 750px) {
+@media (max-width: 750px) {
     // The mobile header already has a navigation link or menu button.
     .vector-skip-nav { display: none; }
 
@@ -194,7 +194,7 @@ div#panel .body .dokuwiki .plugin_translation ul li a.wikilink2:after {
 }
 
 // The link wizard sets a fixed left offset inline, even on small screens.
-@media screen and (max-width: 480px) {
+@media (max-width: 480px) {
     #link__wiz {
         box-sizing: border-box;
         left: 0 !important;
@@ -205,7 +205,7 @@ div#panel .body .dokuwiki .plugin_translation ul li a.wikilink2:after {
 }
 
 // Leave enough room for both the article and the floated contents list.
-@media screen and (max-width: 600px) {
+@media (max-width: 600px) {
     #dokuwiki__content #dw__toc {
         float: none;
         width: auto;
@@ -214,7 +214,7 @@ div#panel .body .dokuwiki .plugin_translation ul li a.wikilink2:after {
 }
 
 // DokuWiki's three panels need 50em plus vector's sidebar and page margins.
-@media screen and (max-width: 860px) {
+@media (max-width: 860px) {
     #mediamanager__page {
         min-width: 0;
 
@@ -238,7 +238,7 @@ div#panel .body .dokuwiki .plugin_translation ul li a.wikilink2:after {
     }
 }
 
-@media screen and (max-width: 600px) {
+@media (max-width: 600px) {
     html.popup #media__manager {
         height: auto;
         overflow: visible;

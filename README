@@ -71,6 +71,14 @@
       details and the media popup. Copy the supplied .dist examples where
       available. Keep your changes in files without the .dist suffix.
 
+      For responsive overrides in screen.css, use the same media query
+      as static/mobile.less. DokuWiki groups these rules separately.
+      For example, to increase the mobile header height:
+
+        @media (max-width: 750px) {
+          #vector-mobile-header { min-height: 4rem; }
+        }
+
       Keep DokuWiki's bundled "lib/tpl/dokuwiki/css/" directory installed.
       The template uses it for the editor, search, admin and other controls.
       To override colors, add a [replacements] section to

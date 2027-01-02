@@ -86,11 +86,14 @@ def test_insert_media(page: Page, wiki) -> None:
     search.fill("image")
     search.press("Enter")
     expect(picker.locator("a.mf_pdf")).to_have_count(0)
+    # Firefox can close the popup before Playwright finishes the Insert click.
+    picker.locator("#media__keepopen").check()
     picker.locator("a.mf_png").click()
     insert = picker.locator("#media__sendbtn")
     expect(insert).to_be_in_viewport()
     insert.click()
     assert "demo:image.png" in page.locator("#wiki__text").input_value()
+    picker.close()
     page.once("dialog", lambda dialog: dialog.accept())
     page.locator('#dw__editform [name="do[cancel]"]').click()
 

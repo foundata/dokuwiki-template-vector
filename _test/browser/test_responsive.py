@@ -141,3 +141,15 @@ def test_narrow_media_picker(page: Page) -> None:
     below = files.bounding_box()
     assert above and below and above["y"] + above["height"] <= below["y"]
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
+def test_print_wraps_code_and_wide_content(page: Page) -> None:
+    page.set_viewport_size({"width": 320, "height": 800})
+    for media, url in (("print", "/demo:start"), ("screen", "/demo:start?vecdo=print")):
+        page.emulate_media(media=media)
+        page.goto(url)
+        expect(page.locator("#vector-navigation")).to_be_hidden()
+        expect(page.locator("#dokuwiki__content pre").first).to_have_css(
+            "white-space", "pre-wrap"
+        )
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")

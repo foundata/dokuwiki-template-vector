@@ -22,10 +22,10 @@ div#content .dokuwiki h2 {
   font-weight: bold;
 }
 div#content .dokuwiki h1 {
-  font-weight: 135%;
+  font-size: 135%;
 }
 div#content .dokuwiki h2 {
-  font-weight: 130%;
+  font-size: 130%;
 }
 div#content .dokuwiki h3,
 div#content .dokuwiki h4,
@@ -137,4 +137,21 @@ div#content .dokuwiki span.wrap_download {
   border-left: 0 none;
   border-bottom: 1px dashed;
   padding: 0;
+}
+
+/* Printed pages cannot scroll to reveal wide article content. */
+#dokuwiki__content {
+  overflow-wrap: anywhere;
+}
+#dokuwiki__content pre {
+  white-space: pre-wrap;
+  overflow: visible;
+}
+#dokuwiki__content img {
+  max-width: 100%;
+  height: auto;
+}
+#dokuwiki__content img.medialeft,
+#dokuwiki__content img.mediaright {
+  max-width: calc(100% - 1.5em);
 }

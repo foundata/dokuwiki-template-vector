@@ -13,6 +13,11 @@ Releases use the DokuWiki date format (`YYYY-MM-DD`).
 
 ## [Unreleased]
 
+- Nothing worth mentioning right now.
+
+
+## [2027-01-02]
+
 ### Added
 
 - On small screens, search and available editing actions have dedicated buttons.
@@ -103,5 +108,6 @@ Releases use the DokuWiki date format (`YYYY-MM-DD`).
   open the language dropdown in the sidebar.
 - Template assets load on Apache 2.4 without `mod_access_compat`.
 
-[unreleased]: https://github.com/foundata/dokuwiki-template-vector/compare/2026-12-31...HEAD
+[unreleased]: https://github.com/foundata/dokuwiki-template-vector/compare/2027-01-02...HEAD
+[2027-01-02]: https://github.com/foundata/dokuwiki-template-vector/releases/tag/2027-01-02
 [2026-12-31]: https://github.com/foundata/dokuwiki-template-vector/releases/tag/2026-12-31

@@ -57,12 +57,8 @@
       the template checks .png, .gif and .jpg in that order.
 
     - Own favicon
-      If you want to replace the default favicon, simply create a "favicon.ico"
-      in "vector/user". The template recognizes the file automatically and
-      will use it instead of the default one. You might find the online FavIcon
-      Generator [1] useful.
-      Note: "favicon.png" is also possible but not recommended (because it is
-            not supported by older MSIE versions).
+      Place "favicon.ico" or "favicon.png" in "lib/tpl/vector/user/".
+      If both exist, the template uses "favicon.ico".
 
     - Own CSS
       Create screen.css, print.css or rtl.css in "lib/tpl/vector/user/".
@@ -73,10 +69,10 @@
 
       For responsive overrides in screen.css, use the same media query
       as static/mobile.less. DokuWiki groups these rules separately.
-      For example, to increase the mobile header height:
+      For example, to adjust the space beside the mobile header controls:
 
         @media (max-width: 750px) {
-          #vector-mobile-header { min-height: 4rem; }
+          #vector-mobile-header { padding-inline: 1rem; }
         }
 
       Keep DokuWiki's bundled "lib/tpl/dokuwiki/css/" directory installed.
@@ -167,11 +163,10 @@
       If you want to replace the default Apple Touch Icon, simply create a
       "apple-touch-icon.png" in "vector/user". The template recognizes the file
       automatically and will use it instead of the default one. Have a look at
-      Apple's developer database (cf. "Configuring Web Applications" [2]) if you
+      Apple's developer database (cf. "Configuring Web Applications" [1]) if you
       need more information.
 
-    [1] <http://tools.dynamicdrive.com/favicon/>
-    [2] <https://developer.apple.com/library/archive/documentation/AppleApplications/Reference/SafariWebContent/ConfiguringWebApplications/ConfiguringWebApplications.html>
+    [1] <https://developer.apple.com/library/archive/documentation/AppleApplications/Reference/SafariWebContent/ConfiguringWebApplications/ConfiguringWebApplications.html>
 
 
 

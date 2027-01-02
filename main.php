@@ -457,18 +457,10 @@ function _vector_renderButtons($arr)
 tpl_metaheaders();
 echo "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" />";
 
-//include default or userdefined favicon
-//
-//note: since 2011-04-22 "Rincewind RC1", there is a core function named
-//      "tpl_getFavicon()". But its functionality is not really fitting the
-//      behaviour of this template, therefore I don't use it here.
+// Prefer a site icon, with ICO taking precedence over PNG.
 if (file_exists(DOKU_TPLINC."user/favicon.ico")){
-    //user defined - you might find http://tools.dynamicdrive.com/favicon/
-    //useful to generate one
     echo "\n<link rel=\"shortcut icon\" href=\"".DOKU_TPL."user/favicon.ico\" />\n";
 }elseif (file_exists(DOKU_TPLINC."user/favicon.png")){
-    //note: I do NOT recommend PNG for favicons (cause it is not supported by
-    //all browsers), but some users requested this feature.
     echo "\n<link rel=\"shortcut icon\" href=\"".DOKU_TPL."user/favicon.png\" />\n";
 }else{
     //default
@@ -547,22 +539,26 @@ if ($vector_action === 'print') {
                     break;
               } echo hsc($lang["direction"]); ?> skin-vector">
 <a class="vector-skip noprint" href="#dokuwiki__content"><?php echo hsc($lang['skip_to_content']); ?></a>
-<a class="vector-skip vector-skip-nav noprint" href="#vector-navigation"><?php echo hsc($lang['vector_navigation']); ?></a>
+<a class="vector-skip vector-skip-nav noprint"
+   href="#vector-navigation"><?php echo hsc($lang['vector_navigation']); ?></a>
 <div id="page-container">
 <div id="vector-mobile-header" class="noprint">
   <a href="#vector-navigation"><?php echo hsc($lang['vector_navigation']); ?></a>
   <?php
-  // The same tab also serves Show source and Read. Only expose editing actions.
-  $editTab = $_vector_tabs_right['ca-edit'] ?? [];
-  if (in_array($editTab['menuType'] ?? '', ['edit', 'create', 'draft'], true)
-      && !empty($editTab['href']) && !empty($editTab['text'])) {
-      $editTab = _vector_localizedTab($editTab);
-  ?>
+    // The same tab also serves Show source and Read. Only expose editing actions.
+    $editTab = $_vector_tabs_right['ca-edit'] ?? [];
+    if (
+        in_array($editTab['menuType'] ?? '', ['edit', 'create', 'draft'], true)
+        && !empty($editTab['href'])
+        && !empty($editTab['text'])
+    ) {
+        $editTab = _vector_localizedTab($editTab);
+        ?>
   <a class="mobile-edit" href="<?php echo hsc($editTab['href']); ?>" rel="nofollow"
      aria-label="<?php echo hsc($editTab['text']); ?>" title="<?php echo hsc($editTab['text']); ?>">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16 16 4l4 4L8 20H4z M14 6l4 4"/></svg>
   </a>
-  <?php } ?>
+    <?php } ?>
   <?php if (actionOK('search')) { ?>
   <button type="button" class="mobile-search" hidden aria-controls="qsearch__in"
           aria-label="<?php echo hsc($lang['vector_search']); ?>">

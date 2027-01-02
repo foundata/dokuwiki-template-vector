@@ -32,18 +32,10 @@ if (!defined("DOKU_INC")){
 tpl_metaheaders();
 echo "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" />";
 
-//include default or userdefined favicon
-//
-//note: since 2011-04-22 "Rincewind RC1", there is a core function named
-//      "tpl_getFavicon()". But its functionality is not really fitting the
-//      behaviour of this template, therefore I don't use it here.
+// Prefer a site icon, with ICO taking precedence over PNG.
 if (file_exists(DOKU_TPLINC."user/favicon.ico")){
-    //user defined - you might find http://tools.dynamicdrive.com/favicon/
-    //useful to generate one
     echo "\n<link rel=\"shortcut icon\" href=\"".DOKU_TPL."user/favicon.ico\" />\n";
 }elseif (file_exists(DOKU_TPLINC."user/favicon.png")){
-    //note: I do NOT recommend PNG for favicons (cause it is not supported by
-    //all browsers), but some users requested this feature.
     echo "\n<link rel=\"shortcut icon\" href=\"".DOKU_TPL."user/favicon.png\" />\n";
 }else{
     //default

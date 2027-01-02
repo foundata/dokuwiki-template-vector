@@ -12,10 +12,26 @@
 #content .ui-admin ul.admin_tasks a {
     font-weight: bold;
 }
-#content .ui-admin h2 {
-    /* Keep the heading rule clear of the floated version information. */
-    display: flow-root;
+/* Core puts the version before any additional plugin links. */
+#content .ui-admin {
+    display: flex;
+    flex-wrap: wrap;
 }
+#content .ui-admin > * {
+    width: 100%;
+    min-inline-size: 0;
+}
+#content .ui-admin ul.admin_tasks {
+    width: 50%;
+}
+#content #admin__version {
+    order: 1;
+    border-top: 1px solid __border__;
+    padding-top: .5em;
+    font-size: .9em;
+    overflow-wrap: anywhere;
+}
+
 #content .ui-admin .icon {
     flex-shrink: 0;
 }
@@ -24,6 +40,10 @@
    before restoring the configuration manager's fixed-width value column. */
 #config__manager fieldset {
     min-inline-size: 0;
+}
+#config__manager td .input:has(> select) {
+    /* Core colors both the control and its wider wrapper, even when locked. */
+    background-color: transparent !important;
 }
 #config__manager td :is(input, select, textarea, .input),
 #acl__detail :is(input, select, fieldset),
@@ -68,14 +88,10 @@
 }
 
 @media (max-width: 48em) {
-    #content .ui-admin ul.admin_tasks,
-    #content #admin__version,
-    #content #security__check {
-        width: auto;
-        float: none;
+    #content .ui-admin ul.admin_tasks {
+        width: 100%;
     }
-    #content .ui-admin .prompt,
-    #content #admin__version {
+    #content .ui-admin .prompt {
         overflow-wrap: anywhere;
     }
     #content #acl__tree,

@@ -31,10 +31,20 @@ def test_admin_menu_and_settings(page: Page, wiki) -> None:
         assert tasks.evaluate_all("""groups => groups.length === 2 &&
             groups[0].getBoundingClientRect().bottom <= groups[1].getBoundingClientRect().top
         """)
+        version = page.locator("#admin__version")
+        assert version.evaluate("""version => Array.from(
+            version.parentElement.querySelectorAll('ul')
+        ).every(list => list.getBoundingClientRect().bottom <= version.getBoundingClientRect().top)
+        """)
         assert_fits(page)
         page.goto(f"/demo:start?do=admin&page=config&labrtl={rtl}")
         title = page.locator("#config___title")
         expect(title).to_be_visible()
+        language = page.locator("#config___lang")
+        expect(language.locator("..")).to_have_css(
+            "background-color", "rgba(0, 0, 0, 0)"
+        )
+        expect(language).not_to_have_css("background-color", "rgba(0, 0, 0, 0)")
         for width in (320, 751, 769, 1024, 1280):
             page.set_viewport_size({"width": width, "height": 700})
             assert_fits(page)

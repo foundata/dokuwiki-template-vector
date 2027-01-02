@@ -1344,6 +1344,7 @@ div.dokuwiki .section_highlight {
 }
 .vector-skip:focus-visible,
 #vector-navigation a:focus-visible,
+#vector-mobile-header .mobile-edit:focus-visible,
 #vector-mobile-header button:focus-visible,
 #dw__toc button:focus-visible {
   outline: 2px solid currentColor;

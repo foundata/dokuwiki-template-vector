@@ -15,6 +15,7 @@ Releases use the DokuWiki date format (`YYYY-MM-DD`).
 
 ### Added
 
+- On small screens, search and available editing actions have dedicated buttons.
 - Keyboard users can jump to the article or navigation.
 - Each namespace can have its own logo. Thanks to
   [RJWoodhead](https://github.com/foundata/dokuwiki-template-monobook/pull/21)

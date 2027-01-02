@@ -31,6 +31,14 @@ def test_draft_replaces_edit_once(page: Page, wiki) -> None:
         expect(link).to_have_text(label, use_inner_text=True)
         expect(actions.get_by_role("link", name=label)).to_have_count(1)
 
+    page.set_viewport_size({"width": 320, "height": 640})
+    shortcut = page.locator(".mobile-edit")
+    expect(shortcut).to_have_accessible_name("Edit draft")
+    expect(shortcut).to_have_attribute(
+        "href", actions.locator("#ca-edit a").get_attribute("href")
+    )
+    page.set_viewport_size({"width": 1280, "height": 800})
+
     editor.once("dialog", lambda dialog: dialog.accept())
     editor.locator('#dw__editform [name="do[cancel]"]').click()
     expect(editor.locator("#ca-edit a")).to_have_text("Edit this page")

@@ -110,7 +110,7 @@ def test_skip_links_and_menu_focus(page: Page) -> None:
     page.keyboard.press("Tab")
     expect(navigation.locator(":focus")).to_have_count(1)
     page.set_viewport_size({"width": 750, "height": 800})
-    expect(page.locator("#vector-mobile-header button")).to_be_focused()
+    expect(page.locator("#vector-mobile-header .mobile-hamburger")).to_be_focused()
     expect(navigation).to_be_hidden()
 
 

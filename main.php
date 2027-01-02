@@ -163,6 +163,23 @@ function _vector_logoUrl($id)
     return DOKU_TPL . 'static/3rd/dokuwiki/logo.png';
 }
 
+/** Resolve site-supplied labels before rendering tabs or mobile shortcuts. */
+function _vector_localizedTab(array $tab): array
+{
+    static $language = null;
+    if (empty($tab['translations'])) return $tab;
+    if ($language === null) {
+        $translation = plugin_load('helper', 'translation');
+        $language = $translation ? $translation->getLangPart(getID()) : '';
+    }
+    $translated = $tab['translations'][$language] ?? null;
+    if ($language !== '' && is_array($translated)) {
+        $tab['text'] = $translated['text'] ?? $tab['text'];
+        $tab['wiki'] = $translated['wiki'] ?? $tab['wiki'] ?? null;
+    }
+    return $tab;
+}
+
 /**
  * Helper to render the tabs (like a dynamic XHTML snippet)
  *
@@ -221,7 +238,6 @@ function _vector_renderTabs($arr)
     //array to store the created tabs into
     $elements = array();
 
-    $language = null;
     //handle the tab data
     foreach($arr as $li_id => $element){
         //basic check
@@ -232,18 +248,7 @@ function _vector_renderTabs($arr)
              empty($element["wiki"]))){
             continue; //ignore invalid stuff and go on
         }
-        // A shared tab stays unchanged unless the site opts in for this language.
-        if (!empty($element['translations'])) {
-            if ($language === null) {
-                $translation = plugin_load('helper', 'translation');
-                $language = $translation ? $translation->getLangPart(getID()) : '';
-            }
-            $translated = $element['translations'][$language] ?? null;
-            if ($language !== '' && is_array($translated)) {
-                $element['text'] = $translated['text'] ?? $element['text'];
-                $element['wiki'] = $translated['wiki'] ?? $element['wiki'] ?? null;
-            }
-        }
+        $element = _vector_localizedTab($element);
         $li_created = true; //flag to control if we created any list element
         $interim = "";
         //do we have an external link?
@@ -542,8 +547,30 @@ if (file_exists(DOKU_TPLINC."lang/".$conf["lang"]."/style.css")){
 <div id="page-container">
 <div id="vector-mobile-header" class="noprint">
   <a href="#vector-navigation"><?php echo hsc($lang['vector_navigation']); ?></a>
+  <?php
+  // The same tab also serves Show source and Read. Only expose editing actions.
+  $editTab = $_vector_tabs_right['ca-edit'] ?? [];
+  if (in_array($editTab['menuType'] ?? '', ['edit', 'create', 'draft'], true)
+      && !empty($editTab['href']) && !empty($editTab['text'])) {
+      $editTab = _vector_localizedTab($editTab);
+  ?>
+  <a class="mobile-edit" href="<?php echo hsc($editTab['href']); ?>" rel="nofollow"
+     aria-label="<?php echo hsc($editTab['text']); ?>" title="<?php echo hsc($editTab['text']); ?>">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16 16 4l4 4L8 20H4z M14 6l4 4"/></svg>
+  </a>
+  <?php } ?>
+  <?php if (actionOK('search')) { ?>
+  <button type="button" class="mobile-search" hidden aria-controls="qsearch__in"
+          aria-label="<?php echo hsc($lang['vector_search']); ?>">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+  </button>
+  <?php } ?>
   <button type="button" class="mobile-hamburger" hidden aria-expanded="false" aria-controls="vector-navigation"
-          aria-label="<?php echo hsc($lang['vector_navigation']); ?>"><span aria-hidden="true"></span></button>
+          aria-label="<?php echo hsc($lang['vector_navigation']); ?>">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M3 5h18M3 12h18M3 19h18"/><path d="m5 5 14 14M5 19 19 5"/>
+    </svg>
+  </button>
 </div>
 <div id="page-base" class="noprint"></div>
 <div id="head-base" class="noprint"></div>

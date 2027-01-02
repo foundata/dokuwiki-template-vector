@@ -87,7 +87,7 @@
         inset-block-start: 0;
         inset-inline-start: 0;
         height: 3rem;
-        width: calc(~"100% - 6rem");
+        width: calc(~"100% - 9rem");
     }
 
     #p-logo a {
@@ -99,20 +99,34 @@
 
     [dir="rtl"] #p-logo a { background-position: right center; }
 
-    .mobile-hamburger {
-        width: 3rem;
-        height: 3rem;
-        padding: 0;
-        border: 0;
-        color: inherit;
-        background: transparent;
-        font-size: 2.5rem;
-        line-height: 1;
-        cursor: pointer;
-    }
+    #vector-mobile-header {
+        .mobile-edit, button:not([hidden]) {
+            display: grid;
+            place-items: center;
+            width: 3rem;
+            height: 3rem;
+            padding: 0;
+            border: 0;
+            color: inherit;
+            background: transparent;
+            cursor: pointer;
+        }
 
-    .mobile-hamburger span::before { content: '☰'; }
-    .mobile-hamburger[aria-expanded="true"] span::before { content: '✕'; }
+        svg {
+            width: 24px;
+            height: 24px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .mobile-hamburger[aria-expanded="false"] path:last-child,
+        .mobile-hamburger[aria-expanded="true"] path:first-child {
+            display: none;
+        }
+    }
 
     #vector-navigation {
         padding: .5rem;
@@ -160,6 +174,21 @@
             white-space: normal;
         }
 
+        #p-personal li a, .vectorTabs li a {
+            display: block;
+            padding-block: .4em;
+        }
+
+        #pt-userpage, #pt-anonuserpage, #pt-login {
+            background-position: left center;
+        }
+
+        [dir=rtl] & #pt-userpage, [dir=rtl] & #pt-anonuserpage, [dir=rtl] & #pt-login {
+            background-position: right center;
+            padding-left: 0 !important;
+            padding-right: 15px;
+        }
+
         .vectorTabs li a span {
             display: inline;
             font-size: inherit;
@@ -167,6 +196,7 @@
 
         div#simpleSearch {
             display: flex;
+            min-height: 2.75rem;
         }
 
         div#simpleSearch input#qsearch__in {
@@ -178,6 +208,7 @@
 
         div#simpleSearch button#searchButton {
             height: auto;
+            width: 2.75rem;
         }
 
         #panel div.portal { padding: .5em 0; }

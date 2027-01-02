@@ -271,17 +271,6 @@ div#panel .body .dokuwiki .plugin_translation ul li a.wikilink2:after {
     content: '';
 }
 
-// The link wizard sets a fixed left offset inline, even on small screens.
-@media (max-width: 480px) {
-    #link__wiz {
-        box-sizing: border-box;
-        left: 0 !important;
-        right: 0;
-        margin-inline: auto;
-        max-width: 100%;
-    }
-}
-
 // Leave enough room for both the article and the floated contents list.
 @media (max-width: 600px) {
     #dokuwiki__content #dw__toc {

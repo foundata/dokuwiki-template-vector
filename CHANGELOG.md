@@ -36,6 +36,7 @@ Releases use the DokuWiki date format (`YYYY-MM-DD`).
 
 ### Changed
 
+- The editor fits the article width and has larger toolbar buttons on phones.
 - On narrow screens, administration tasks, configuration fields, access
   controls and extension details stack vertically.
 - Matching page names wrap into fewer columns on narrow screens. Search

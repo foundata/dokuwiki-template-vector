@@ -322,41 +322,9 @@ div.dokuwiki select.edit:disabled {
   cursor: not-allowed;
 }
 
-/* edit form */
-div.dokuwiki div.toolbar,
-div.dokuwiki div#wiki__editbar, /* old, until 2012-01-25 */
-div.dokuwiki div.editBar {      /* new, since 2012-09-10 */
-  margin: 2px 0;
-  text-align: left;
-}
-div.dokuwiki div#wiki__editbar div.editButtons, /* old, until 2012-01-25 */
-div.dokuwiki div.editBar div.editButtons {      /* new, since 2012-09-10 */
-  float: left;
-  padding: 0 1.0em 0.7em 0;
-}
-div.dokuwiki div#wiki__editbar div.summary, /* old, until 2012-01-25 */
-div.dokuwiki div.editBar div.summary {      /* new, since 2012-09-10 */
-  float: left;
-}
 div.dokuwiki .nowrap {
   white-space: nowrap;
 }
-div.dokuwiki div#draft__status {
-  float: right;
-  color: __text_alt__;
-}
-
-div.dokuwiki div.license {
-  padding: 0.5em;
-  font-size: 90%;
-  text-align: center;
-}
-
-div.dokuwiki form#dw__editform div.license {
-  clear: left;
-  font-size: 90%;
-}
-
 /* The file picker wraps an invisible file input. Show focus on the wrapper. */
 .qq-uploader .qq-upload-button {
   padding: .25em .6em;
@@ -752,40 +720,6 @@ div.insitu-footnote pre {
   font-size: 90%;
 }
 
-/* Toolbar */
-button.toolbutton {
-  background-color: __background__;
-  padding: 0px;
-  margin: 0 1px 0 0;
-  border: 1px solid __border__;
-  cursor: pointer;
-}
-
-html>body button.toolbutton {
-  background: __background__ url(static/3rd/dokuwiki/buttonshadow.png) repeat-x bottom;
-}
-
-div.picker {
-  width: 250px;
-  border: 1px solid __border__;
-  background-color: __background_alt__;
-  font-size: 11px;
-  line-height: 13px;
-}
-
-div.pk_hl {
-  width: 125px;
-}
-
-button.pickerbutton {
-  padding: 0px;
-  margin: 0 1px 1px 0;
-  border: 0;
-  background-color: transparent;
-  font-size: 80%;
-  cursor: pointer;
-}
-
 /* Size WRAP columns in the space beside the floated table of contents.
    WRAP stacks its columns at 600px and below. */
 @media (min-width: 601px) {
@@ -1096,10 +1030,6 @@ div.notify {
 }
 
 
-/* editing preview */
-div#content .dokuwiki div.preview {
-  margin-left: 0;
-}
 /* "remember me" checkbox, login */
 div.dokuwiki form#dw__login label.simple {
   text-align: center;
@@ -1150,15 +1080,6 @@ html.popup #media__popup h2 {
 }
 #mediamanager__page .panelHeader ul {
   list-style-image: none !important;
-}
-
-
-/* --------------- link wizard --------------- */
-#link__wiz {
-  text-align: center;
-}
-#link__wiz_result div.even {
-  background-color: #f5f5f5;
 }
 
 
@@ -1230,23 +1151,6 @@ div.dokuwiki .section_highlight {
 /* Keep the remember-me checkbox aligned with vector's login button. */
 #dw__login label[for="remember__me"] {
   margin: 0;
-}
-
-/* Let the summary label wrap before the input on narrow editors. */
-.editBar .summary {
-  max-inline-size: 100%;
-}
-.dokuwiki .editBar .summary label.nowrap {
-  white-space: normal;
-}
-#edit__summary,
-#link__wiz_entry {
-  box-sizing: border-box;
-  max-inline-size: calc(100% - 2px);
-}
-#link__wiz_result {
-  box-sizing: border-box;
-  max-inline-size: 100%;
 }
 
 #dw__toc h3.toggle button {

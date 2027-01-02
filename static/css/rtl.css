@@ -42,10 +42,6 @@ html[dir=rtl] div#simpleSearch button#searchButton {
   padding: 0 0 0 13px;
 }
 
-[dir=rtl] #link__wiz_result div a {
-  background-position: right 3px top 3px;
-}
-
 [dir=rtl] #bodyContent a.mail {
   background-position: left center;
   padding: 0 0 0 13px;

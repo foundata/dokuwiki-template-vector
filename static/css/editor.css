@@ -1,0 +1,109 @@
+/* SPDX-FileCopyrightText: foundata GmbH <https://foundata.com>
+ * SPDX-License-Identifier: GPL-2.0-only
+ */
+
+/* DokuWiki's _edit.css handles the toolbar floats, pickers and preview. */
+#tool__bar button.toolbutton {
+    background: __background__ url(static/3rd/dokuwiki/buttonshadow.png) repeat-x bottom;
+    padding: 0;
+    margin: 0 1px 1px 0;
+    border: 1px solid __border__;
+    cursor: pointer;
+}
+#tool__bar div.picker {
+    max-inline-size: calc(100vw - 2em);
+    z-index: 3;
+}
+#tool__bar button.pickerbutton {
+    background-color: transparent;
+    cursor: pointer;
+}
+#tool__bar button:hover {
+    background: __background_alt__;
+}
+#wiki__text,
+#edit__summary,
+#link__wiz_entry,
+#link__wiz_result {
+    box-sizing: border-box;
+    max-inline-size: 100%;
+    margin-inline: 0;
+}
+#dw__editform #wiki__text {
+    padding: .3em;
+}
+#dw__editform .license {
+    clear: both;
+    padding: .5em;
+    font-size: 90%;
+    text-align: center;
+}
+.mode_conflict #dw__editform .no {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4em;
+}
+#dw__editform .editBar,
+#dw__editform .editButtons,
+#dw__editform .summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .4em;
+}
+#dw__editform .editBar {
+    gap: .5em 1em;
+}
+#dw__editform .editButtons {
+    margin: 0;
+}
+#dw__editform .summary {
+    min-inline-size: 0;
+}
+#dw__editform .summary label {
+    white-space: normal;
+    min-inline-size: 0;
+}
+
+#link__wiz {
+    text-align: center;
+}
+#link__wiz_result div.even {
+    background-color: __background_alt__;
+}
+[dir=rtl] #link__wiz_result div a {
+    background-position: right center;
+}
+
+@media (max-width: 48em) {
+    /* Core sets an inline offset relative to the toolbar. */
+    #link__wiz {
+        inset-inline: 0 !important;
+        margin-inline: auto;
+        max-inline-size: 100%;
+        box-sizing: border-box;
+    }
+    #link__wiz_result div a {
+        padding-block: .45em;
+        overflow-wrap: anywhere;
+    }
+    #tool__bar button.toolbutton,
+    #tool__bar button.pickerbutton,
+    #size__ctl button,
+    #dw__editform .editButtons button,
+    .mode_conflict #dw__editform button {
+        min-width: 2rem;
+        min-height: 2rem;
+    }
+    #dw__editform #wiki__text,
+    #edit__summary,
+    #link__wiz_entry {
+        font-size: 1rem;
+        line-height: 1.4;
+    }
+    #dw__editform .summary,
+    #dw__editform .summary label:first-child,
+    #edit__summary {
+        width: 100%;
+    }
+}
